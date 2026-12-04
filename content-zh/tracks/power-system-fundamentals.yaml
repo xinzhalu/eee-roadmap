@@ -1,0 +1,692 @@
+meta:
+  title: 电力系统基础
+  description: 电力系统分析的基础知识，涵盖从网络基础到英国电网具体特性的内容。为学习者参加 IPSA 软件培训做好准备。
+  icon: zap
+  featured: true
+  category: specialization
+  order: 20
+sections:
+- id: network-basics
+  title: 电力网络基础
+  items:
+  - id: busbars-nodes-branches
+    title: 母线、节点与支路
+    description: 理解电力系统结构的基础概念。涵盖电力网络的构成要素：作为连接点的节点、作为电路元件的支路，以及作为中心配电点的母线。
+    prerequisites:
+    - fundamentals/ac-circuits/AC Circuit Analysis
+    - Complex numbers (phasors)
+    outcomes:
+    - 识别电力网络图中的节点、支路和回路
+    - 将基尔霍夫定律应用于电力电路
+    - 将电路图转换为图表示
+    concepts:
+    - ref: node-bus
+    - ref: branch
+    - ref: busbar
+    - ref: kirchhoffs-laws
+    resources:
+    - label: MIT OCW 6.061 - 电力系统
+      url: https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/
+    - label: NPTEL 电力系统工程
+      url: https://nptel.ac.in/courses/108105104
+  - id: network-topologies
+    title: 辐射状、环状与网状网络
+    description: 配电网络配置及其权衡。理解在不同应用中何时使用辐射状（简单/低成本）、环状（可靠）或网状（冗余）拓扑。
+    prerequisites:
+    - power-system-fundamentals/busbars-nodes-branches/Busbars, Nodes, and Branches
+    outcomes:
+    - 根据单线图对网络拓扑进行分类
+    - 评估可靠性、成本与复杂性之间的权衡
+    - 为不同应用选择合适的拓扑
+    concepts:
+    - ref: radial-topology
+    - ref: ring-topology
+    - ref: mesh-topology
+    resources:
+    - label: Practical Engineering - 电网如何运行
+      url: https://practical.engineering/
+    - label: 电网示意图（Wikimedia）
+      url: https://commons.wikimedia.org/wiki/File:Electricity_Grid_Schematic_English.svg
+  - id: single-line-diagrams
+    title: 单线图
+    description: 阅读并解读单线图（SLDs），这是三相电力系统的标准表示方式。涵盖符号、约定以及通常显示的信息。
+    prerequisites:
+    - power-system-fundamentals/network-topologies/Network Topologies
+    outcomes:
+    - 解读单线图并识别所有组件
+    - 理解标准电气符号（IEEE/IEC）
+    - 追踪系统中的功率流路径
+    concepts:
+    - ref: sld-purpose
+    - ref: reading-convention
+    - ref: common-symbols
+    resources:
+    - label: 学习解读 SLD - EEP
+      url: https://electrical-engineering-portal.com/learn-to-interpret-single-line-diagram
+    - label: IEEE/IEC 电气符号（Wikimedia）
+      url: https://commons.wikimedia.org/wiki/Category:DIN_circuit_symbols
+- id: power-flow-basics
+  title: 潮流基础
+  items:
+  - id: active-reactive-power
+    title: 有功功率（P）与无功功率（Q）
+    description: 理解交流功率的两个组成部分：做有用功的有功功率，以及维持磁场的无功功率。这是电力系统分析和设备选型的基础。
+    prerequisites:
+    - power-system-fundamentals/single-line-diagrams/Single Line Diagrams
+    - fundamentals/ac-circuits/AC Circuit Analysis
+    outcomes:
+    - 计算单相和三相系统的 P、Q 和 S
+    - 解释无功功率的物理意义
+    - 构建并解读功率三角形
+    concepts:
+    - ref: active-power-p
+    - ref: reactive-power-q
+    - ref: apparent-power-s
+    - ref: power-triangle
+    resources:
+    - label: The Engineering Mindset - 交流功率
+      url: https://theengineeringmindset.com/electrical/
+    - label: Khan Academy - 交流电路分析
+      url: https://www.khanacademy.org/science/physics/circuits-topic
+  - id: power-factor
+    title: 功率因数
+    description: 有功功率与视在功率之比，表示电能被有效利用的程度。对效率、电费计费和设备选型至关重要。
+    prerequisites:
+    - power-system-fundamentals/active-reactive-power/Active and Reactive Power
+    outcomes:
+    - 根据电路测量值计算功率因数
+    - 判断功率因数是超前还是滞后
+    - 使用电容器设计功率因数校正
+    concepts:
+    - ref: power-factor-definition
+    - ref: leading-vs-lagging
+    - ref: power-factor-correction
+    resources:
+    - label: 功率因数详解 - Engineering Mindset
+      url: https://theengineeringmindset.com/electrical/
+    - label: 功率因数示意图（Wikimedia）
+      url: https://commons.wikimedia.org/wiki/Special:FilePath/Power_Factor_General_Case.svg
+  - id: voltage-levels
+    title: 电压等级与变压
+    description: 电力系统为何采用不同电压等级，以及变压器如何实现高效功率传输。理解从发电、输电到配电的层级结构。
+    prerequisites:
+    - power-system-fundamentals/power-factor/Power Factor
+    outcomes:
+    - 识别电压等级分类及其应用
+    - 解释电压变换的原理依据
+    - 计算不同电压等级下的功率损耗
+    concepts:
+    - ref: voltage-classifications
+    - ref: why-transform-voltage
+    - ref: system-hierarchy
+    resources:
+    - label: MIT OCW - 电力系统结构
+      url: https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/
+  - id: per-unit-system
+    title: 标幺制
+    description: 将电气量表示为基准值的分数形式，以简化跨不同电压等级的计算。这是所有电力系统分析的基本技能。
+    prerequisites:
+    - power-system-fundamentals/voltage-levels/Voltage Levels
+    outcomes:
+    - 为电力系统分析选择合适的基准值
+    - 在实际值与标幺值之间换算
+    - 进行基准值变换计算
+    concepts:
+    - ref: per-unit-basics
+    - ref: base-selection
+    - ref: per-unit-conversion
+    - ref: change-of-base
+    resources:
+    - label: 标幺制 - Open Electrical
+      url: https://openelectrical.org/index.php?title=Per-unit_System
+    - label: NPTEL - 标幺值计算
+      url: https://nptel.ac.in/courses/108105104
+    interactive:
+      type: power-sim
+      lesson: power-systems/per-unit-system
+      label: 试试标幺值转换器 →
+- id: load-flow-analysis
+  title: 潮流分析
+  items:
+  - id: load-flow-fundamentals
+    title: 什么是潮流分析
+    description: 对网络中稳态电压、电流和功率流进行数值计算。这是最基础的电力系统研究，用于规划、运行，并作为其他分析的输入。
+    prerequisites:
+    - power-system-fundamentals/per-unit-system/Per-Unit System
+    outcomes:
+    - 以正确的节点分类建立潮流问题
+    - 理解潮流研究的目的与应用
+    - 识别潮流分析的输入与输出
+    concepts:
+    - ref: load-flow-purpose
+    - ref: bus-types
+    - ref: applications
+    resources:
+    - label: MIT OCW - 潮流分析
+      url: https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/
+    - label: PowerWorld Simulator（免费 13 节点）
+      url: https://www.powerworld.com/products/simulator
+    interactive:
+      type: power-sim
+      lesson: power-systems/power-flow-3bus
+      label: 运行 3 节点潮流 →
+  - id: load-flow-methods
+    title: 牛顿-拉夫逊法与高斯-赛德尔法
+    description: 求解潮流方程的两大迭代算法。高斯-赛德尔法更简单但更慢；牛顿-拉夫逊法凭借速度与鲁棒性成为行业标准。
+    prerequisites:
+    - power-system-fundamentals/load-flow-fundamentals/What is Load Flow Analysis
+    outcomes:
+    - 解释 G-S 与 N-R 方法的概念差异
+    - 理解大型系统为何优先采用 N-R 法
+    - 解读收敛行为及潜在问题
+    concepts:
+    - ref: why-iterative
+    - ref: gauss-seidel-method
+    - ref: newton-raphson-method
+    - ref: fast-decoupled-method
+    - ref: convergence
+    resources:
+    - label: NPTEL - 潮流计算方法
+      url: https://nptel.ac.in/courses/108105067
+    - label: Pandapower（Python 库）
+      url: https://www.pandapower.org/
+    interactive:
+      type: power-sim
+      lesson: power-systems/algorithm-comparison
+      label: 比较 NR 与 Gauss-Seidel →
+  - id: interpreting-load-flow
+    title: 解读潮流计算结果
+    description: 如何读取和分析潮流计算输出：电压分布、线路负载率、损耗和无功潮流。识别问题及潜在解决方案。
+    prerequisites:
+    - power-system-fundamentals/load-flow-methods/Newton-Raphson and Gauss-Seidel Methods
+    outcomes:
+    - 分析电压分布并识别越限
+    - 从潮流计算结果中识别过载元件
+    - 计算并解读系统损耗
+    concepts:
+    - ref: voltage-profile
+    - ref: branch-loading
+    - ref: system-losses
+    - ref: reactive-power-flow
+    - ref: results-table-example
+    resources:
+    - label: OpenDSS - 配电系统仿真器
+      url: https://sourceforge.net/projects/electricdss/
+    - label: MATPOWER（MATLAB）
+      url: https://matpower.org/
+    interactive:
+      type: power-sim
+      lesson: power-systems/power-flow-ieee14
+      label: 查看 IEEE 14 节点结果 →
+- id: fault-analysis
+  title: 故障分析
+  items:
+  - id: fault-types
+    title: 故障类型
+    description: 电力系统短路故障分类：三相短路、单相接地短路、两相短路和两相接地短路。理解故障严重程度和发生频率。
+    prerequisites:
+    - power-system-fundamentals/interpreting-load-flow/Interpreting Load Flow Results
+    outcomes:
+    - 根据描述和示意图对故障类型进行分类
+    - 解释哪些故障最严重、哪些最常见
+    - 理解每种故障类型的序网连接
+    concepts:
+    - ref: three-phase-fault-lll
+    - ref: single-line-to-ground-slg
+    - ref: line-to-line-fault-ll
+    - ref: double-line-to-ground-llg
+    - ref: fault-severity-ranking
+    resources:
+    - label: Circuit Globe - 对称与不对称故障
+      url: https://circuitglobe.com/symmetrical-and-unsymmetrical-faults.html
+  - id: symmetrical-components
+    title: 对称分量理论
+    description: 通过分解为正序、负序和零序三个平衡系统来分析不平衡状况的数学方法。对于不平衡故障计算必不可少。
+    prerequisites:
+    - power-system-fundamentals/fault-types/Types of Faults
+    outcomes:
+    - 在相分量和序分量之间转换
+    - 绘制系统各元件的序网
+    - 针对不同故障应用正确的序网连接
+    concepts:
+    - ref: why-symmetrical-components
+    - ref: the-three-sequences
+    - ref: the-a-operator
+    - ref: transformation-equations
+    - ref: sequence-network-connections
+      override:
+        notes_replace: |
+          对于每种故障类型，序网的连接方式不同：
+
+          | 故障 | 连接 |
+          |-------|------------|
+          | **三相** | 仅正序 |
+          | **单相接地** | 三个序网**串联** |
+          | **两相短路** | 正序与负序**并联** |
+          | **两相接地短路** | 三个序网**并联** |
+    resources:
+    - label: SEL - 对称分量教程
+      url: https://selinc.com/api/download/100688
+    - label: NPTEL - 对称分量
+      url: https://nptel.ac.in/courses/108105067
+  - id: fault-calculations
+    title: 短路容量与短路计算
+    description: 使用标幺值法和 MVA 法计算故障电流幅值。计算结果用于设备选型、保护整定和电弧闪络研究。
+    prerequisites:
+    - power-system-fundamentals/symmetrical-components/Symmetrical Components Theory
+    outcomes:
+    - 使用 MVA 法和标幺值法计算短路容量
+    - 根据故障水平选择适当的设备额定值
+    - 理解阻抗与故障电流之间的关系
+    concepts:
+    - ref: fault-level-definition
+    - ref: per-unit-method
+    - ref: mva-method
+    - ref: x-r-ratio
+    - ref: making-vs-breaking-current
+    resources:
+    - label: Arc Advisor - MVA 转 kA 换算
+      url: https://arcadvisor.com/legacy/mva-ka-conversion
+    interactive:
+      type: power-sim
+      lesson: power-systems/fault-analysis
+      label: 模拟三相故障 →
+  - id: why-fault-analysis
+    title: 故障分析为何重要
+    description: 故障研究在设备选型、保护设计、安全评估和系统规划中的应用。理解故障水平如何影响电力系统设计的各个方面。
+    prerequisites:
+    - power-system-fundamentals/fault-calculations/Fault Levels and Short Circuit Calculations
+    outcomes:
+    - 说明故障分析对安全和设备的重要性
+    - 将故障水平与保护配合联系起来
+    - 理解分布式电源（DG）对故障水平的影响
+    concepts:
+    - ref: equipment-rating
+    - ref: protection-design
+    - ref: arc-flash-safety
+    - ref: impact-of-distributed-generation
+    - ref: standards
+    resources:
+    - label: Coursera - 电力系统保护
+      url: https://www.coursera.org/specializations/power-system-generation-transmission-and-protection
+- id: protection-basics
+  title: 保护基础
+  items:
+  - id: protection-principles
+    title: 保护系统原理
+    description: 电力系统保护的基本要求：速动性、选择性、灵敏性和可靠性。理解保护系统如何检测故障并将其隔离。
+    prerequisites:
+    - power-system-fundamentals/why-fault-analysis/Why Fault Analysis Matters
+    outcomes:
+    - 说明保护系统的四项关键要求
+    - 理解保护系统的基本组成
+    - 描述从检测到隔离的保护链
+    concepts:
+    - ref: purpose-of-protection
+    - ref: the-four-ss
+    - ref: protection-system-components
+    - ref: protection-chain
+    resources:
+    - label: NPTEL - 电力系统保护
+      url: https://nptel.ac.in/courses/108105104
+  - id: protection-relays
+    title: 保护继电器类型
+    description: 保护继电器的主要类型：过流、距离和差动。理解每种类型的工作原理和应用。
+    prerequisites:
+    - power-system-fundamentals/protection-principles/Protection System Principles
+    outcomes:
+    - 说明每种继电器类型的工作原理
+    - 针对不同应用选择合适的继电器类型
+    - 理解 ANSI 设备编号系统
+    concepts:
+    - ref: overcurrent-relays-50-51
+    - ref: idmt-characteristics
+    - ref: distance-relays-21
+    - ref: differential-relays-87
+    - ref: ansi-device-numbers
+    resources:
+    - label: PAC Basics - 保护基础
+      url: https://pacbasics.org/
+    - label: GE Multilin - 继电器培训
+      url: https://www.gegridsolutions.com/multilin/
+  - id: protection-coordination
+    title: 保护配合
+    description: 设计保护系统，使仅最靠近故障的设备动作，从而最小化停电范围。时间级差、电流级差和配合原则。
+    prerequisites:
+    - power-system-fundamentals/protection-relays/Protection Relay Types
+    outcomes:
+    - 设计保护配合方案
+    - 计算配合时间间隔
+    - 选择合适的 IDMT 曲线特性
+    concepts:
+    - ref: discrimination-principle
+    - ref: time-grading
+    - ref: current-grading
+    - ref: grading-margin-calculation
+    - ref: coordination-challenges
+    resources:
+    - label: Coursera - 保护配合
+      url: https://www.coursera.org/specializations/power-system-generation-transmission-and-protection
+  - id: time-current-curves
+    title: 时间-电流曲线
+    description: 保护装置特性的图形表示。如何绘制、读取和使用 TCC 进行配合研究。
+    prerequisites:
+    - power-system-fundamentals/protection-coordination/Protection Coordination
+    outcomes:
+    - 构建并解读 TCC 图
+    - 识别配合裕度与问题
+    - 对照设备损坏曲线校验保护
+    concepts:
+    - ref: tcc-basics
+    - ref: device-curves
+    - ref: coordination-on-tccs
+    - ref: damage-curves
+    - ref: tcc-example
+    resources:
+    - label: ETAP TCC 教程
+      url: https://etap.com/
+  - id: protection-zones
+    title: 保护区域与后备保护
+    description: 将电力系统划分为具有重叠边界的保护区域。主保护与后备保护理念以确保无盲区。
+    prerequisites:
+    - power-system-fundamentals/time-current-curves/Time-Current Curves
+    outcomes:
+    - 为电力系统元件定义保护区域
+    - 设计主保护与后备保护方案
+    - 理解断路器处的保护区域重叠
+    concepts:
+    - ref: zone-definition
+    - ref: zone-overlap
+    - ref: primary-protection
+    - ref: backup-protection
+    - ref: typical-protection-schemes
+    - ref: breaker-failure-protection
+    resources:
+    - label: IEEE - 保护区域
+      url: https://ieeexplore.ieee.org/document/9640382/
+    - label: Electrical Axis - 保护区域
+      url: http://www.electricalaxis.com/
+- id: network-components
+  title: 网络元件
+  items:
+  - id: transformers
+    title: 电力网络中的变压器
+    description: 用于电压变换的电力变压器：额定值、阻抗、分接开关和联结组。理解变压器参数如何影响潮流和故障研究。
+    prerequisites:
+    - power-system-fundamentals/protection-zones/Protection Zones and Backup
+    outcomes:
+    - 规定变压器额定值、阻抗和联结组
+    - 理解分接开关操作和电压调节
+    - 计算通过变压器的故障电流贡献
+    concepts:
+    - ref: transformer-basics
+    - ref: transformer-impedance
+    - ref: tap-changers
+    - ref: vector-groups
+    - ref: parallel-operation
+    resources:
+    - label: The Engineering Mindset - 电气
+      url: https://theengineeringmindset.com/electrical/
+    - label: Electrical4U - 联结组
+      url: https://www.electrical4u.com/vector-group-of-transformer/
+  - id: cables
+    title: 电缆和地下线路
+    description: 电力电缆结构、阻抗特性、额定电流和电压降计算。安装条件的降容系数。
+    prerequisites:
+    - power-system-fundamentals/transformers/Transformers in Power Networks
+    outcomes:
+    - 根据载流量和电压降计算电缆选型
+    - 应用安装条件的降容系数
+    - 理解电缆阻抗特性
+    concepts:
+    - ref: cable-construction
+    - ref: cable-impedance
+    - ref: current-rating-ampacity
+    - ref: derating-factors
+    - ref: voltage-drop-calculation
+    resources:
+    - label: BS 7671 电缆选型指南
+      url: https://electrical.theiet.org/
+    - label: Nexans 电缆计算器
+      url: https://www.nexans.co.uk/
+  - id: overhead-lines
+    title: 架空线路
+    description: 输配电架空线路特性：阻抗、热额定值、弧垂考虑因素以及与电缆的比较。
+    prerequisites:
+    - power-system-fundamentals/cables/Cables and Underground Lines
+    outcomes:
+    - 计算架空线路阻抗
+    - 理解热额定值方法（静态与动态）
+    - 比较架空线路与地下电缆
+    concepts:
+    - ref: line-construction
+    - ref: line-impedance
+    - ref: thermal-ratings
+    - ref: sag-and-clearance
+    - ref: ohl-vs-cable-comparison
+    resources:
+    - label: US DOE - 动态线路额定值
+      url: https://www.energy.gov/oe/articles/dynamic-line-rating-report-congress-june-2019
+    - label: IEEE 738 - 线路额定值计算
+      url: https://standards.ieee.org/
+  - id: generators
+    title: 发电机和同步电机
+    description: 同步发电机特性、能力曲线和无功功率控制。理解发电机对故障电流和电压调节的贡献。
+    prerequisites:
+    - power-system-fundamentals/overhead-lines/Overhead Lines
+    outcomes:
+    - 解读发电机能力曲线
+    - 理解励磁控制和无功功率
+    - 计算发电机故障电流贡献
+    concepts:
+    - ref: synchronous-machine-basics
+    - ref: generator-reactances
+    - ref: capability-curve
+    - ref: excitation-and-reactive-power
+    - ref: generator-control-modes
+    - ref: fault-current-contribution
+    resources:
+    - label: NPTEL - 同步电机
+      url: https://nptel.ac.in/courses/108105017
+    - label: All About Circuits - 同步发电机
+      url: https://www.allaboutcircuits.com/
+- id: distributed-generation
+  title: 分布式发电
+  items:
+  - id: dg-grid-connection
+    title: 可再生能源如何接入电网
+    description: 太阳能光伏和风力发电的并网架构。理解逆变器型资源、变压器要求以及并网电压选择。
+    prerequisites:
+    - power-system-fundamentals/generators/Generators and Synchronous Machines
+    outcomes:
+    - 描述太阳能和风力发电的并网架构
+    - 理解逆变器型资源的特性
+    - 针对不同容量选择合适的并网电压
+    concepts:
+    - ref: solar-pv-connection
+    - ref: wind-turbine-connection
+    - ref: connection-voltage-selection
+    - ref: inverter-based-resources-ibr
+    - ref: connection-equipment
+    resources:
+    - label: IET - 太阳能光伏并网
+      url: https://electrical.theiet.org/
+    - label: RenewableUK - 风能
+      url: https://www.renewableuk.com/
+  - id: uk-grid-codes
+    title: 英国电网规范合规（G99/G100）
+    description: 英国将发电接入配电网的要求。工程建议 G99 的分类、技术要求以及并网申请流程。
+    prerequisites:
+    - power-system-fundamentals/dg-grid-connection/How Renewables Connect to the Grid
+    outcomes:
+    - 按 G99 类型对发电机进行分类
+    - 理解关键技术要求
+    - 掌握英国并网申请流程
+    concepts:
+    - ref: g99-overview
+    - ref: generator-classification
+    - ref: key-technical-requirements
+    - ref: g100-export-limiting
+      override:
+        notes_replace: |
+          **G100** 允许在网络容量受限时接入。
+
+          **主动网络管理（ANM）：**
+          - 实时限出力信号
+          - 电网受限时发电机降低输出
+          - 无需电网强化即可接入更多 DG
+
+          **接入原则：**
+          - 后进先出（LIFO）
+          - 或按比例分摊
+    - ref: connection-process
+    resources:
+    - label: ENA - 工程建议
+      url: https://www.energynetworks.org/
+    - label: National Grid ESO - 电网规范
+      url: https://www.neso.energy/industry-information/codes/
+  - id: voltage-rise
+    title: 嵌入式发电引起的电压升高
+    description: 分布式发电如何引起配电网电压升高、计算方法以及缓解策略。DG 接纳能力的一项关键约束。
+    prerequisites:
+    - power-system-fundamentals/uk-grid-codes/UK Grid Code Compliance (G99/G100)
+    outcomes:
+    - 计算 DG 并网引起的电压升高
+    - 理解不同电压等级下 R/X 比的影响
+    - 设计缓解策略
+    concepts:
+    - ref: the-voltage-rise-problem
+    - ref: voltage-rise-formula
+    - ref: r-x-ratio-effect
+    - ref: uk-voltage-limits
+    - ref: mitigation-strategies
+      override:
+        notes_replace: |
+          **网络解决方案：**
+          - 导线升级（降低 R）
+          - 新变压器（降低阻抗）
+          - 电压调节器/升压器
+
+          **DG 解决方案：**
+          - 吸收无功功率（Q 为负）
+          - 功率因数控制（低压下受限）
+          - 有功功率限出力
+          - 外送功率限制（G100）
+
+          **智能解决方案：**
+          - OLTC 协调控制
+          - 主动网络管理（ANM）
+          - 用于削峰的电池储能
+    resources:
+    - label: IET - 电压升高计算
+      url: https://electrical.theiet.org/
+    - label: Western Power Distribution - DG 并网
+      url: https://www.nationalgrid.co.uk/
+  - id: power-system-anti-islanding
+    title: 防孤岛保护
+    description: 防止分布式发电为网络的孤立区段供电。主网失电保护的检测方法、保护定值以及英国要求。
+    prerequisites:
+    - power-system-fundamentals/voltage-rise/Voltage Rise from Embedded Generation
+    outcomes:
+    - 解释孤岛效应危害
+    - 规定防孤岛保护定值
+    - 设计主网失电保护方案
+    concepts:
+    - ref: what-is-islanding
+    - ref: islanding-hazards
+    - ref: passive-detection-methods
+    - ref: active-detection-methods
+    - ref: uk-g99-requirements
+    - ref: interface-protection-panel
+    resources:
+    - label: ENA - 主网失电保护
+      url: https://www.energynetworks.org/
+    - label: IEEE 1547 - 分布式发电并网
+      url: https://standards.ieee.org/
+- id: uk-power-system
+  title: 英国电力系统
+  items:
+  - id: uk-network-structure
+    title: 英国网络结构
+    description: 大不列颠电力系统的组织结构：系统运营商（NESO）、输电所有者和配电网运营商。理解角色、职责和监管框架。
+    prerequisites:
+    - power-system-fundamentals/power-system-anti-islanding/Anti-Islanding Protection
+    outcomes:
+    - 识别 NESO、输电所有者和 DNO 的角色
+    - 理解英国监管框架
+    - 掌握行业组织结构
+    concepts:
+    - ref: gb-system-overview
+    - ref: national-energy-system-operator-neso
+    - ref: transmission-owners-tos
+    - ref: distribution-network-operators-dnos
+    - ref: regulatory-framework
+    resources:
+    - label: National Grid ESO - 关于我们
+      url: https://www.neso.energy/
+    - label: Ofgem - 网络监管
+      url: https://www.ofgem.gov.uk/
+  - id: uk-voltage-levels
+    title: 英国电压等级
+    description: 大不列颠电力系统使用的标准电压等级，从 400kV 输电到 230V 用户供电。理解各网络之间的层级和接口点。
+    prerequisites:
+    - power-system-fundamentals/uk-network-structure/UK Network Structure
+    outcomes:
+    - 识别英国电压等级及其应用
+    - 理解变电站层级和接口点
+    - 为不同接入选择合适电压
+    concepts:
+    - ref: transmission-voltages
+    - ref: distribution-voltages
+    - ref: interface-points
+    - ref: substation-diagram
+    - ref: nominal-vs-declared-voltage
+    resources:
+    - label: ENA - 电力网络概述
+      url: https://www.energynetworks.org/
+    - label: National Grid - 网络路径图
+      url: https://www.nationalgrid.com/
+  - id: uk-standards
+    title: 英国标准与工程建议
+    description: 指导英国电力系统设计与运行的关键技术标准。针对接入、电能质量和规划标准的工程建议。
+    prerequisites:
+    - power-system-fundamentals/uk-voltage-levels/UK Voltage Levels
+    outcomes:
+    - 将相关工程建议应用于项目
+    - 评估电能质量合规性（闪变、谐波、不平衡）
+    - 熟悉英国接入要求
+    concepts:
+    - ref: engineering-recommendations-overview
+    - ref: g99-generator-connections
+    - ref: g100-export-limiting
+    - ref: p28-voltage-fluctuations
+    - ref: p29-voltage-unbalance
+    - ref: g5-harmonics
+    - ref: other-key-standards
+    resources:
+    - label: ENA - 工程建议
+      url: https://www.energynetworks.org/industry-hub/resource-library
+    - label: National Grid ESO - 电网规程
+      url: https://www.neso.energy/industry-information/codes/grid-code
+  - id: uk-system-operation
+    title: 英国系统运行基础
+    description: 大不列颠电力系统如何实时平衡。理解频率控制、平衡机制和约束管理。
+    prerequisites:
+    - power-system-fundamentals/uk-standards/UK Standards and Engineering Recommendations
+    outcomes:
+    - 解释如何维持系统频率
+    - 理解平衡机制基础
+    - 描述约束管理方法
+    concepts:
+    - ref: frequency-control
+    - ref: balancing-mechanism
+    - ref: constraint-management
+    - ref: demand-forecasting
+    - ref: future-challenges
+    resources:
+    - label: National Grid ESO - 平衡服务
+      url: https://www.neso.energy/industry-information/balancing-services
+    - label: ELEXON - 不平衡定价
+      url: https://www.elexon.co.uk/
+    - label: Grid Watch - 大不列颠电网实时数据
+      url: https://gridwatch.co.uk/

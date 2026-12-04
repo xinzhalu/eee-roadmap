@@ -36,6 +36,9 @@ const { lesson } = Astro.props;
 const sp = lesson.simulatorProps as Record<string, unknown>;
 const stackupLayers = (sp['layers'] as 2 | 4 | 6 | 8) ?? 4;
 const stackupInteractive = (sp['interactive'] as boolean) ?? true;
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 ---
 
 <Layout
@@ -49,7 +52,7 @@ const stackupInteractive = (sp['interactive'] as boolean) ?? true;
 
       <!-- Breadcrumb -->
       <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
-        <a href={internalHref('learn/pcb')}>PCB Lessons</a>
+        <a href={internalHref('learn/pcb')}>{t('PCB Lessons','PCB 课程')}</a>
         <span aria-hidden="true"> / </span>
         <span>{lesson.title}</span>
       </nav>
@@ -60,7 +63,7 @@ const stackupInteractive = (sp['interactive'] as boolean) ?? true;
           <span class={`lesson-badge lesson-badge--${lesson.difficulty}`}>
             {lesson.difficulty}
           </span>
-          <span class="lesson-badge lesson-badge--domain">PCB Design</span>
+          <span class="lesson-badge lesson-badge--domain">{t('PCB Design','PCB 设计')}</span>
         </div>
         <h1 class="lesson-title">{lesson.title}</h1>
         <p class="lesson-desc">{lesson.description}</p>
@@ -104,7 +107,7 @@ const stackupInteractive = (sp['interactive'] as boolean) ?? true;
       <!-- Related roadmap topics -->
       {lesson.relatedConcepts && lesson.relatedConcepts.length > 0 && (
         <div class="related-concepts">
-          <span class="related-concepts__label">Related roadmap topics:</span>
+          <span class="related-concepts__label">{isZh ? '相关路线主题：' : 'Related roadmap topics:'}</span>
           {lesson.relatedConcepts.map(rc => (
             <a
               href={internalHref(`roadmaps/${rc.trackSlug}#${rc.topicId}`)}
@@ -119,7 +122,7 @@ const stackupInteractive = (sp['interactive'] as boolean) ?? true;
       <!-- Footer nav -->
       <div class="lesson-footer-nav">
         <a href={internalHref('learn/pcb')} class="btn">
-          ← All PCB lessons
+          ← {t('All PCB lessons','全部 PCB 课程')}
         </a>
       </div>
 

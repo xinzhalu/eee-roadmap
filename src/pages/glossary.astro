@@ -39,15 +39,18 @@ for (const letter of Object.keys(grouped)) {
 
 // Count for stats
 const termCount = terms.length;
+
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
 ---
 
 <Layout title="Glossary" needsKatex>
   <Header />
   <main id="main-content" class="glossary-page">
     <div class="container py-12">
-      <h1 class="text-2xl font-bold mb-2">Glossary</h1>
+      <h1 class="text-2xl font-bold mb-2">{t('Glossary','术语表')}</h1>
       <p class="text-muted mb-6">
-        {termCount} terms and acronyms across all tracks.
+        {isZh ? `${termCount} 个术语与缩写，覆盖全部路线。` : `${termCount} terms and acronyms across all tracks.`}
       </p>
 
       <!-- Search filter -->

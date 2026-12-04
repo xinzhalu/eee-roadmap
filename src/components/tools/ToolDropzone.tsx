@@ -3,6 +3,9 @@
 
 import { useState, useCallback, useId } from 'react';
 
+const __EEE_ZH = import.meta.env.BASE_URL.endsWith('/zh/');
+const L = (en: string, zh: string) => (__EEE_ZH ? zh : en);
+
 export interface DropzoneSlot {
   /** Logical slot name (matches Python tool input.name). */
   name: string;
@@ -126,7 +129,7 @@ function SlotZone({
             color: 'var(--color-text-muted)',
           }}
         >
-          drop or click — accepts {slot.accept}
+          {L('drop or click — accepts','拖放或点击——支持')} {slot.accept}
           <input
             id={inputId}
             type="file"

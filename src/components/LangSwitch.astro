@@ -1,0 +1,95 @@
+---
+// Language switcher: EN <-> ZH
+// EN lives at /, ZH lives at /zh/
+// Uses the current path to jump to the equivalent page in the other language.
+const baseUrl = import.meta.env.BASE_URL;
+const isZh = baseUrl.endsWith('/zh/');
+---
+
+<a
+  class="lang-switch"
+  href="#"
+  data-lang-switch
+  data-lang={isZh ? 'zh' : 'en'}
+  data-lang-base={baseUrl.replace(/zh\/$/, '')}
+  aria-label={isZh ? 'Switch to English' : '切换到中文'}
+  title={isZh ? 'Switch to English' : '切换到中文'}
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3.5 9h17M3.5 15h17" />
+    <path d="M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18" />
+  </svg>
+  <span class="lang-switch__label">{isZh ? 'EN' : '中文'}</span>
+</a>
+
+<script>
+  (() => {
+    // Derive the base path at runtime so this works at "/" and at
+    // "/<repo>/" alike. `data-lang-base` is the EN base (e.g. "/eee-roadmap/").
+    const probe = document.querySelector('[data-lang-switch]');
+    const EN_BASE = (probe && probe.dataset.langBase) || '/';
+    const ZH_BASE = EN_BASE.replace(/\/$/, '/') + 'zh/';
+
+    document.querySelectorAll('[data-lang-switch]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const cur = el.getAttribute('data-lang'); // 'en' | 'zh'
+        const path = window.location.pathname;
+        const hash = window.location.hash || '';
+
+        if (cur === 'en') {
+          // english page -> zh equivalent
+          const rel = path.startsWith(EN_BASE) ? path.slice(EN_BASE.length) : path.replace(/^\//, '');
+          localStorage.setItem('eee-lang', 'zh');
+          window.location.href = ZH_BASE + rel + hash;
+        } else {
+          // zh page -> english equivalent
+          const rel = path.startsWith(ZH_BASE) ? path.slice(ZH_BASE.length) : path.replace(/^\/zh\//, '');
+          localStorage.setItem('eee-lang', 'en');
+          window.location.href = EN_BASE + rel + hash;
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--color-text);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .lang-switch:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .lang-switch svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  .lang-switch__label {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  @media (width <= 480px) {
+    .lang-switch__label {
+      display: none;
+    }
+  }
+</style>

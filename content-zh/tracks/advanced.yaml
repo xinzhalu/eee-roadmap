@@ -1,0 +1,397 @@
+meta:
+  title: 高级
+  description: 专业方向：电源、控制、射频、通信。
+  icon: zap
+  featured: true
+  category: core
+  order: 3
+sections:
+- id: power-electronics
+  title: 电力电子
+  items:
+  - id: dc-dc-converters
+    title: DC-DC 变换器
+    description: 高效地改变电压等级。Buck 降压，Boost 升压，Buck-Boost 可升可降。开关变换器的效率远高于线性稳压器——对电池供电设备至关重要。
+    prerequisites:
+    - fundamentals/inductors/Inductors & Transformers
+    - fundamentals/diodes/Diodes
+    - core/transistors/Transistors
+    outcomes:
+    - 分析 Buck、Boost 和 Buck-Boost 拓扑
+    - 计算目标输出电压所需的占空比
+    - 设计电感值和电容值
+    - 理解连续导通与断续导通
+    concepts:
+    - ref: buck-converter
+    - ref: boost-converter
+    - ref: duty-cycle
+    - ref: ccm-dcm
+    resources:
+    - label: MIT OCW 6.334
+      url: https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/
+    - label: All About Circuits - SMPS
+      url: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-11/switched-mode-power-supplies/
+  - id: inverters
+    title: 逆变器与整流器
+    description: 连接交流与直流世界。整流器将交流转换为直流（电源），逆变器将直流转换为交流（电机驱动、太阳能系统）。PWM 技术控制输出波形质量。
+    prerequisites:
+    - advanced/dc-dc-converters/DC-DC Converters
+    - fundamentals/ac-circuits/AC Circuits
+    outcomes:
+    - 设计单相和三相整流器
+    - 分析逆变器开关模式
+    - 理解用于波形合成的 PWM
+    - 计算功率因数与 THD
+    concepts:
+    - ref: bridge-rectifier
+    - ref: h-bridge
+    - ref: pwm
+      override:
+        notes_replace: |-
+          脉宽调制通过在两个电平之间快速切换来产生平均电压。占空比决定该平均值。
+
+          ![PWM 原理](https://upload.wikimedia.org/wikipedia/commons/8/8e/Pwm.svg)
+
+          ## 正弦脉宽调制（SPWM）
+
+          对于产生交流电的逆变器，占空比按正弦规律变化：
+
+          $$D(t) = 0.5 + 0.5 \cdot m \cdot \sin(\omega t)$$
+
+          其中 $m$ 是调制指数（0 到 1）。
+
+          基波输出电压：
+
+          $$V_{1,rms} = \frac{m \cdot V_{dc}}{\sqrt{2}}$$
+
+          ## 开关频率选择
+
+          更高的 $f_{sw}$ 优点：
+          - 谐波被推到更高频率（更易滤波）
+          - 滤波电感和电容更小
+
+          更高的 $f_{sw}$ 缺点：
+          - 更高的开关损耗
+          - 更多 EMI
+          - 栅极驱动限制
+
+          典型范围：电机驱动为 10–100 kHz，音频为 100 kHz 以上。
+
+          ## 三相 PWM
+
+          三个 H 桥臂，调制信号相位相差 120°。对于三相系统，空间矢量调制（SVM）比简单 SPWM 更高效。
+
+          ## 死区效应
+
+          死区会导致输出电压失真，尤其在低电流时，失真占基波的比例更大。大多数现代电机驱动 IC 中都有补偿技术。
+    - ref: thd
+    resources:
+    - label: MIT OCW 6.334
+      url: https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/
+  - id: power-devices
+    title: 功率半导体器件
+    description: MOSFET 和 IGBT 承担主要工作。理解开关损耗、热管理和安全工作区。器件选型决定功率级的效率、尺寸和成本。
+    prerequisites:
+    - core/transistors/Transistors
+    - advanced/dc-dc-converters/DC-DC Converters
+    outcomes:
+    - 为应用选择合适的功率器件
+    - 计算开关损耗和导通损耗
+    - 设计散热器以满足热管理要求
+    - 理解栅极驱动要求
+    concepts:
+    - ref: power-mosfet
+    - ref: igbt
+    - ref: switching-losses
+    - ref: thermal-design
+    optional: true
+    resources:
+    - label: MIT OCW 6.334
+      url: https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/
+    - label: Infineon 功率器件
+      url: https://www.infineon.com/cms/en/product/power/
+- id: control-systems
+  title: 控制系统
+  items:
+  - id: feedback-control
+    title: 反馈控制基础
+    description: 让系统按你的意愿运行。反馈将实际输出与期望设定值进行比较，并相应调整输入。负反馈使系统稳定，正反馈可能引起振荡。这是自动化的基础。
+    prerequisites:
+    - core/laplace-z-transform/Laplace Transform
+    - core/signal-basics/Signals & Systems
+    outcomes:
+    - 分析开环和闭环系统
+    - 从框图推导传递函数
+    - 理解稳态误差
+    - 利用极点位置判定系统稳定性
+    concepts:
+    - ref: open-closed-loop
+    - ref: transfer-function
+    - ref: steady-state-error
+    - ref: stability
+    resources:
+    - label: Brian Douglas - 控制系统
+      url: https://www.youtube.com/@BrianDouglas
+    - label: MIT OCW 反馈控制
+      url: https://ocw.mit.edu/courses/16-06-principles-of-automatic-control-fall-2012/
+  - id: pid-control
+    title: PID 控制器
+    description: 工业控制的主力军。比例项减小误差，积分项消除稳态误差，微分项预测并阻尼振荡。调好这三个增益，即可解决大多数控制问题。
+    prerequisites:
+    - advanced/feedback-control/Feedback Control Fundamentals
+    outcomes:
+    - 为简单系统设计 PID 控制器
+    - 使用多种方法整定 PID 增益
+    - 理解各增益项的作用
+    - 在软件和硬件中实现 PID
+    concepts:
+    - ref: p-i-d-terms
+    - ref: tuning-methods
+    - ref: anti-windup
+    - ref: derivative-kick
+    resources:
+    - label: Brian Douglas - PID
+      url: https://www.youtube.com/@BrianDouglas
+    - label: Neso Academy - 控制
+      url: https://www.nesoacademy.org/ee/06-control-systems
+  - id: stability-analysis
+    title: 稳定性分析
+    description: 在动手搭建之前，先证明你的系统不会振荡或失控。Bode 图显示频率响应，Nyquist 图揭示稳定裕度，根轨迹图展示极点随增益变化如何移动。
+    prerequisites:
+    - advanced/pid-control/PID Controllers
+    - Complex Analysis
+    outcomes:
+    - 绘制并解读 Bode 图
+    - 确定增益裕度和相位裕度
+    - 应用 Nyquist 稳定性判据
+    - 使用根轨迹进行控制器设计
+    concepts:
+    - ref: bode-plot
+    - ref: gain-phase-margin
+    - ref: nyquist
+    - ref: root-locus
+    optional: true
+    resources:
+    - label: Brian Douglas - 稳定性
+      url: https://www.youtube.com/@BrianDouglas
+    - label: Engineering Media - 控制
+      url: https://engineeringmedia.com/
+- id: rf-microwave
+  title: 射频与微波
+  items:
+  - id: transmission-lines
+    title: 传输线
+    description: 在高频下，导线变成分布电路。特性阻抗、反射和驻波占据主导。必须匹配阻抗，否则功率会因反射而损失。50Ω 标准的存在自有其道理。
+    prerequisites:
+    - fundamentals/ac-circuits/AC Circuits
+    - Electromagnetism
+    outcomes:
+    - 计算特性阻抗
+    - 理解反射与 VSWR
+    - 使用传输线方程
+    - 设计匹配网络
+    concepts:
+    - ref: characteristic-impedance
+    - ref: reflection-coefficient
+    - ref: vswr
+    - ref: matching
+    resources:
+    - label: W2AEW 射频教程
+      url: https://www.qsl.net/w2aew/
+    - label: Tutorials Point - 微波
+      url: https://www.tutorialspoint.com/microwave_engineering/index.htm
+  - id: smith-chart
+    title: Smith 圆图
+    description: 一种把复杂的阻抗计算转化为几何关系的图形工具。绘制阻抗、读取反射、设计匹配网络。它曾令人费解，如今是射频工作中最好的伙伴。
+    prerequisites:
+    - advanced/transmission-lines/Transmission Lines
+    - Complex numbers
+    outcomes:
+    - 熟练使用 Smith 圆图
+    - 在阻抗与反射系数之间转换
+    - 设计 L 型和 π 型匹配网络
+    - 结合 Smith 圆图使用 VNA 数据
+    concepts:
+    - ref: impedance-mapping
+    - ref: matching-network-design
+    - ref: vna-measurements
+    resources:
+    - label: W2AEW - Smith 圆图
+      url: https://www.qsl.net/w2aew/
+  - id: antennas
+    title: 天线基础
+    description: 电路与自由空间之间的接口。偶极天线简单有效，八木天线增加方向性，贴片天线适合狭小空间。阻抗匹配与辐射方向图决定性能。
+    prerequisites:
+    - advanced/transmission-lines/Transmission Lines
+    - fundamentals/maxwell-equations/Maxwell's Equations helpful
+    outcomes:
+    - 理解天线辐射方向图
+    - 计算偶极天线与单极天线的特性
+    - 将天线与传输线匹配
+    - 解读天线规格（增益、波束宽度）
+    concepts:
+    - ref: radiation-pattern
+    - ref: gain
+    - ref: polarization
+    - ref: impedance-matching
+    optional: true
+    resources:
+    - label: ARRL 天线手册（概念）
+      url: https://www.arrl.org/arrl-antenna-book
+- id: communications
+  title: 通信系统
+  items:
+  - id: modulation
+    title: 模拟与数字调制
+    description: 将信息编码到载波上。模拟音频用 AM 和 FM，数字数据用 ASK/FSK/PSK，高频谱效率用 QAM。调制方式的选择需要在带宽、功率和抗噪性之间权衡。
+    prerequisites:
+    - core/fourier-analysis/Fourier Analysis
+    - core/signal-basics/Signals & Systems
+    outcomes:
+    - 分析 AM 和 FM 信号
+    - 理解数字调制方案
+    - 计算带宽需求
+    - 比较不同方案的 BER 性能
+    concepts:
+    - ref: am-fm
+    - ref: ask-fsk-psk
+    - ref: qam
+    - ref: bandwidth-efficiency
+    resources:
+    - label: All About Circuits - 调制
+      url: https://www.allaboutcircuits.com/textbook/radio-frequency-analysis-design/
+    - label: Tutorials Point - 通信
+      url: https://www.tutorialspoint.com/analog_communication/index.htm
+  - id: channel-coding
+    title: 信道编码与纠错
+    description: 利用冗余对抗噪声。奇偶校验位检测单个错误，汉明码纠正单个错误，卷积码和 Turbo 码逼近理论极限。对可靠数字通信至关重要。
+    prerequisites:
+    - core/boolean-logic-gates/Digital Logic basics
+    - Probability concepts
+    outcomes:
+    - 实现简单的错误检测方案
+    - 理解汉明码原理
+    - 计算码率和开销
+    - 领会香农信道容量定理
+    concepts:
+    - ref: parity
+    - ref: hamming-code
+    - ref: crc
+    - ref: shannon-limit
+    optional: true
+    resources:
+    - label: Ben Eater - 错误检测
+      url: https://eater.net/
+    - label: 3Blue1Brown - 汉明码
+      url: https://www.youtube.com/watch?v=X8jsijhllIA
+  - id: wireless-systems
+    title: 无线系统设计
+    description: 综合起来：发射机、信道、接收机。链路预算预测距离，衰落模型刻画真实环境损伤，协议管理接入。从 WiFi 到蜂窝到卫星。
+    prerequisites:
+    - advanced/modulation/Modulation
+    - advanced/antennas/Antenna basics
+    outcomes:
+    - 计算无线系统的链路预算
+    - 理解传播和衰落效应
+    - 分析接收机灵敏度要求
+    - 比较不同无线标准
+    concepts:
+    - ref: link-budget
+    - ref: path-loss
+    - ref: fading
+    - ref: rssi
+    optional: true
+    resources:
+    - label: Tutorials Point - 无线
+      url: https://www.tutorialspoint.com/wireless_communication/index.htm
+    - label: All About Circuits - 射频设计
+      url: https://www.allaboutcircuits.com/textbook/radio-frequency-analysis-design/
+- id: power-systems
+  title: 电力系统
+  items:
+  - id: power-generation
+    title: 发电
+    description: 电力是如何产生的。同步发电机将机械能转换为电能，无论机械能来自汽轮机、水轮机、风电还是燃气。理解发电基础知识对电网集成很重要。
+    prerequisites:
+    - fundamentals/ac-circuits/AC Circuits
+    - fundamentals/magnetic-fields/Electromagnetism
+    outcomes:
+    - 理解同步发电机运行
+    - 计算输出功率和效率
+    - 分析发电机等效电路
+    - 理解励磁和电压调节
+    concepts:
+    - ref: synchronous-generator
+    - ref: prime-movers
+    - ref: excitation
+    - ref: grid-synchronization
+      override:
+        notes_replace: |
+          **同步** - 将发电机连接到电网需要匹配电压、频率、相位和相序。
+
+          **并联的四个条件：**
+          1. **电压幅值**：发电机 ≈ 电网（在 5% 以内）
+          2. **频率**：发电机 ≈ 电网（在 0.1 Hz 以内）
+          3. **相位角**：同相（相差 0°）
+          4. **相序**：旋转方向相同（ABC = ABC）
+
+          **同步方法：**
+
+          **手动（同步指示器）：**
+          - 指针旋转：快 = 频率差
+          - 位置 = 相位角
+          - 当指针在 12 点位置并缓慢顺时针移动时闭合断路器
+
+          **自动同步器：**
+          - 测量所有参数
+          - 调节调速器（频率）和 AVR（电压）
+          - 在最佳时刻闭合断路器
+
+          **不同步时会发生什么：**
+          - 电压不匹配：环流（无功潮流）
+          - 频率不匹配：振荡、潜在不稳定
+          - 相位不匹配：严重的电流暂态、机械冲击
+          - 相序错误：灾难性 - 实际上造成相间短路
+
+          **同步检查继电器（25）**：除非满足条件，否则阻止断路器闭合。对发电机和电网的关键保护。
+    resources:
+    - label: All About Circuits - 交流电机
+      url: https://www.allaboutcircuits.com/textbook/alternating-current/chpt-13/introduction-ac-motors/
+  - id: power-transmission
+    title: 电力传输与分配
+    description: 将电力从发电机输送到负载。高电压可降低远距离传输损耗，变压器用于升压和降压。理解电网有助于设计接入电网的系统。
+    prerequisites:
+    - advanced/power-generation/Power Generation
+    - fundamentals/inductors/Transformers
+    outcomes:
+    - 计算输电线路损耗
+    - 理解为什么高电压可降低损耗
+    - 分析变压器连接（三角形/星形）
+    - 阅读单线图
+    concepts:
+    - ref: transmission-losses
+    - ref: voltage-levels
+    - ref: delta-wye
+    - ref: single-line-diagrams
+    resources:
+    - label: All About Circuits - 功率因数
+      url: https://www.allaboutcircuits.com/textbook/alternating-current/chpt-11/power-factor/
+  - id: power-quality
+    title: 电能质量与保护
+    description: 实际电力中存在谐波、电压暂降和浪涌。电能质量问题会损坏设备并降低效率。保护系统检测故障并在损坏扩散前将其隔离。
+    prerequisites:
+    - advanced/power-transmission/Power Transmission basics
+    outcomes:
+    - 识别常见电能质量问题
+    - 理解谐波来源与影响
+    - 设计基本保护方案
+    - 选择合适的保护器件
+    concepts:
+    - ref: harmonics
+    - ref: sags-swells
+    - ref: protective-relays
+    - ref: grounding
+    optional: true
+    resources:
+    - label: 电能质量入门
+      url: https://www.powerqualityworld.com/

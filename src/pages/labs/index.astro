@@ -3,6 +3,7 @@
 // Groups all lesson exercises by domain.
 
 import Layout from '../../layouts/Layout.astro';
+import zhMeta from '../../i18n/zh-meta.json';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { internalHref } from '../../utils/url';
@@ -120,6 +121,10 @@ const domainGroups = [
 ];
 
 const totalLessons = domainGroups.reduce((n, g) => n + g.lessons.length, 0);
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const zhm = (s: string) => (isZh ? ((zhMeta as Record<string,string>)[s] || s) : s);
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 ---
 
 <Layout title="Interactive Labs" description="Hands-on interactive labs for electrical and electronic engineering — circuit simulators, PCB tools, digital logic, semiconductor physics, and power systems.">
@@ -129,10 +134,11 @@ const totalLessons = domainGroups.reduce((n, g) => n + g.lessons.length, 0);
 
       <!-- Page header -->
       <p class="font-mono text-xs uppercase tracking-widest text-muted mb-2">// interactive labs</p>
-      <h1 class="page-title">Labs</h1>
+      <h1 class="page-title">{t('Labs','实验室')}</h1>
       <p class="page-desc">
-        {totalLessons} interactive exercises across 5 domains. Each lab pairs a live simulator with a
-        step-by-step tutorial — no install required.
+        {isZh
+          ? `${totalLessons} 个交互式练习，覆盖 5 个领域。每个实验室配一个实时仿真器和分步教程——无需安装。`
+          : `${totalLessons} interactive exercises across 5 domains. Each lab pairs a live simulator with a step-by-step tutorial — no install required.`}
       </p>
 
       <!-- Domain sections -->
@@ -140,9 +146,9 @@ const totalLessons = domainGroups.reduce((n, g) => n + g.lessons.length, 0);
         <section class="domain-section" id={group.id}>
           <div class="domain-header">
             <div class="domain-header__left">
-              <h2 class="domain-title">{group.label}</h2>
+              <h2 class="domain-title">{zhm(group.label)}</h2>
             </div>
-            <p class="domain-desc">{group.description}</p>
+            <p class="domain-desc">{zhm(group.description)}</p>
           </div>
 
           <div class="lesson-grid">
@@ -151,10 +157,10 @@ const totalLessons = domainGroups.reduce((n, g) => n + g.lessons.length, 0);
                 href={lesson.href}
                 class={`lesson-card lesson-card--${lesson.difficulty}`}
               >
-                <span class="lesson-card__badge">{lesson.difficulty}</span>
-                <h3 class="lesson-card__title">{lesson.title}</h3>
-                <p class="lesson-card__desc">{lesson.description}</p>
-                <span class="lesson-card__meta">{lesson.steps} steps &nbsp;·&nbsp; open lab →</span>
+                <span class="lesson-card__badge">{isZh ? ({beginner:'入门',intermediate:'进阶',advanced:'高级'} as any)[lesson.difficulty] || lesson.difficulty : lesson.difficulty}</span>
+                <h3 class="lesson-card__title">{zhm(lesson.title)}</h3>
+                <p class="lesson-card__desc">{zhm(lesson.description)}</p>
+                <span class="lesson-card__meta">{lesson.steps} {isZh ? '步' : 'steps'} &nbsp;·&nbsp; {isZh ? '打开实验室' : 'open lab'} →</span>
               </a>
             ))}
           </div>

@@ -28,6 +28,8 @@ const runtimeLabel: Record<string, string> = {
   python: 'python · pyodide',
   snippet: 'copy-paste',
 };
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+
 ---
 
 <Layout title={tool.title} description={tool.description}>
@@ -89,7 +91,7 @@ const runtimeLabel: Record<string, string> = {
       )}
 
       <div class="tool-footer-nav">
-        <a href={internalHref('tools')} class="btn">← All tools</a>
+        <a href={internalHref('tools')} class="btn">← {isZh ? '全部工具' : 'All tools'}</a>
       </div>
 
     </div>

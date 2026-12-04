@@ -1,0 +1,454 @@
+_meta:
+  domain: signals-systems
+  description: 信号处理、傅里叶/拉普拉斯分析与系统理论
+concepts:
+  bandwidth:
+    name: 带宽
+    notes: |-
+      带宽衡量信号占据多少频率“空间”。
+      不同应用有不同的定义。
+
+      **3dB 带宽：**
+      满足 $|X(\omega)| \geq |X(\omega_{max})|/\sqrt{2}$ 的频率范围
+
+      ![带宽定义](https://upload.wikimedia.org/wikipedia/commons/0/01/Bandwidth_2.svg)
+
+      **零点到零点带宽：**
+      频谱中首个零点之间的距离。
+
+      **等效噪声带宽：**
+      与曲线下面积相同的矩形滤波器的宽度。
+
+      **时间带宽积：**
+      一项基本权衡——不可能同时拥有短持续时间与窄带宽。
+
+      $$\Delta t \cdot \Delta f \geq \frac{1}{4\pi}$$
+
+      等号仅对高斯脉冲成立。
+
+      **实际意义：**
+      - 脉冲越短，所需带宽越宽
+      - 滤波器截止越陡，所需冲激响应越长
+      - 通信速率受可用带宽限制（香农）
+
+      **帕塞瓦尔定理：**
+      总能量在时域与频域中相同：
+
+      $$\int_{-\infty}^{\infty} |x(t)|^2 dt = \frac{1}{2\pi}\int_{-\infty}^{\infty} |X(j\omega)|^2 d\omega$$
+
+      由此可从频谱计算能量。
+  continuous-vs-discrete:
+    name: 连续与离散
+    notes: |
+      信号根据其自变量（通常是时间）分为两种基本类型。
+
+      **连续时间（CT）信号：**
+      对所有实数 $t$ 都有定义：$x(t), \quad t \in \mathbb{R}$
+
+      示例：麦克风电压、温度传感器输出
+
+      **离散时间（DT）信号：**
+      仅在整数索引处定义：$x[n], \quad n \in \mathbb{Z}$
+
+      示例：采样音频、数字传感器读数
+
+      ![离散信号表示](https://upload.wikimedia.org/wikipedia/commons/6/67/Digital.signal.discret.svg)
+
+      **采样关系：**
+
+      $$x[n] = x(nT_s)$$
+
+      其中 $T_s$ 是采样周期，$f_s = 1/T_s$ 是采样频率。
+
+      ![采样过程](https://upload.wikimedia.org/wikipedia/commons/c/c3/Signal_Sampling.png)
+
+      **奈奎斯特定理：**
+      为了完美重建信号，采样频率至少应为最高频率的两倍：
+
+      $$f_s > 2f_{max}$$
+
+      违反该条件会导致混叠——高频会伪装成低频。
+
+      **模拟与数字：**
+      - 模拟：连续时间且连续幅度
+      - 数字：离散时间且量化幅度
+      - 采样：离散时间、连续幅度（理论）
+
+      **离散为何重要：**
+      所有现代信号处理都是数字的。理解这两个域及其相互关系至关重要。
+  convolution:
+    name: 卷积
+    notes: |
+      卷积是线性时不变（LTI）系统的基本运算。若已知冲激响应，就能求出任意输入对应的输出。
+
+      **连续时间卷积：**
+
+      $$y(t) = x(t) * h(t) = \int_{-\infty}^{\infty} x(\tau)h(t-\tau) \, d\tau$$
+
+      **离散时间卷积：**
+
+      $$y[n] = x[n] * h[n] = \sum_{k=-\infty}^{\infty} x[k]h[n-k]$$
+
+      ![卷积动画](https://upload.wikimedia.org/wikipedia/commons/6/6a/Convolution_of_box_signal_with_itself2.gif)
+
+      **图解卷积步骤：**
+      1. 翻转 $h(\tau)$ 得到 $h(-\tau)$
+      2. 平移 $t$ 得到 $h(t-\tau)$
+      3. 相乘 $x(\tau) \cdot h(t-\tau)$
+      4. 对乘积积分（求和）
+      5. 对所有 $t$ 值重复
+
+      ![卷积示意图](https://upload.wikimedia.org/wikipedia/commons/9/97/Convolution3.svg)
+
+      **关键性质：**
+
+      | 性质 | 表达式 |
+      |----------|------------|
+      | 交换律 | $x * h = h * x$ |
+      | 结合律 | $(x * h_1) * h_2 = x * (h_1 * h_2)$ |
+      | 分配律 | $x * (h_1 + h_2) = x*h_1 + x*h_2$ |
+      | 恒等性 | $x * \delta = x$ |
+
+      **频域捷径：**
+
+      $$\mathcal{F}\{x * h\} = X(\omega) \cdot H(\omega)$$
+
+      时域卷积 = 频域相乘！
+      这就是我们使用傅里叶变换的原因。
+
+      **实际解释：**
+      - 与冲激响应卷积 = 滤波
+      - 与矩形脉冲卷积 = 滑动平均
+      - 与高斯函数卷积 = 平滑/模糊
+
+      详细示例见 [DSPGuide 卷积章节](https://www.dspguide.com/CH6.PDF)。
+  fourier-series:
+    name: 傅里叶级数
+    notes: |
+      任何周期信号都可以表示为谐波相关的正弦波之和，即傅里叶级数。
+
+      **三角函数形式：**
+
+      $$x(t) = a_0 + \sum_{n=1}^{\infty}[a_n\cos(n\omega_0 t) + b_n\sin(n\omega_0 t)]$$
+
+      **系数：**
+
+      $$a_0 = \frac{1}{T}\int_0^T x(t) \, dt \quad \text{(直流分量)}$$
+
+      $$a_n = \frac{2}{T}\int_0^T x(t)\cos(n\omega_0 t) \, dt$$
+
+      $$b_n = \frac{2}{T}\int_0^T x(t)\sin(n\omega_0 t) \, dt$$
+
+      **复指数形式（更优雅）：**
+
+      $$x(t) = \sum_{n=-\infty}^{\infty} c_n e^{jn\omega_0 t}$$
+
+      $$c_n = \frac{1}{T}\int_0^T x(t)e^{-jn\omega_0 t} \, dt$$
+
+      ![方波傅里叶级数](https://upload.wikimedia.org/wikipedia/commons/1/1a/Fourier_series_square_wave_circles_animation.svg)
+
+      **示例：方波**
+
+      $$x(t) = \frac{4}{\pi}\left(\sin(\omega_0 t) + \frac{1}{3}\sin(3\omega_0 t) + \frac{1}{5}\sin(5\omega_0 t) + ...\right)$$
+
+      只含奇次谐波！偶函数只含余弦项，奇函数只含正弦项。
+
+      ![傅里叶级数可视化](https://upload.wikimedia.org/wikipedia/commons/b/bc/Fourier_Series.svg)
+
+      **吉布斯现象：**
+      在不连续点处，无论取多少项，傅里叶级数都会产生约 9% 的过冲。这是本质特性，而非缺陷。
+
+      **收敛性：**
+      - 狄利克雷条件保证大多数实际信号收敛
+      - 在不连续点处收敛到跳变的中点
+  fourier-transform:
+    name: 傅里叶变换
+    notes: |
+      傅里叶变换将傅里叶级数推广到非周期信号，给出连续频谱而非离散谐波。
+
+      **正变换：**
+
+      $$X(j\omega) = \int_{-\infty}^{\infty} x(t)e^{-j\omega t} \, dt$$
+
+      **逆变换：**
+
+      $$x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(j\omega)e^{j\omega t} \, d\omega$$
+
+      ![时域与频域的关系](https://upload.wikimedia.org/wikipedia/commons/7/72/Fourier_transform_time_and_frequency_domains.gif)
+
+      **常用变换对：**
+
+      | 时域 | 频域 |
+      |-------------|------------------|
+      | $\delta(t)$ | $1$ |
+      | $1$ | $2\pi\delta(\omega)$ |
+      | $e^{-at}u(t)$ | $\frac{1}{a+j\omega}$ |
+      | $e^{-a\|t\|}$ | $\frac{2a}{a^2+\omega^2}$ |
+      | $\text{rect}(t/T)$ | $T\text{sinc}(\omega T/2)$ |
+      | $\cos(\omega_0 t)$ | $\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]$ |
+
+      **关键性质：**
+
+      | 性质 | 时域 | 频域 |
+      |----------|-------------|------------------|
+      | 线性 | $ax(t)+by(t)$ | $aX(\omega)+bY(\omega)$ |
+      | 时移 | $x(t-t_0)$ | $e^{-j\omega t_0}X(\omega)$ |
+      | 频移 | $e^{j\omega_0 t}x(t)$ | $X(\omega-\omega_0)$ |
+      | 卷积 | $x(t)*h(t)$ | $X(\omega)H(\omega)$ |
+      | 相乘 | $x(t)y(t)$ | $\frac{1}{2\pi}X(\omega)*Y(\omega)$ |
+      | 微分 | $\frac{dx}{dt}$ | $j\omega X(\omega)$ |
+
+      ![变换关系](https://upload.wikimedia.org/wikipedia/commons/a/a6/Fourier_transform%2C_Fourier_series%2C_DTFT%2C_DFT.svg)
+
+      **对偶性：**
+      时域与频域可以互换——一个域中的性质在另一个域中
+      具有镜像性质。
+  impulse-function:
+    name: 冲激函数
+    notes: |
+      冲激（狄拉克 delta）是一种数学理想化——无限高度、零宽度、单位面积。它是线性系统理论的基础。
+
+      **连续时间冲激 $\delta(t)$：**
+
+      $$\delta(t) = 0 \text{ for } t \neq 0$$
+
+      $$\int_{-\infty}^{\infty} \delta(t) \, dt = 1$$
+
+      ![狄拉克 delta 函数](https://upload.wikimedia.org/wikipedia/commons/4/48/Dirac_distribution_PDF.svg)
+
+      **筛选性质（最重要！）：**
+
+      $$\int_{-\infty}^{\infty} f(t)\delta(t-t_0) \, dt = f(t_0)$$
+
+      冲激在 $t_0$ 处“挑出”函数值。
+
+      **离散时间冲激 $\delta[n]$：**
+
+      $$\delta[n] = \begin{cases} 1, & n=0 \\ 0, & n \neq 0 \end{cases}$$
+
+      比连续时间版本简单得多——只是在 n=0 处高度为 1 的一个样本。
+
+      **单位阶跃函数：**
+
+      $$u(t) = \begin{cases} 1, & t \geq 0 \\ 0, & t < 0 \end{cases}$$
+
+      $$u[n] = \begin{cases} 1, & n \geq 0 \\ 0, & n < 0 \end{cases}$$
+
+      **关系：**
+
+      $$\frac{d}{dt}u(t) = \delta(t)$$
+
+      $$u(t) = \int_{-\infty}^{t} \delta(\tau) \, d\tau$$
+
+      离散情形：$\delta[n] = u[n] - u[n-1]$
+
+      **冲激为何重要：**
+      冲激响应 $h(t)$ 完全表征一个 LTI 系统。
+      任何输入都可以分解为加权、移位的冲激。
+  periodic-signals:
+    name: 周期信号
+    notes: |
+      若信号在经过某个周期 $T$（连续时间，CT）或 $N$（离散时间，DT）后精确重复，则称其为周期信号。
+
+      **连续时间周期信号：**
+
+      $$x(t) = x(t + T) \text{ 对所有 } t$$
+
+      基波频率为 $f_0 = 1/T$ 或 $\omega_0 = 2\pi/T$。
+
+      **离散时间周期信号：**
+
+      $$x[n] = x[n + N] \text{ 对所有 } n$$
+
+      $N$ 必须为正整数。
+
+      ![常见波形](https://upload.wikimedia.org/wikipedia/commons/7/77/Waveforms.svg)
+
+      **常见周期信号：**
+
+      **正弦波：**
+      $$x(t) = A\sin(2\pi f_0 t + \phi) = A\sin(\omega_0 t + \phi)$$
+
+      **方波（傅里叶级数）：**
+      $$x(t) = \frac{4}{\pi}\sum_{n=1,3,5...}^{\infty}\frac{1}{n}\sin(n\omega_0 t)$$
+
+      **三角波：**
+      $$x(t) = \frac{8}{\pi^2}\sum_{n=1,3,5...}^{\infty}\frac{(-1)^{(n-1)/2}}{n^2}\sin(n\omega_0 t)$$
+
+      **锯齿波：**
+      $$x(t) = \frac{2}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\sin(n\omega_0 t)$$
+
+      **离散时间周期性的微妙之处：**
+      并非所有正弦信号在离散时间下都是周期的！
+      $x[n] = \cos(\omega_0 n)$ 仅当 $\omega_0/(2\pi)$ 为有理数时才是周期的。
+
+      **能量信号与功率信号：**
+      - 能量信号：总能量有限，平均功率为零（瞬态信号）
+      - 功率信号：能量无限，平均功率有限（周期信号）
+  poles-and-zeros:
+    name: 极点与零点
+    notes: |
+      极点和零点决定了系统行为的全部特性——稳定性、频率响应和瞬态响应。
+
+      **零点：**使 $H(s) = 0$ 的 $s$ 值（分子 = 0）
+      **极点：**使 $H(s) \to \infty$ 的 $s$ 值（分母 = 0）
+
+      **零极点图：**
+      在复 s 平面中绘制极点（×）和零点（○）。
+
+      ![零极点图](https://upload.wikimedia.org/wikipedia/commons/a/a8/Smoothing_Filter_Pole_Zero_Plot.svg)
+
+      **极点位置与时间响应：**
+
+      | 极点位置 | 时间响应 |
+      |---------------|---------------|
+      | 实数，负 | 衰减指数 |
+      | 实数，正 | 增长指数（不稳定！） |
+      | 共轭复数对，左半平面 | 衰减振荡 |
+      | 共轭复数对，右半平面 | 增长振荡（不稳定！） |
+      | 位于虚轴上 | 持续振荡 |
+
+      **对频率响应的影响：**
+      - 极点在 $|H(j\omega)|$ 中形成峰值
+      - 零点形成陷波/凹陷
+      - 与 jω 轴的距离决定尖锐程度
+  roc:
+    name: 收敛域
+    notes: |
+      收敛域（ROC）指定了变换积分/求和在何处收敛。它对于唯一性和稳定性至关重要。
+
+      **拉普拉斯变换的 ROC：**
+      变换在 $\text{Re}(s) > \sigma_0$ 时收敛，其中
+      $\sigma_0$ 取决于信号。
+
+      **ROC 规则（拉普拉斯）：**
+      - 右边信号：ROC 位于最右侧极点的右侧
+      - 左边信号：ROC 位于最左侧极点的左侧
+      - 双边信号：ROC 为一条带状区域（若存在）
+      - 因果且稳定：ROC 包含 jω 轴并向右延伸
+
+      **Z 变换的 ROC：**
+      对于离散系统，ROC 是 z 平面中的环形区域。
+
+      - 因果信号：ROC 位于最外层极点的外部
+      - 稳定系统：ROC 包含单位圆
+  spectrum:
+    name: 频谱
+    notes: |
+      频谱展示了信号的能量或功率如何在各频率上分布。这就是我们在频域中“看到”信号的方式。
+
+      **幅度谱：**
+
+      $$|X(j\omega)| = \sqrt{\text{Re}(X)^2 + \text{Im}(X)^2}$$
+
+      **相位谱：**
+
+      $$\angle X(j\omega) = \arctan\left(\frac{\text{Im}(X)}{\text{Re}(X)}\right)$$
+
+      ![正弦波频谱](https://upload.wikimedia.org/wikipedia/commons/4/4a/Spectrum_sinewave.svg)
+
+      **单一频率（正弦波）：**
+      纯音在 $\pm f_0$ 处表现为两个冲激。
+
+      **方波频谱：**
+      在奇次谐波处出现冲激，幅度递减（$1/n$）。
+
+      ![方波频谱](https://upload.wikimedia.org/wikipedia/commons/8/81/Spectrum_square.svg)
+
+      **功率谱密度（PSD）：**
+      对于功率信号，PSD 表示单位频率的功率：
+
+      $$S_{xx}(\omega) = \lim_{T\to\infty} \frac{|X_T(\omega)|^2}{T}$$
+
+      **能量谱密度：**
+      对于能量信号：$|X(\omega)|^2$
+
+      **单边与双边：**
+      - 双边：显示负频率（数学上完整）
+      - 单边：将正频率侧加倍，忽略负频率（实际测量）
+
+      实信号具有共轭对称频谱：$X(-\omega) = X^*(\omega)$
+  stability:
+    name: 稳定性
+    notes: |
+      系统如果有界输入产生有界输出，则系统稳定（BIBO 稳定性）。对于 LTI 系统，稳定性完全由极点位置决定。
+
+      ## 极点位置判据
+
+      连续时间 LTI 系统稳定的充要条件是所有极点均具有负实部（位于 s 平面左半平面）。
+
+      | 极点位置 | 系统响应 |
+      |---------------|-----------------|
+      | 左半平面 (LHP) | 衰减指数 — 稳定 |
+      | 右半平面 (RHP) | 增长指数 — 不稳定 |
+      | 位于虚轴上 | 持续振荡 — 临界稳定 |
+
+      ## 极点为何决定稳定性
+
+      每个极点 $p_i$ 对自然响应贡献一项 $e^{p_i t}$。
+
+      如果 $p_i = \sigma + j\omega$，则 $e^{p_i t} = e^{\sigma t}(\cos\omega t + j\sin\omega t)$
+
+      - $\sigma < 0$：衰减
+      - $\sigma > 0$：增长
+      - $\sigma = 0$：既不衰减也不增长
+
+      ## 闭环稳定性
+
+      开环极点与闭环极点并不相同！反馈会移动极点。
+
+      闭环极点是以下方程的根：$1 + G(s)H(s) = 0$
+
+      稳定的开环系统在引入反馈后可能变得不稳定（反之亦然）。
+
+      ## 稳定性分析方法
+
+      - 直接计算：求特征方程的根（高阶时不实用）
+      - Routh-Hurwitz：无需求根的代数判据
+      - 根轨迹：显示极点随增益移动的图解方法
+      - Bode/Nyquist：使用增益裕度和相位裕度的频域方法
+  transfer-function:
+    name: 传递函数
+    notes: |
+      传递函数是在零初始条件下输出与输入的拉普拉斯域比值。它完整地表征了 LTI（线性时不变）系统的行为。
+
+      $$G(s) = \frac{Y(s)}{U(s)}$$
+
+      ## 传递函数的推导
+
+      由微分方程出发：取拉普拉斯变换，假设零初始条件，解出 Y(s)/U(s)。
+
+      示例——RC 低通滤波器：
+
+      $$\tau \frac{dy}{dt} + y = u \quad \xrightarrow{\mathcal{L}} \quad \tau s Y(s) + Y(s) = U(s)$$
+
+      $$G(s) = \frac{Y(s)}{U(s)} = \frac{1}{\tau s + 1}$$
+
+      ## 极点与零点
+
+      传递函数的因式分解形式：
+
+      $$G(s) = K \frac{(s-z_1)(s-z_2)\cdots}{(s-p_1)(s-p_2)\cdots}$$
+
+      零点（$z_i$）：使 $G(s) = 0$ 的取值
+      极点（$p_i$）：使 $G(s) \to \infty$ 的取值
+
+      极点决定稳定性与自然响应。零点影响瞬态形状与频率响应。
+
+      ## 闭环传递函数
+
+      对于前向通路为 $G(s)$ 的单位反馈系统：
+
+      $$T(s) = \frac{G(s)}{1 + G(s)}$$
+
+      带反馈通路 $H(s)$ 时：
+
+      $$T(s) = \frac{G(s)}{1 + G(s)H(s)}$$
+
+      分母 $1 + G(s)H(s) = 0$ 即**特征方程**——其根为闭环极点。
+
+      ## 方框图代数
+
+      串联：$G_1(s) \cdot G_2(s)$
+      并联：$G_1(s) + G_2(s)$
+      反馈：$\frac{G(s)}{1 \pm G(s)H(s)}$

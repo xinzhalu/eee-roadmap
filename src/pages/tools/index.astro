@@ -7,6 +7,12 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { internalHref } from '../../utils/url';
 import type { Tool, ToolCategory } from '../../lib/tools/types';
+import zhMeta from '../../i18n/zh-meta.json';
+
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
+const zhm = (s: string) => (isZh ? ((zhMeta as Record<string,string>)[s] || s) : s);
 
 const toolRaw = import.meta.glob<Tool>('../../data/tools/*.json', { eager: true });
 const tools = Object.values(toolRaw);
@@ -14,33 +20,33 @@ const tools = Object.values(toolRaw);
 const categories: { id: ToolCategory; label: string; description: string }[] = [
   {
     id: 'data',
-    label: 'Data wrangling',
-    description: 'CSV/JSON parsing, cleaning, anonymising — the prep work before a study.',
+    label: t('Data wrangling', '数据整理'),
+    description: t('CSV/JSON parsing, cleaning, anonymising — the prep work before a study.', 'CSV/JSON 解析、清洗、匿名化——研究前的准备工作。'),
   },
   {
     id: 'power-flow',
-    label: 'Power flow & per-unit',
-    description: 'Bulk conversions and post-processing of load-flow results.',
+    label: t('Power flow & per-unit', '潮流与标幺值'),
+    description: t('Bulk conversions and post-processing of load-flow results.', '批量换算与潮流计算结果的后处理。'),
   },
   {
     id: 'fault',
-    label: 'Fault analysis',
-    description: 'Build fault-level tables and reports from solver output.',
+    label: t('Fault analysis', '故障分析'),
+    description: t('Build fault-level tables and reports from solver output.', '从求解器输出生成故障水平表与报告。'),
   },
   {
     id: 'harmonics',
-    label: 'Harmonics',
-    description: 'FFT, THD, G5/5 compliance plotting from time-series data.',
+    label: t('Harmonics', '谐波'),
+    description: t('FFT, THD, G5/5 compliance plotting from time-series data.', '基于时序数据绘制 FFT、THD 与 G5/5 合规性图表。'),
   },
   {
     id: 'reporting',
-    label: 'Report generation',
-    description: 'Word and Excel deliverables straight from a results dictionary.',
+    label: t('Report generation', '报告生成'),
+    description: t('Word and Excel deliverables straight from a results dictionary.', '从结果字典直接产出 Word 与 Excel 交付物。'),
   },
   {
     id: 'macros',
-    label: 'VBA macros',
-    description: 'Excel macros for the daily grunt work that lives outside the browser.',
+    label: t('VBA macros', 'VBA 宏'),
+    description: t('Excel macros for the daily grunt work that lives outside the browser.', '用于浏览器之外日常琐事的 Excel 宏。'),
   },
 ];
 
@@ -57,6 +63,7 @@ const runtimeLabel: Record<string, string> = {
   python: 'python · pyodide',
   snippet: 'copy-paste',
 };
+
 ---
 
 <Layout
@@ -67,12 +74,24 @@ const runtimeLabel: Record<string, string> = {
   <main id="main-content">
     <div class="container py-12">
 
-      <p class="font-mono text-xs uppercase tracking-widest text-muted mb-2">// consulting tools</p>
-      <h1 class="page-title">Tools</h1>
+      {isZh
+        ? <p class="font-mono text-xs uppercase tracking-widest text-muted mb-2">// 工程工具</p>
+        : <p class="font-mono text-xs uppercase tracking-widest text-muted mb-2">// consulting tools</p>}
+      <h1 class="page-title">{t('Tools','工具')}</h1>
       <p class="page-desc">
-        {total} file-processing apps that run entirely in your browser. Drop in a CSV / JSON / waveform,
-        get a cleaned XLSX, plot, or anonymised file out — nothing is uploaded anywhere. Pairs with the
-        <a href={internalHref('labs')}>interactive labs</a>: labs build the intuition, tools ship the deliverable.
+        {isZh ? (
+          <>
+            {total} 个完全在浏览器里运行的文件处理工具。拖入 CSV / JSON / 波形数据，
+            输出清洗后的 XLSX、图表或匿名化文件——数据不会上传到任何地方。配合
+            <a href={internalHref('labs')}>互动实验室</a>使用：实验室建立直觉，工具交付成果。
+          </>
+        ) : (
+          <>
+            {total} file-processing apps that run entirely in your browser. Drop in a CSV / JSON / waveform,
+            get a cleaned XLSX, plot, or anonymised file out — nothing is uploaded anywhere. Pairs with the
+            <a href={internalHref('labs')}>interactive labs</a>: labs build the intuition, tools ship the deliverable.
+          </>
+        )}
       </p>
 
       {grouped.map(group => (
@@ -84,21 +103,21 @@ const runtimeLabel: Record<string, string> = {
             </div>
 
             <div class="tool-grid">
-              {group.tools.map(t => (
+              {group.tools.map(tool => (
                 <a
-                  href={internalHref(`tools/${t.id}`)}
-                  class={`tool-card tool-card--${t.difficulty}`}
+                  href={internalHref(`tools/${tool.id}`)}
+                  class={`tool-card tool-card--${tool.difficulty}`}
                 >
                   <div class="tool-card__head">
-                    <span class={`tool-card__runtime tool-card__runtime--${t.runtime}`}>
-                      {runtimeLabel[t.runtime]}
+                    <span class={`tool-card__runtime tool-card__runtime--${tool.runtime}`}>
+                      {runtimeLabel[tool.runtime]}
                     </span>
-                    <span class="tool-card__badge">{t.difficulty}</span>
+                    <span class="tool-card__badge">{tool.difficulty}</span>
                   </div>
-                  <h3 class="tool-card__title">{t.title}</h3>
-                  <p class="tool-card__desc">{t.description}</p>
+                  <h3 class="tool-card__title">{zhm(tool.title)}</h3>
+                  <p class="tool-card__desc">{zhm(tool.description)}</p>
                   <div class="tool-card__tags">
-                    {t.tags.slice(0, 4).map(tag => (<span class="tool-card__tag">{tag}</span>))}
+                    {tool.tags.slice(0, 4).map(tag => (<span class="tool-card__tag">{tag}</span>))}
                   </div>
                 </a>
               ))}

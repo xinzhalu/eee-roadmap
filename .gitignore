@@ -57,3 +57,7 @@ src/data/*.json
 *:Zone.Identifier
 # Auto-generated concept index (rebuilt by build-concept-index.mjs)
 content/concepts/_index.yaml
+
+# GitHub Pages build output
+dist-ghpages/
+__pycache__/

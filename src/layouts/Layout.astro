@@ -9,19 +9,21 @@ interface Props {
 const {
   title,
   description = "Learn Electrical & Electronic Engineering with structured roadmaps. From circuit fundamentals to advanced power systems.",
+  descriptionZh = "用结构化路线图学习电子电气工程，从电路基础到高级电力系统。",
   needsKatex = false,
 } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL;
+const isZh = baseUrl.endsWith('/zh/');
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={isZh ? "zh-CN" : "en"} data-zh-ui-root={baseUrl.replace(/zh\/$/, '')}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
+    <meta name="description" content={isZh ? descriptionZh : description} />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#f5f5f0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1a1a18" media="(prefers-color-scheme: dark)" />
@@ -69,6 +71,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
         }
       })();
     </script>
+    {isZh && <script is:inline src={`${baseUrl.replace(/\/zh\/$/, '/')}zh-ui.js`} defer></script>}
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>

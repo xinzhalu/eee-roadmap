@@ -1,0 +1,1052 @@
+terms:
+- term: 欧姆定律
+  categories:
+  - fundamentals
+  - core
+  - advanced
+  definition: |
+    基本关系：$V = IR$，其中电压等于电流乘以电阻。适用于直流电路中的电阻元件。
+  see_also:
+  - 基尔霍夫定律
+- term: 基尔霍夫电压定律
+  acronyms:
+  - KVL
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    沿任意闭合回路的电压之和等于零：$\sum V_{loop} = 0$。基于能量守恒。
+  see_also:
+  - KCL
+  - 欧姆定律
+- term: 基尔霍夫电流定律
+  acronyms:
+  - KCL
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    流入任意节点的电流之和等于零：$\sum I_{node} = 0$。基于电荷守恒。
+  see_also:
+  - KVL
+  - 欧姆定律
+- term: 直流
+  acronyms:
+  - DC
+  categories:
+  - fundamentals
+  definition: |
+    沿单一恒定方向流动的电流。电池和电源提供直流。稳态分析使用简单代数。
+  see_also:
+  - AC
+- term: 交流
+  acronyms:
+  - AC
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    周期性改变方向的电流，通常为正弦波。市电（50/60 Hz）为交流。分析使用相量和复阻抗。
+  see_also:
+  - DC
+  - RMS
+  - Phasor
+- term: 双极结型晶体管
+  acronyms:
+  - BJT
+  categories:
+  - fundamentals
+  - core
+  - advanced
+  definition: |
+    一种三端半导体器件（发射极、基极、集电极），用于放大或开关。电流控制型：基极电流通过 $I_C = \beta I_B$ 控制集电极电流。
+  see_also:
+  - MOSFET
+  - FET
+- term: 金属氧化物半导体场效应晶体管
+  acronyms:
+  - MOSFET
+  categories:
+  - core
+  - advanced
+  definition: |
+    一种电压控制型晶体管，具有三个端子（栅极、源极、漏极）。栅极电压控制电流流动。由于低功耗和高输入阻抗，在数字电路中占主导地位。
+  see_also:
+  - BJT
+  - FET
+- term: 场效应晶体管
+  acronyms:
+  - FET
+  categories:
+  - core
+  definition: |
+    电流由电场控制的一类晶体管。包括 MOSFET 和 JFET。与 BJT 相比具有高输入阻抗。
+  see_also:
+  - MOSFET
+  - BJT
+  - JFET
+- term: 结型场效应晶体管
+  acronyms:
+  - JFET
+  categories:
+  - core
+  definition: |
+    一种使用反向偏置 PN 结作为栅极的 FET。比 MOSFET 更简单，但在现代设计中较少见。仅耗尽型。
+  see_also:
+  - FET
+  - MOSFET
+- term: 发光二极管
+  acronyms:
+  - LED
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    一种正向偏置时发光的半导体二极管。正向电压取决于颜色（红色约 1.8V，蓝色约 3.3V）。需要限流电阻。
+  see_also:
+  - PN 结
+- term: PN 结
+  categories:
+  - fundamentals
+  definition: |
+    P 型与 N 型半导体材料之间的边界。构成二极管和晶体管的基础。形成具有内建电势的耗尽区（硅约为 0.7V）。
+  see_also:
+  - LED
+  - BJT
+- term: 运算放大器
+  acronyms:
+  - Op-amp
+  - Op-Amp
+  - Opamp
+  categories:
+  - core
+  - advanced
+  definition: |
+    高增益差分放大器 IC。在负反馈下，遵循两条“黄金法则”：虚短（$V_+ = V_-$）和无输入电流。
+    是放大器、滤波器、比较器的构建模块。
+  see_also:
+  - GBW
+  - 虚地
+- term: 增益带宽积
+  acronyms:
+  - GBW
+  - GBP
+  categories:
+  - core
+  definition: |
+    对于运放，闭环增益与带宽的乘积为常数：
+    $GBW = A_{closed} \times f_{-3dB}$。增益越高，带宽越低。
+  see_also:
+  - Op-amp
+- term: 虚地
+  categories:
+  - core
+  definition: |
+    在反相运放配置中，反相输入端通过负反馈保持在接地电位，
+    尽管并未物理连接到地。简化电路分析。
+  see_also:
+  - Op-amp
+- term: 均方根
+  acronyms:
+  - RMS
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    交流信号的有效值，其产生的功率与直流等效。
+    对于正弦波：$V_{RMS} = V_{peak}/\sqrt{2} \approx 0.707 V_{peak}$。
+  see_also:
+  - AC
+- term: 等效串联电阻
+  acronyms:
+  - ESR
+  categories:
+  - fundamentals
+  - advanced
+  definition: |
+    实际电容器或电感器的电阻分量。导致功率
+    损耗和发热。在开关电源和滤波中至关重要。
+    ESR 越低 = 高频性能越好。
+- term: Impedance
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    电阻的交流等效：$Z = R + jX$，其中 $R$ 是电阻，
+    $X$ 是电抗。单位为欧姆。将欧姆定律扩展到交流电路。
+  see_also:
+  - Reactance
+  - Admittance
+- term: Reactance
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    阻抗的虚部，由电容器（$X_C = -1/\omega C$）
+    或电感器（$X_L = \omega L$）引起。阻碍电流流动但不
+    耗散功率。
+  see_also:
+  - Impedance
+- term: Admittance
+  categories:
+  - fundamentals
+  definition: |
+    阻抗的倒数：$Y = 1/Z = G + jB$。单位为西门子。
+    $G$ 是电导，$B$ 是电纳。
+  see_also:
+  - Impedance
+- term: 品质因数
+  acronyms:
+  - Q
+  - Q-factor
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    衡量谐振的尖锐程度或储能效率。
+    $Q = f_0/BW = \omega_0 L/R$。Q 越高 = 带宽越窄，频率
+    选择性越尖锐。
+  see_also:
+  - Resonance
+- term: Resonance
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    当感抗与容抗相互抵消时：$X_L = X_C$。
+    谐振频率：$f_0 = 1/(2\pi\sqrt{LC})$。阻抗变为
+    纯电阻性。
+  see_also:
+  - Q-factor
+- term: 功率因数
+  acronyms:
+  - PF
+  categories:
+  - fundamentals
+  - advanced
+  definition: |
+    有功功率与视在功率之比：$PF = P/S = \cos\phi$。
+    范围为 0-1。功率因数为 1 表示纯阻性负载，效率最高。
+  see_also:
+  - AC
+- term: 时间常数
+  acronyms:
+  - τ
+  - tau
+  categories:
+  - fundamentals
+  definition: |
+    一阶系统达到最终值 63.2% 所需的时间。
+    RC 电路：$\tau = RC$。RL 电路：$\tau = L/R$。
+    经过 5τ 后，瞬态过程完成 99%。
+- term: 有限状态机
+  acronyms:
+  - FSM
+  categories:
+  - core
+  definition: |
+    一种具有定义状态和状态转移的时序电路模型。
+    Moore 型：输出仅取决于状态。
+    Mealy 型：输出取决于状态和输入。
+  see_also:
+  - Flip-flop
+- term: Flip-flop
+  categories:
+  - core
+  definition: |
+    一种存储 1 位的双稳态电路。类型包括 SR（置位-复位）、
+    D（数据）、JK（通用）和 T（翻转）。采用边沿触发以实现同步操作。
+  see_also:
+  - FSM
+  - Register
+- term: Register
+  categories:
+  - core
+  definition: |
+    一组存储多位值的触发器。可加载（并行）、
+    移位（串行）或保持数据。是存储器和数据通路的基础。
+  see_also:
+  - Flip-flop
+- term: 最低有效位
+  acronyms:
+  - LSB
+  categories:
+  - core
+  definition: |
+    权重最小的位（标准记法中最右侧）。
+    在 ADC 中，也指最小电压步长：$LSB = V_{ref}/2^n$。
+  see_also:
+  - MSB
+  - ADC
+- term: 最高有效位
+  acronyms:
+  - MSB
+  categories:
+  - core
+  definition: |
+    权重最大的位（标准记法中最左侧）。
+    在有符号数中通常表示符号。
+  see_also:
+  - LSB
+- term: 二进制编码十进制
+  acronyms:
+  - BCD
+  categories:
+  - core
+  definition: |
+    一种编码方式，其中每个十进制数字用 4 位表示（0-9）。
+    用于显示器和计算器。效率低于纯二进制，
+    但更便于生成人类可读的输出。
+- term: Microcontroller
+  acronyms:
+  - MCU
+  - µC
+  categories:
+  - core
+  definition: |
+    片上计算机：集成了 CPU、存储器（Flash + SRAM）和外设。
+    示例：Arduino（AVR）、STM32（ARM）、ESP32。
+  see_also:
+  - GPIO
+  - ADC
+- term: 通用输入/输出
+  acronyms:
+  - GPIO
+  categories:
+  - core
+  definition: |
+    可配置为输入或输出的数字引脚。每个引脚由
+    寄存器控制（AVR 上 DDR 用于方向，PORT 用于输出，PIN 用于输入）。
+    每个引脚的电流限制约为 20-40mA。
+  see_also:
+  - MCU
+- term: 脉宽调制
+  acronyms:
+  - PWM
+  categories:
+  - core
+  - advanced
+  definition: |
+    一种使用数字信号实现类模拟控制的技术。占空比
+    决定平均电压：$V_{avg} = D \times V_{max}$。用于
+    电机控制、LED 调光和 DAC 近似。
+  see_also:
+  - DAC
+  - 占空比
+- term: 占空比
+  categories:
+  - core
+  - advanced
+  definition: |
+    导通时间与总周期之比：$D = T_{on}/T_{period}$。
+    表示为百分比（0-100%）或小数（0-1）。
+  see_also:
+  - PWM
+- term: 模数转换器
+  acronyms:
+  - ADC
+  - A/D
+  categories:
+  - core
+  definition: |
+    将连续模拟电压转换为离散数字值。
+    分辨率以位为单位（例如，10 位 = 1024 个电平）。常见类型：SAR
+    （逐次逼近寄存器）。
+  see_also:
+  - DAC
+  - LSB
+  - SAR
+- term: 数模转换器
+  acronyms:
+  - DAC
+  - D/A
+  categories:
+  - core
+  definition: |
+    将数字值转换为模拟电压。并非所有 MCU 都具有硬件
+    DAC；带滤波的 PWM 是常见替代方案。
+  see_also:
+  - ADC
+  - PWM
+- term: 逐次逼近寄存器
+  acronyms:
+  - SAR
+  categories:
+  - core
+  definition: "微控制器中最常见的 ADC 类型。采用二分搜索算法：\n将输入与 DAC 输出比较，逐位缩小范围。对于 n 位分辨率，转换 \n需要 n 个周期。\n"
+  see_also:
+  - ADC
+- term: 通用异步收发器
+  acronyms:
+  - UART
+  categories:
+  - core
+  definition: |
+    无时钟线的简单串行协议。两个设备必须就
+    波特率达成一致。帧：起始位、8 个数据位、可选校验位、停止位。
+    常见速率：9600、115200 波特。
+  see_also:
+  - SPI
+  - I2C
+- term: 串行外设接口
+  acronyms:
+  - SPI
+  categories:
+  - core
+  definition: |
+    带时钟线的同步串行协议。4 根线全双工：
+    MOSI（数据输出）、MISO（数据输入）、SCK（时钟）、SS（片选）。
+    比 I2C 更快，无寻址开销。
+  see_also:
+  - UART
+  - I2C
+- term: 集成电路间总线
+  acronyms:
+  - I2C
+  - IIC
+  - I²C
+  categories:
+  - core
+  definition: "两线同步协议：SDA（数据）和 SCL（时钟）。支持\n通过 7 位寻址连接多个设备。比 SPI 慢，但 \n线数更少。用于传感器、EEPROM、RTC。\n"
+  see_also:
+  - UART
+  - SPI
+- term: 中断服务程序
+  acronyms:
+  - ISR
+  categories:
+  - core
+  definition: "硬件中断发生时执行的函数。必须快速，并且 \n对共享数据使用 volatile 变量。会抢占正常代码执行。\n"
+  see_also:
+  - MCU
+- term: 连续导通模式
+  acronyms:
+  - CCM
+  categories:
+  - advanced
+  definition: |
+    电感电流始终不降到零的 DC-DC 变换器工作模式。
+    分析更简单、纹波更低，但需要更大的电感。
+  see_also:
+  - DCM
+  - 降压变换器
+  - 升压变换器
+- term: 断续导通模式
+  acronyms:
+  - DCM
+  categories:
+  - advanced
+  definition: "电感电流在每个周期都到零的 DC-DC 变换器工作模式。\n输出电压取决于负载。纹波更高，但可使用更小的 \n电感。\n"
+  see_also:
+  - CCM
+- term: 降压变换器
+  categories:
+  - advanced
+  definition: |
+    降压型 DC-DC 变换器。输出电压：$V_{out} = D \times V_{in}$。
+    最常见的稳压拓扑。也称为降压变换器。
+  see_also:
+  - 升压变换器
+  - CCM
+  - DCM
+- term: 升压变换器
+  categories:
+  - advanced
+  definition: "升压型 DC-DC 变换器。输出电压：$V_{out} = V_{in}/(1-D)$。\n输出始终高于输入。用于需要更高电压的 \n电池供电设备。\n"
+  see_also:
+  - 降压变换器
+  - CCM
+  - DCM
+- term: Photovoltaic
+  acronyms:
+  - PV
+  categories:
+  - distributed-generation
+  definition: "利用半导体材料将阳光直接转换为电能的技术。\n太阳能电池串联可提高 \n电压；并联可提高电流。\n"
+  see_also:
+  - MPPT
+  - I-V 曲线
+- term: 最大功率点跟踪
+  acronyms:
+  - MPPT
+  categories:
+  - distributed-generation
+  definition: |
+    随条件变化持续调整负载以从光伏阵列提取最大功率的算法。常用方法：扰动观察法（P&O）、增量电导法。
+  see_also:
+  - PV
+  - P&O
+- term: 扰动观察法
+  acronyms:
+  - P&O
+  categories:
+  - distributed-generation
+  definition: |
+    简单的 MPPT 算法。略微调整工作电压，测量功率变化，若功率增加则沿相同方向继续。可能在 MPP 附近振荡。
+  see_also:
+  - MPPT
+- term: I-V 曲线
+  categories:
+  - distributed-generation
+  definition: |
+    光伏电池或组件的电流-电压特性。关键点：$I_{sc}$（短路电流）、$V_{oc}$（开路电压）、MPP（最大功率点）。
+  see_also:
+  - PV
+  - MPPT
+- term: 印制电路板
+  acronyms:
+  - PCB
+  categories:
+  - core
+  definition: |
+    带有连接电子元件的铜走线的物理板。层：基材、铜、阻焊层、丝印。设计流程：原理图 → 布局 → Gerber 文件 → 制造。
+  see_also:
+  - ERC
+  - Gerber
+- term: 电气规则检查
+  acronyms:
+  - ERC
+  categories:
+  - core
+  definition: |
+    自动验证原理图是否符合电气设计规则。检查未连接引脚、冲突输出、缺失的电源连接。在布局前运行。
+  see_also:
+  - PCB
+  - DRC
+- term: 设计规则检查
+  acronyms:
+  - DRC
+  categories:
+  - core
+  definition: |
+    自动验证 PCB 布局是否满足制造约束。检查走线宽度、间距、钻孔尺寸等。
+  see_also:
+  - PCB
+  - ERC
+- term: Gerber
+  categories:
+  - core
+  definition: |
+    PCB 制造数据的标准文件格式。描述铜层、阻焊层、丝印、钻孔文件。由 PCB CAD 软件生成并发送给制造商。
+  see_also:
+  - PCB
+- term: Phasor
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    表示正弦信号幅值和相位的复数。$V = V_m \angle\phi$。将微分方程转换为代数方程以进行交流电路分析。
+  see_also:
+  - AC
+  - Impedance
+- term: 传递函数
+  categories:
+  - core
+  definition: |
+    拉普拉斯（s）域或 Z 域中输出与输入之比。$H(s) = Y(s)/X(s)$。描述系统行为：极点决定稳定性，零点塑造频率响应。
+  see_also:
+  - 拉普拉斯变换
+  - 伯德图
+- term: 拉普拉斯变换
+  categories:
+  - core
+  definition: |
+    将时域信号转换为复频域（s 域）的积分变换。将微分方程简化为代数方程。用于连续时间系统分析。
+  see_also:
+  - 传递函数
+  - Z-Transform
+- term: Z-Transform
+  categories:
+  - core
+  definition: |
+    拉普拉斯变换的离散时间等效。将序列转换到 z 域。对数字滤波器设计和离散控制系统至关重要。
+  see_also:
+  - 拉普拉斯变换
+- term: 伯德图
+  categories:
+  - core
+  definition: |
+    频率响应图：幅值（dB）和相位（度）随频率（对数刻度）变化。显示带宽、增益、稳定裕度。
+  see_also:
+  - 传递函数
+  - Decibel
+- term: Decibel
+  acronyms:
+  - dB
+  categories:
+  - fundamentals
+  - core
+  definition: |
+    对数比值单位。功率：$dB = 10\log_{10}(P_2/P_1)$。
+    电压：$dB = 20\log_{10}(V_2/V_1)$。关键值：3dB = 2× 功率，
+    6dB = 2× 电压，20dB = 10× 电压。
+  see_also:
+  - 伯德图
+- term: 信噪比
+  acronyms:
+  - SNR
+  - S/N
+  categories:
+  - core
+  definition: |
+    信号功率与噪声功率之比，通常以 dB 表示。
+    对于理想 ADC：$SNR_{max} = 6.02n + 1.76$ dB，其中 n 为位分辨率。
+  see_also:
+  - ADC
+  - dB
+- term: 有界输入有界输出
+  acronyms:
+  - BIBO
+  categories:
+  - core
+  definition: |
+    稳定性判据：若每个有界输入
+    都产生有界输出，则系统是 BIBO 稳定的。要求所有极点位于左半平面（CT）
+    或单位圆内（DT）。
+  see_also:
+  - 传递函数
+- term: 晶体管-晶体管逻辑
+  acronyms:
+  - TTL
+  categories:
+  - core
+  definition: |
+    采用 BJT 的逻辑系列。5V 供电，开关速度快。属旧技术但仍在
+    使用。电压电平：低电平 < 0.8V，高电平 > 2.0V。
+  see_also:
+  - CMOS
+- term: 互补金属氧化物半导体
+  acronyms:
+  - CMOS
+  categories:
+  - core
+  definition: |
+    采用成对 NMOS/PMOS 晶体管的主流逻辑系列。静态功耗极低
+    （仅在开关期间）。宽电压范围（1.8-5V）。
+    满轨到轨输出摆幅。
+  see_also:
+  - TTL
+  - MOSFET
+- term: 比例-积分-微分控制器
+  acronyms:
+  - PID
+  - PI
+  - PD
+  categories:
+  - advanced
+  definition: |
+    工业控制中的主力。组合三项：
+    P（与误差成比例）、I（误差的积分）、D（误差的导数）。
+    $u(t) = K_p e + K_i \int e\,dt + K_d \frac{de}{dt}$
+  see_also:
+  - 增益裕度
+  - 相位裕度
+- term: 增益裕度
+  acronyms:
+  - GM
+  categories:
+  - advanced
+  definition: |
+    在失稳前环路增益可增加多少。在相位
+    穿越频率（相位 = −180° 处）测量。典型设计目标：>6 dB。
+  see_also:
+  - 相位裕度
+  - 伯德图
+- term: 相位裕度
+  acronyms:
+  - PM
+  categories:
+  - advanced
+  definition: |
+    在失稳前可增加多少相位滞后。在增益
+    穿越频率（|G| = 0 dB 处）测量。PM ≈ 45-60° 为典型目标。
+    大致与阻尼相关：$\zeta \approx PM/100$。
+  see_also:
+  - 增益裕度
+  - 伯德图
+- term: 奈奎斯特判据
+  acronyms:
+  - Nyquist
+  categories:
+  - advanced
+  definition: |
+    使用绘制在复平面上的开环频率响应进行稳定性测试。
+    若曲线不包围 −1 点（对于开环稳定系统），则闭环稳定。
+    $Z = N + P$ 将包围次数与极点关联起来。
+  see_also:
+  - 伯德图
+  - 相位裕度
+- term: 根轨迹
+  categories:
+  - advanced
+  definition: |
+    展示闭环极点随环路增益变化而移动的图解法。
+    极点从开环极点（K=0）出发，并朝零点（K→∞）移动。
+    用于控制器设计与稳定性分析。
+  see_also:
+  - PID
+  - 奈奎斯特判据
+- term: 傅里叶级数
+  categories:
+  - core
+  definition: |
+    将周期信号表示为谐波相关正弦波之和。$x(t) = a_0 + \sum[a_n\cos(n\omega_0 t) + b_n\sin(n\omega_0 t)]$。
+    揭示周期波形的频率成分。
+  see_also:
+  - 傅里叶变换
+  - Spectrum
+- term: 傅里叶变换
+  acronyms:
+  - FT
+  categories:
+  - core
+  definition: |
+    将任意信号分解为连续频谱。
+    $X(j\omega) = \int x(t)e^{-j\omega t}dt$。时域卷积在频域中变为乘法。频谱分析的基础。
+  see_also:
+  - 傅里叶级数
+  - DFT
+  - Spectrum
+- term: 离散傅里叶变换
+  acronyms:
+  - DFT
+  categories:
+  - core
+  definition: |
+    离散、有限长信号的傅里叶变换。从 N 个时间样本计算 N 个频率样本。数字频谱分析的基础。
+  see_also:
+  - FFT
+  - 傅里叶变换
+- term: 快速傅里叶变换
+  acronyms:
+  - FFT
+  categories:
+  - core
+  definition: |
+    以 $O(N \log N)$ 而非 $O(N^2)$ 计算 DFT 的高效算法。
+    使实时频谱分析成为可能。Cooley-Tukey 是最常见的实现方式。
+  see_also:
+  - DFT
+- term: 离散时间傅里叶变换
+  acronyms:
+  - DTFT
+  categories:
+  - core
+  definition: |
+    无限离散序列的傅里叶变换。产生连续周期频谱。$X(e^{j\omega}) = \sum x[n]e^{-j\omega n}$。
+    DFT 对 DTFT 进行采样。
+  see_also:
+  - DFT
+  - Z-Transform
+- term: 冲激响应
+  categories:
+  - core
+  definition: |
+    LTI 系统在输入为单位冲激 $\delta(t)$ 或 $\delta[n]$ 时的输出。记为 $h(t)$ 或 $h[n]$。完全表征系统行为；任何输出都是输入与冲激响应的卷积。
+  see_also:
+  - Convolution
+  - 传递函数
+- term: Convolution
+  categories:
+  - core
+  definition: |
+    LTI 系统的基本运算：$y = x * h$。
+    输出等于输入与冲激响应的卷积。
+    在频域中：$Y(\omega) = X(\omega) \cdot H(\omega)$。
+  see_also:
+  - 冲激响应
+  - LTI
+- term: 线性时不变
+  acronyms:
+  - LTI
+  categories:
+  - core
+  definition: |
+    满足叠加原理（线性）且行为不随时间变化（时不变）的系统类别。完全由冲激响应或传递函数表征。大多数信号处理理论都假设 LTI。
+  see_also:
+  - 冲激响应
+  - 传递函数
+- term: Spectrum
+  categories:
+  - core
+  definition: "频域表示，展示信号能量/功率如何在 \n各频率上分布。幅度谱 $|X(\\omega)|$ 显示 \n幅度；相位谱 $\\angle X(\\omega)$ 显示时序。\n"
+  see_also:
+  - 傅里叶变换
+  - Bandwidth
+- term: Bandwidth
+  acronyms:
+  - BW
+  categories:
+  - core
+  - advanced
+  definition: "信号占据的或系统通过的频率范围。通常 \n在 −3dB 点定义。时间-带宽积是基本极限：\n$\\Delta t \\cdot \\Delta f \\geq 1/(4\\pi)$。\n"
+  see_also:
+  - Spectrum
+  - 截止频率
+- term: 截止频率
+  acronyms:
+  - fc
+  categories:
+  - core
+  definition: "滤波器响应降至 −3dB（半功率，0.707× \n电压）处的频率。对于 RC 低通：$f_c = 1/(2\\pi RC)$。标志通带 \n与阻带之间的过渡。\n"
+  see_also:
+  - Bandwidth
+  - Roll-off
+- term: Roll-off
+  categories:
+  - core
+  definition: "截止频率之后滤波器的衰减速率，单位为 dB/十倍频或 dB/倍频程。\n一阶：−20 dB/十倍频。n 阶：$-20n$ dB/十倍频。更陡的 \n滚降 = 更尖锐的频率选择，但复杂度更高。\n"
+  see_also:
+  - 截止频率
+- term: 低通滤波器
+  acronyms:
+  - LPF
+  categories:
+  - core
+  definition: "通过截止频率以下的频率，衰减更高频率。\n用于去噪、抗混叠、平滑。RC 电路是 \n最简单的实现。\n"
+  see_also:
+  - HPF
+  - BPF
+  - 截止频率
+- term: 高通滤波器
+  acronyms:
+  - HPF
+  categories:
+  - core
+  definition: |
+    通过截止频率以上的频率，阻断包括 DC 在内的较低频率。
+    用于 AC 耦合、去除直流偏置、边沿检测。
+  see_also:
+  - LPF
+  - BPF
+- term: 带通滤波器
+  acronyms:
+  - BPF
+  categories:
+  - core
+  definition: |
+    通过特定范围内的频率，衰减范围外的频率。
+    以中心频率和带宽（或 Q 因子）为特征。
+    用于无线电调谐、音频均衡。
+  see_also:
+  - LPF
+  - HPF
+  - Q-factor
+- term: 巴特沃斯滤波器
+  categories:
+  - core
+  definition: "具有最大平坦通带响应的滤波器。无纹波但滚降 \n适中。良好的通用选择。$|H|^2 = 1/(1+(\\omega/\\omega_c)^{2n})$。\n"
+  see_also:
+  - 切比雪夫滤波器
+  - Roll-off
+- term: 切比雪夫滤波器
+  categories:
+  - core
+  definition: |
+    比巴特沃斯滚降更陡但存在纹波的滤波器。
+    I 型：通带纹波。II 型：阻带纹波。
+    当陡峭截止比平坦响应更重要时选择。
+  see_also:
+  - 巴特沃斯滤波器
+- term: 幅度调制
+  acronyms:
+  - AM
+  categories:
+  - advanced
+  definition: |
+    载波幅度随消息信号变化的调制。
+    $s(t) = A_c[1 + m \cdot x(t)]\cos(2\pi f_c t)$。简单但效率低；
+    只有 1/3 的功率携带信息。带宽 = 2× 消息带宽。
+  see_also:
+  - FM
+  - ASK
+- term: 频率调制
+  acronyms:
+  - FM
+  categories:
+  - advanced
+  definition: |
+    载波频率随消息信号变化的调制。
+    比 AM 具有更好的抗噪声性能（捕获效应），包络恒定。
+    带宽更宽；卡森规则：$BW \approx 2(\Delta f + f_m)$。
+  see_also:
+  - AM
+  - FSK
+- term: 幅移键控
+  acronyms:
+  - ASK
+  - OOK
+  categories:
+  - advanced
+  definition: |
+    使用幅度电平表示符号的数字调制。OOK（开关键控）是二进制 ASK。简单但易受噪声影响。用于 RFID、红外遥控。
+  see_also:
+  - FSK
+  - PSK
+- term: 频移键控
+  acronyms:
+  - FSK
+  categories:
+  - advanced
+  definition: |
+    在离散值之间切换载波频率的数字调制。
+    比 ASK 对幅度噪声更鲁棒。用于来电显示、蓝牙
+    （GFSK）、早期调制解调器。
+  see_also:
+  - ASK
+  - PSK
+- term: 相移键控
+  acronyms:
+  - PSK
+  - BPSK
+  - QPSK
+  categories:
+  - advanced
+  definition: |
+    使用载波相位表示符号的数字调制。BPSK：2 个相位
+    （1 比特/符号）。QPSK：4 个相位（2 比特/符号）。高效且广泛
+    用于 WiFi、卫星、蜂窝通信。
+  see_also:
+  - ASK
+  - FSK
+  - QAM
+- term: 正交幅度调制
+  acronyms:
+  - QAM
+  categories:
+  - advanced
+  definition: |
+    结合幅度和相位调制以实现高频谱效率。
+    16-QAM：4 比特/符号。256-QAM：8 比特/符号。用于电缆调制解调器、
+    WiFi、LTE。更高阶需要更好的 SNR。
+  see_also:
+  - PSK
+- term: 误码率
+  acronyms:
+  - BER
+  categories:
+  - advanced
+  definition: |
+    误码数与传输总比特数之比。数字
+    通信质量的关键指标。取决于调制方案、SNR 和信道。
+    典型目标：$10^{-6}$ 到 $10^{-9}$。
+  see_also:
+  - SNR
+- term: 卡诺图
+  acronyms:
+  - K-map
+  - Kmap
+  categories:
+  - core
+  definition: |
+    简化布尔表达式的可视化方法。相邻单元
+    仅相差一个变量；对 1 分组可得到简化项。
+    适用于最多 4-5 个变量。
+  see_also:
+  - 布尔代数
+- term: 布尔代数
+  categories:
+  - core
+  definition: |
+    值为 0 和 1 的数字逻辑数学体系。运算：
+    AND（·）、OR（+）、NOT（‾）。关键定律：德摩根定律、吸收律、共识定理。
+    所有数字设计的基础。
+  see_also:
+  - K-map
+- term: 德摩根定理
+  acronyms:
+  - 德摩根
+  - DeMorgan
+  categories:
+  - core
+  definition: "联系 AND、OR 和 NOT 的两条定律：\n$\\overline{A \\cdot B} = \\bar{A} + \\bar{B}$ 和 \n$\\overline{A + B} = \\bar{A} \\cdot \\bar{B}$。\n对逻辑化简和 NAND/NOR 实现至关重要。\n"
+  see_also:
+  - 布尔代数
+- term: 戴维南等效
+  acronyms:
+  - Thevenin
+  categories:
+  - fundamentals
+  definition: |
+    任何线性电路都可以用电压源 $V_{th}$ 与电阻 $R_{th}$ 串联来等效替代。可简化复杂网络的分析。求 $V_{th}$ = 开路电压，$R_{th}$ = 回看电阻。
+  see_also:
+  - 诺顿等效
+- term: 诺顿等效
+  acronyms:
+  - Norton
+  categories:
+  - fundamentals
+  definition: |
+    任何线性电路都可以用电流源 $I_N$ 与电阻 $R_N$ 并联来等效替代。为戴维南等效的对偶。$I_N = V_{th}/R_{th}$，
+    $R_N = R_{th}$。
+  see_also:
+  - 戴维南等效
+- term: Superposition
+  categories:
+  - fundamentals
+  definition: |
+    在线性电路中，总响应等于每个电源单独作用时响应之和。每次分析一个电源（其余置零），再相加。
+    仅适用于线性电路。
+  see_also:
+  - LTI
+- term: 齐纳二极管
+  acronyms:
+  - Zener
+  categories:
+  - fundamentals
+  definition: |
+    设计工作在反向击穿区的二极管。其两端保持近似恒定电压（齐纳电压）。用于稳压和基准。常见值：3.3V、5.1V、12V。
+  see_also:
+  - PN 结
+- term: 施密特触发器
+  categories:
+  - core
+  definition: |
+    具有滞回的比较器——上升和下降输入有两个不同阈值。可防止噪声信号引起的振荡。可将缓慢或含噪模拟信号整形为干净的数字边沿。
+  see_also:
+  - Op-amp
+- term: 锁相环
+  acronyms:
+  - PLL
+  categories:
+  - advanced
+  definition: |
+    将输出相位锁定到输入参考的反馈系统。包含鉴相器、环路滤波器和 VCO。用于频率合成、时钟恢复、解调。
+  see_also:
+  - VCO
+- term: 压控振荡器
+  acronyms:
+  - VCO
+  categories:
+  - advanced
+  definition: |
+    频率随输入电压变化的振荡器。PLL 和 FM 调制器中的关键组件。灵敏度以 Hz/V 或 MHz/V 计量。
+  see_also:
+  - PLL
+- term: 阻尼比
+  acronyms:
+  - ζ
+  - zeta
+  categories:
+  - core
+  - advanced
+  definition: |
+    描述二阶系统中振荡如何衰减。
+    $\zeta < 1$：欠阻尼（振荡）。$\zeta = 1$：临界阻尼。
+    $\zeta > 1$：过阻尼。与相位裕度有关：$\zeta \approx PM/100$。
+  see_also:
+  - Q-factor
+  - 相位裕度
+- term: 自然频率
+  acronyms:
+  - ωn
+  - fn
+  categories:
+  - core
+  - advanced
+  definition: |
+    无阻尼系统振荡的频率。对于 RLC：
+    $\omega_n = 1/\sqrt{LC}$。实际振荡频率取决于阻尼：$\omega_d = \omega_n\sqrt{1-\zeta^2}$。
+  see_also:
+  - 阻尼比
+  - Resonance

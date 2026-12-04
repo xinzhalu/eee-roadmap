@@ -1,0 +1,1516 @@
+[
+  {
+    "kind": "document",
+    "ref": "grid-code",
+    "title": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "The umbrella code for the GB transmission system. Contains CC (Connection), ECC (European Connection), BC (Balancing), OC (Operating), PC (Planning), CP (Compliance Process) sections.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "OFTO",
+      "Demand",
+      "LoadFlow",
+      "FaultLevel",
+      "Reactive",
+      "FRT",
+      "FreqResp",
+      "AVR",
+      "PSS",
+      "POD",
+      "Harmonics",
+      "Flicker",
+      "Unbalance",
+      "Protection",
+      "BlackStart",
+      "SSO",
+      "FFCI",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "digitalised-grid-code",
+    "title": "Digitalised Grid Code (online HTML)",
+    "publisher": "NESO",
+    "summary": "NESO's own online HTML version of the Grid Code. Useful for browsing but no offline access; revision cadence matches the canonical PDF.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "OFTO",
+      "Demand",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "drc",
+    "title": "Data Registration Code",
+    "publisher": "NESO",
+    "summary": "Schedules of registered operational data — referenced from PC.A.5 and elsewhere. Schedule 13 covers short-circuit data; Schedule 1 covers steady-state.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "OFTO",
+      "LoadFlow",
+      "FaultLevel",
+      "Reactive",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-syncgen",
+    "title": "Compliance Guidance Notes — Synchronous Generators (GB User)",
+    "publisher": "NESO",
+    "summary": "NESO's guidance for synchronous generator compliance — links GC clauses to evidence forms.",
+    "tags": [
+      "Synch",
+      "Reactive",
+      "AVR",
+      "PSS",
+      "POD",
+      "FreqResp",
+      "FRT",
+      "BlackStart",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-ppm",
+    "title": "Compliance Guidance Notes — Power Park Modules",
+    "publisher": "NESO",
+    "summary": "NESO's compliance guidance for non-synchronous (wind/solar) Power Park Modules.",
+    "tags": [
+      "PPM",
+      "Reactive",
+      "FRT",
+      "FreqResp",
+      "Harmonics",
+      "EMT",
+      "FFCI",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-storage",
+    "title": "Compliance Guidance Notes — Electricity Storage (EU User)",
+    "publisher": "NESO",
+    "summary": "Storage-specific compliance notes — the canonical reference for BESS connection compliance under EU User rules.",
+    "tags": [
+      "BESS",
+      "Reactive",
+      "FRT",
+      "FreqResp",
+      "FFCI",
+      "EMT",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-grid-forming",
+    "title": "Grid Forming Best Practice Guide",
+    "publisher": "NESO",
+    "summary": "GBGF best practice — informs ECC.6.3.19 compliance for inverter-based resources providing grid-forming services.",
+    "tags": [
+      "BESS",
+      "PPM",
+      "HVDC",
+      "FRT",
+      "EMT",
+      "SSO",
+      "FFCI",
+      "BlackStart",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-colocation",
+    "title": "Co-location Guidance Notes",
+    "publisher": "NESO",
+    "summary": "Guidance for co-located generation/storage sites — covers shared connections and metering.",
+    "tags": [
+      "BESS",
+      "PPM",
+      "LoadFlow",
+      "Reactive",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-modelling",
+    "title": "Guidance Notes — Modelling (GC0141)",
+    "publisher": "NESO",
+    "summary": "Modelling requirements under GC0141 — RMS and EMT model submission, encrypted 3rd-party model workflow.",
+    "tags": [
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "PPM",
+      "HVDC",
+      "EMT",
+      "SSO",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-phase-jump",
+    "title": "Phase Angle Jump Performance for GBGF-I",
+    "publisher": "NESO",
+    "summary": "Phase angle jump performance specification for grid-forming inverter-based resources (GBGF-I).",
+    "tags": [
+      "BESS",
+      "PPM",
+      "EMT",
+      "SSO",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-oscillation",
+    "title": "Oscillation Assessment for IBR",
+    "publisher": "NESO",
+    "summary": "Methodology for assessing low-frequency oscillation risk from inverter-based resources.",
+    "tags": [
+      "BESS",
+      "PPM",
+      "HVDC",
+      "EMT",
+      "SSO",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-lfsm",
+    "title": "LFSM Guidance Note",
+    "publisher": "NESO",
+    "summary": "Limited Frequency Sensitive Mode — overfrequency (LFSM-O) and underfrequency (LFSM-U) implementation.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "FreqResp",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "gn-stability-pathfinder",
+    "title": "Compliance Guidance — NOA Stability Pathfinder",
+    "publisher": "NESO",
+    "summary": "Compliance approach for Stability Pathfinder contracted assets (inertia, short-circuit level, voltage control).",
+    "tags": [
+      "BESS",
+      "PPM",
+      "Synch",
+      "SSO",
+      "EMT",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "oc9",
+    "title": "OC9 — System Restoration Procedure",
+    "publisher": "NESO",
+    "summary": "Operating Code 9 — system restoration / black start procedure.",
+    "tags": [
+      "Synch",
+      "BESS",
+      "PPM",
+      "BlackStart",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "mod-app-guide",
+    "title": "Guide to submitting Modification Applications",
+    "publisher": "NESO",
+    "summary": "Process guide for submitting modification applications to NESO code panels.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "OFTO",
+      "Demand",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "cusc",
+    "title": "CUSC (Connection and Use of System Code)",
+    "publisher": "NESO",
+    "summary": "Connection and Use of System Code — the commercial framework for connecting to the GB transmission system.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "OFTO",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "cusc-bca",
+    "title": "CUSC Exhibit 1 — Bilateral Connection Agreement (BCA) template",
+    "publisher": "NESO",
+    "summary": "Template Bilateral Connection Agreement — used for distribution-connected generation.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "PPM",
+      "HVDC",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "cusc-bega",
+    "title": "CUSC Exhibit 2 — BEGA template",
+    "publisher": "NESO",
+    "summary": "Bilateral Embedded Generation Agreement template — transmission-connected commercial framework.",
+    "tags": [
+      "G99-C",
+      "G99-D",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "cusc-cca",
+    "title": "CUSC Exhibit 3 — Construction Agreement",
+    "publisher": "NESO",
+    "summary": "Construction Agreement template — covers construction-phase obligations.",
+    "tags": [
+      "G99-C",
+      "G99-D",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "stc",
+    "title": "STC (System Operator-Transmission Owner Code)",
+    "publisher": "NESO",
+    "summary": "Code governing the relationship between NESO and Transmission Owners (NGET, SHET, SPT, OFTOs).",
+    "tags": [
+      "Synch",
+      "PPM",
+      "HVDC",
+      "OFTO",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "stcp-18-1",
+    "title": "STCP 18-1 Connection & Modification Application",
+    "publisher": "NESO",
+    "summary": "STC Procedure 18-1 — connection and modification application process for TO assets.",
+    "tags": [
+      "G99-D",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "OFTO",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "erec-g98",
+    "title": "EREC G98 — Microgenerators ≤16 A/phase",
+    "publisher": "ENA",
+    "summary": "Microgenerator connection standard — ≤16 A/phase, Type A under RfG.",
+    "tags": [
+      "G98",
+      "FRT",
+      "FreqResp",
+      "Harmonics",
+      "Flicker",
+      "Protection",
+      "LoM",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "erec-g99",
+    "title": "EREC G99 — Generation 16A–1 MW+ to DNO networks",
+    "publisher": "ENA",
+    "summary": "The canonical distribution-network generation connection standard — covers Type A/B/C/D, includes storage provisions from March 2026.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "LoadFlow",
+      "FaultLevel",
+      "Reactive",
+      "FRT",
+      "FreqResp",
+      "Harmonics",
+      "Flicker",
+      "Unbalance",
+      "Protection",
+      "LoM",
+      "FFCI",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "erec-g99-forms",
+    "title": "EREC G99 Forms Hub (A1/A2/A3/B2/C2 …)",
+    "publisher": "ENA",
+    "summary": "Hub for all G99 submission forms — A1 (Type A install), A2 (Type B/C/D), A3 (commissioning), B2, C2.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "erec-g55",
+    "title": "EREC G5/5 — Harmonics",
+    "publisher": "ENA",
+    "summary": "Planning limits for harmonic distortion at LV/MV/HV/EHV — Stages 1, 2, 3 assessment methodology.",
+    "tags": [
+      "G98",
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "Demand",
+      "Harmonics",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "erec-g100",
+    "title": "EREC G100 — Export Limitation",
+    "publisher": "ENA",
+    "summary": "Export limitation scheme requirements for embedded generation — alternative to firm export-capacity contracts.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "BESS",
+      "Protection",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "erec-p28",
+    "title": "EREC P28 — Voltage fluctuation / Flicker",
+    "publisher": "ENA",
+    "summary": "Planning limits for voltage fluctuation and flicker — Stages 1, 2, 3 assessment.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "PPM",
+      "Demand",
+      "Flicker",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "erec-p29",
+    "title": "EREC P29 — Voltage unbalance",
+    "publisher": "ENA",
+    "summary": "Planning limits for voltage unbalance (negative-sequence) — under revision.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Demand",
+      "Unbalance",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "erec-g81",
+    "title": "EREC G81 — DNO Planning Standards Suite",
+    "publisher": "ENA",
+    "summary": "DNO planning standards suite — voltage limits, network capacity, design guidance.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "LoadFlow",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "dcode",
+    "title": "GB Distribution Code",
+    "publisher": "DCode",
+    "summary": "GB Distribution Code — governs the distribution network and its connections (≤132 kV).",
+    "tags": [
+      "G98",
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "BESS",
+      "Demand",
+      "LoadFlow",
+      "FaultLevel",
+      "Reactive",
+      "Protection",
+      "GB",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "nc-rfg",
+    "title": "Network Code on Requirements for Generators (NC RfG)",
+    "publisher": "EU",
+    "summary": "EU regulation establishing harmonised network code on requirements for grid connection of generators. Hostable under Decision 2011/833/EU.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "LoadFlow",
+      "Reactive",
+      "FRT",
+      "FreqResp",
+      "AVR",
+      "Harmonics",
+      "Protection",
+      "LoM",
+      "EU",
+      "hostable-eu"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "nc-dcc",
+    "title": "Network Code on Demand Connection (NC DCC)",
+    "publisher": "EU",
+    "summary": "EU Network Code on Demand Connection — demand facilities, closed distribution systems, transmission-connected demand.",
+    "tags": [
+      "Demand",
+      "LoadFlow",
+      "Reactive",
+      "FRT",
+      "FreqResp",
+      "EU",
+      "hostable-eu"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "nc-hvdc",
+    "title": "Network Code on HVDC Connections (NC HVDC)",
+    "publisher": "EU",
+    "summary": "EU Network Code on HVDC connections and DC-connected Power Park Modules.",
+    "tags": [
+      "HVDC",
+      "OFTO",
+      "Reactive",
+      "FRT",
+      "FreqResp",
+      "EMT",
+      "SSO",
+      "EU",
+      "hostable-eu"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "nc-so-gl",
+    "title": "System Operation Guideline (SO GL)",
+    "publisher": "EU",
+    "summary": "EU System Operation Guideline — operational security, scheduling, frequency support.",
+    "tags": [
+      "Synch",
+      "PPM",
+      "HVDC",
+      "BESS",
+      "FreqResp",
+      "BlackStart",
+      "EU",
+      "hostable-eu"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "nc-er",
+    "title": "Emergency and Restoration Network Code (NC ER)",
+    "publisher": "EU",
+    "summary": "EU Network Code on Emergency and Restoration.",
+    "tags": [
+      "Synch",
+      "BESS",
+      "PPM",
+      "BlackStart",
+      "EU",
+      "hostable-eu"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "uk-retained-rfg",
+    "title": "UK retained Network Code on Requirements for Generators",
+    "publisher": "UKGov",
+    "summary": "UK retained EU law version of NC RfG — published under OGL v3.0. Note: GB Grid Code and EREC G99 implement these requirements domestically.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "LoadFlow",
+      "Reactive",
+      "FRT",
+      "FreqResp",
+      "AVR",
+      "GB",
+      "hostable-eu"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "ieee-1547",
+    "title": "IEEE 1547-2018 — Interconnection of DER",
+    "publisher": "IEEE",
+    "summary": "US standard for interconnection of distributed energy resources to electric power systems.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "BESS",
+      "PPM",
+      "FRT",
+      "FreqResp",
+      "Reactive",
+      "Harmonics",
+      "Protection",
+      "US",
+      "paywalled"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "iec-61400-21-1",
+    "title": "IEC 61400-21-1 — Wind turbine measurement",
+    "publisher": "IEC",
+    "summary": "Wind turbine power-quality measurement methodology — basis for G99 type-test reports.",
+    "tags": [
+      "PPM",
+      "Harmonics",
+      "Flicker",
+      "FRT",
+      "FreqResp",
+      "EU",
+      "paywalled"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "iec-61400-21-2",
+    "title": "IEC 61400-21-2 — Wind power plant measurement",
+    "publisher": "IEC",
+    "summary": "Whole wind plant / PPC behaviour measurement methodology.",
+    "tags": [
+      "PPM",
+      "Harmonics",
+      "Flicker",
+      "FRT",
+      "FreqResp",
+      "EU",
+      "paywalled"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "vde-ar-n-4110",
+    "title": "VDE-AR-N 4110 — DE MV connection standard",
+    "publisher": "VDE",
+    "summary": "German MV (11/33 kV equivalent) connection technical application rule — analogue to G99 Type B/C.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "BESS",
+      "PPM",
+      "FRT",
+      "Reactive",
+      "FreqResp",
+      "Harmonics",
+      "FFCI",
+      "DE",
+      "paywalled"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "vde-ar-n-4120",
+    "title": "VDE-AR-N 4120 — DE HV connection standard",
+    "publisher": "VDE",
+    "summary": "German HV (132 kV) connection standard — analogue to G99 Type D.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "PPM",
+      "FRT",
+      "Reactive",
+      "FreqResp",
+      "FFCI",
+      "DE",
+      "paywalled"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "vde-ar-n-4130",
+    "title": "VDE-AR-N 4130 — DE EHV connection standard",
+    "publisher": "VDE",
+    "summary": "German EHV (275/400 kV) connection standard — analogue to NESO ECC.",
+    "tags": [
+      "G99-D",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "FRT",
+      "Reactive",
+      "FreqResp",
+      "DE",
+      "paywalled"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "vde-ar-n-4105",
+    "title": "VDE-AR-N 4105 — DE LV connection standard",
+    "publisher": "VDE",
+    "summary": "German LV connection standard — analogue to G98 + small G99 Type A.",
+    "tags": [
+      "G98",
+      "G99-A",
+      "Reactive",
+      "FRT",
+      "FreqResp",
+      "Harmonics",
+      "Protection",
+      "DE",
+      "paywalled"
+    ]
+  },
+  {
+    "kind": "document",
+    "ref": "aemo-ner",
+    "title": "AEMO National Electricity Rules (S5.2 Generator Performance)",
+    "publisher": "AEMC",
+    "summary": "Australian National Electricity Rules — S5.2 Generator Performance Standards. Multi-tier AAS/MAS/NAS access standards.",
+    "tags": [
+      "Synch",
+      "BESS",
+      "PPM",
+      "HVDC",
+      "FRT",
+      "Reactive",
+      "FreqResp",
+      "EMT",
+      "SSO",
+      "AU",
+      "link-only"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.3.7",
+    "title": "Frequency Response (FSM / LFSM-O / LFSM-U)",
+    "clauseId": "ECC.6.3.7",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Mandatory Frequency Sensitive Mode (FSM) and Limited FSM Over/Under behaviour requirements for transmission-connected and large embedded generation. Commercial delivery via BC3.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "FreqResp",
+      "DRC Sch 1",
+      "G99 Form A.2"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECP.A.5.6.3",
+    "title": "Compliance Test Procedure — Frequency Response",
+    "clauseId": "ECP.A.5.6.3",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Witness test procedure for demonstrating compliance with ECC.6.3.7 frequency response requirements.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "FreqResp",
+      "Compliance Test Report"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/BC3",
+    "title": "Frequency Control (commercial delivery)",
+    "clauseId": "BC3",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Balancing Code 3 — commercial framework for frequency response delivery (Dynamic Containment, Dynamic Moderation, Dynamic Regulation).",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "FreqResp"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/CC.A.3.2",
+    "title": "Legacy GB Frequency Response",
+    "clauseId": "CC.A.3.2",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Legacy GB frequency response specification — predates ECC.6.3.7, retained for grandfathered units.",
+    "tags": [
+      "Synch",
+      "FreqResp"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "erec-g99/13.2",
+    "title": "Frequency Response (Type B/C/D)",
+    "clauseId": "13.2",
+    "docId": "erec-g99",
+    "docTitle": "EREC G99 — Generation 16A–1 MW+ to DNO networks",
+    "publisher": "ENA",
+    "summary": "Distribution-network frequency response — LFSM-O mandatory at Type B+, FSM at Type C+. Mirrors ECC.6.3.7.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "FreqResp",
+      "G99 Form A.2"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.3.15",
+    "title": "Fault Ride Through (FRT)",
+    "clauseId": "ECC.6.3.15",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Transmission FRT envelope — generators must remain connected during voltage dips of specified depth and duration. References ECP.A.3.5 for study methodology.",
+    "tags": [
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "FRT",
+      "G99 Form A.2-2",
+      "ECP.A.3.5 study"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.3.15.10",
+    "title": "High Voltage Ride Through (HVRT)",
+    "clauseId": "ECC.6.3.15.10",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "HVRT envelope (added by GC0155) — OV ≥1.20 pu for 0.5 s, UV <0.8 pu for 3 s.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "PPM",
+      "HVDC",
+      "FRT"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.3.16",
+    "title": "Fast Fault Current Injection (FFCI)",
+    "clauseId": "ECC.6.3.16",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Fast Fault Current Injection — non-synchronous generators must inject reactive current during voltage dips proportional to dip depth.",
+    "tags": [
+      "BESS",
+      "PPM",
+      "HVDC",
+      "FFCI",
+      "FRT"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECP.A.3.5",
+    "title": "Compliance Process — FRT Study",
+    "clauseId": "ECP.A.3.5",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Pre-energisation study requirements to demonstrate FRT compliance, including EMT modelling for Type D and inverter-based plant.",
+    "tags": [
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "PPM",
+      "HVDC",
+      "FRT",
+      "EMT",
+      "FRT Study Report"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "erec-g99/13.6",
+    "title": "Fault Ride Through (Type B/C/D)",
+    "clauseId": "13.6",
+    "docId": "erec-g99",
+    "docTitle": "EREC G99 — Generation 16A–1 MW+ to DNO networks",
+    "publisher": "ENA",
+    "summary": "Distribution-side FRT envelope per RfG — Type B uses Annex C.5, Type C/D mirrors ECC.6.3.15.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "FRT",
+      "G99 Form A.2-2"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/CC.6.3.15.3",
+    "title": "Protection / Loss-of-Mains (transmission)",
+    "clauseId": "CC.6.3.15.3",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Protection grading and loss-of-mains philosophy for transmission-connected generation.",
+    "tags": [
+      "G99-D",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "Protection",
+      "LoM"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.3.2",
+    "title": "Reactive Power Capability",
+    "clauseId": "ECC.6.3.2",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Q-V capability — synchronous generators per Fig 4(a), non-synchronous per Fig 4(b). Storage variant defined in Compliance Guidance Notes.",
+    "tags": [
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "Reactive",
+      "DRC Sch 5",
+      "G99 Form A.2"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/CC.6.3.2",
+    "title": "Reactive Power Capability (legacy)",
+    "clauseId": "CC.6.3.2",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Legacy GB reactive capability — Fig CC.A.4.3. Retained for grandfathered units.",
+    "tags": [
+      "Synch",
+      "Reactive"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.3.8",
+    "title": "Voltage Control / AVR",
+    "clauseId": "ECC.6.3.8",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Voltage control mode — closed-loop AVR for synchronous, Q(U) or V-droop for non-synchronous.",
+    "tags": [
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "AVR",
+      "G99 Form A.2"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.A.6.1",
+    "title": "AVR Performance Specification",
+    "clauseId": "ECC.A.6.1",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "AVR performance bandwidth, step response, ceiling voltage specifications.",
+    "tags": [
+      "Synch",
+      "AVR"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.A.6.2",
+    "title": "PSS Performance Specification",
+    "clauseId": "ECC.A.6.2",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Power System Stabiliser performance requirements — mandatory for Type D synchronous.",
+    "tags": [
+      "G99-D",
+      "Synch",
+      "PSS",
+      "POD"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.A.6.2.4",
+    "title": "PSS Tuning & Witness Test",
+    "clauseId": "ECC.A.6.2.4",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "PSS tuning procedure with NESO witness attendance under BC2.11.",
+    "tags": [
+      "G99-D",
+      "Synch",
+      "PSS",
+      "PSS Commissioning Test"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/BC2.11",
+    "title": "NESO Attendance — PSS Commissioning",
+    "clauseId": "BC2.11",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Operational requirement for NESO control engineer attendance during PSS commissioning tests.",
+    "tags": [
+      "G99-D",
+      "Synch",
+      "PSS"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.1.5",
+    "title": "Harmonics",
+    "clauseId": "ECC.6.1.5",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Connection-specific harmonic emission requirements — references EREC G5/5 for planning levels.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "PPM",
+      "HVDC",
+      "Demand",
+      "Harmonics",
+      "G5/5 Stage 3"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "erec-g55/8",
+    "title": "Stage 2 Assessment Methodology",
+    "clauseId": "8",
+    "docId": "erec-g55",
+    "docTitle": "EREC G5/5 — Harmonics",
+    "publisher": "ENA",
+    "summary": "Allocated emission limits per harmonic order — Stage 2 (most distribution-connected projects).",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "BESS",
+      "PPM",
+      "Harmonics",
+      "G5/5 Stage 2 Report"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "erec-g55/9",
+    "title": "Stage 3 Assessment Methodology",
+    "clauseId": "9",
+    "docId": "erec-g55",
+    "docTitle": "EREC G5/5 — Harmonics",
+    "publisher": "ENA",
+    "summary": "Detailed harmonic network analysis with frequency-dependent impedance models — required for EHV connections and large IBR.",
+    "tags": [
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "PPM",
+      "HVDC",
+      "Harmonics",
+      "G5/5 Stage 3 Report",
+      "BCA Appendix F"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.1.7",
+    "title": "Voltage Fluctuation / Flicker",
+    "clauseId": "ECC.6.1.7",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Connection-specific flicker emission requirements — references EREC P28 for planning limits.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "PPM",
+      "Flicker",
+      "P28 Stage 2/3"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.1.6",
+    "title": "Voltage Unbalance",
+    "clauseId": "ECC.6.1.6",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "NPS limit ≤1% at EHV — references EREC P29 for distribution.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "PPM",
+      "Demand",
+      "Unbalance"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "erec-g99/13.3",
+    "title": "Loss of Mains Protection",
+    "clauseId": "13.3",
+    "docId": "erec-g99",
+    "docTitle": "EREC G99 — Generation 16A–1 MW+ to DNO networks",
+    "publisher": "ENA",
+    "summary": "RoCoF 1 Hz/s 500 ms, vector shift disallowed (since Issue 1 Amd matrix update). Old G59/3 schemes require retrofit under ALoMCP.",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "BESS",
+      "LoM",
+      "Protection",
+      "ALoMCP witness test"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/CP.11",
+    "title": "Compliance Process — Data Submission",
+    "clauseId": "CP.11",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Pre-energisation data submission — registered data schedules, User Data File for Studies.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "OFTO",
+      "DRC Sch 1",
+      "UDFS"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECP.A.6",
+    "title": "Compliance Process — Pre-ION",
+    "clauseId": "ECP.A.6",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Pre-Interim Operational Notification — User Self-Certification process and supporting evidence.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "Compliance Statement",
+      "Self-Cert",
+      "Schedule of Unresolved Items"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/PC.A.9",
+    "title": "Planning Code — Modelling Requirements",
+    "clauseId": "PC.A.9",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "GC0141 modelling requirements — RMS submission mandatory, EMT mandatory for HVDC and large IBR. Validation Report required.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "PPM",
+      "HVDC",
+      "EMT",
+      "SSO",
+      "PSS/E or PowerFactory RMS model",
+      "PSCAD EMT model"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/PC.A.5",
+    "title": "Planning Code — Steady-State Data",
+    "clauseId": "PC.A.5",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Steady-state planning data — PQ envelope, transformer impedance, harmonic model parameters.",
+    "tags": [
+      "G99-B",
+      "G99-C",
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "HVDC",
+      "LoadFlow",
+      "FaultLevel",
+      "Reactive",
+      "DRC Sch 1"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/ECC.6.3.19",
+    "title": "Grid Forming Capability (GBGF)",
+    "clauseId": "ECC.6.3.19",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "GB Grid Forming capability requirements — grid-following vs grid-forming-current (GBGF-I) vs grid-forming-voltage (GBGF-V). Mandatory for Stability Pathfinder contracts.",
+    "tags": [
+      "BESS",
+      "PPM",
+      "HVDC",
+      "BlackStart",
+      "SSO",
+      "FFCI",
+      "GBGF Study Report",
+      "GFM Validation Report"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "grid-code/BC2",
+    "title": "Operational Communications & Procedures",
+    "clauseId": "BC2",
+    "docId": "grid-code",
+    "docTitle": "The Grid Code",
+    "publisher": "NESO",
+    "summary": "Balancing Code 2 — operational communications, telemetry, restoration support.",
+    "tags": [
+      "Synch",
+      "BESS",
+      "PPM",
+      "BlackStart"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "nc-rfg/Art.13",
+    "title": "RfG Article 13 — Type B Requirements",
+    "clauseId": "Article 13",
+    "docId": "nc-rfg",
+    "docTitle": "Network Code on Requirements for Generators (NC RfG)",
+    "publisher": "EU",
+    "summary": "EU RfG Type B generator requirements — frequency, FRT, fault ride-through, reactive.",
+    "tags": [
+      "G99-B",
+      "FreqResp",
+      "FRT",
+      "Reactive"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "nc-rfg/Art.14",
+    "title": "RfG Article 14 — Type C Requirements",
+    "clauseId": "Article 14",
+    "docId": "nc-rfg",
+    "docTitle": "Network Code on Requirements for Generators (NC RfG)",
+    "publisher": "EU",
+    "summary": "EU RfG Type C generator requirements — frequency response, voltage control, FRT, simulation model.",
+    "tags": [
+      "G99-C",
+      "BESS",
+      "FreqResp",
+      "FRT",
+      "Reactive",
+      "AVR"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "nc-rfg/Art.15",
+    "title": "RfG Article 15 — Type D Requirements",
+    "clauseId": "Article 15",
+    "docId": "nc-rfg",
+    "docTitle": "Network Code on Requirements for Generators (NC RfG)",
+    "publisher": "EU",
+    "summary": "EU RfG Type D generator requirements — full operating envelope incl. HVRT, PSS, validation.",
+    "tags": [
+      "G99-D",
+      "BESS",
+      "Synch",
+      "PPM",
+      "FreqResp",
+      "FRT",
+      "Reactive",
+      "AVR",
+      "PSS"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "nc-hvdc/Art.11",
+    "title": "HVDC Active-power & Frequency Support",
+    "clauseId": "Article 11",
+    "docId": "nc-hvdc",
+    "docTitle": "Network Code on HVDC Connections (NC HVDC)",
+    "publisher": "EU",
+    "summary": "EU NC HVDC active-power control and frequency support requirements.",
+    "tags": [
+      "HVDC",
+      "FreqResp"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "nc-dcc/Art.14",
+    "title": "DCC Demand FRT",
+    "clauseId": "Article 14",
+    "docId": "nc-dcc",
+    "docTitle": "Network Code on Demand Connection (NC DCC)",
+    "publisher": "EU",
+    "summary": "EU NC DCC demand facility fault ride-through requirements.",
+    "tags": [
+      "Demand",
+      "FRT"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "nc-dcc/Art.15",
+    "title": "DCC Reactive Power Capability",
+    "clauseId": "Article 15",
+    "docId": "nc-dcc",
+    "docTitle": "Network Code on Demand Connection (NC DCC)",
+    "publisher": "EU",
+    "summary": "EU NC DCC demand reactive capability requirements.",
+    "tags": [
+      "Demand",
+      "Reactive"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "erec-g99/11",
+    "title": "Type A Protection (≤1 MW)",
+    "clauseId": "11",
+    "docId": "erec-g99",
+    "docTitle": "EREC G99 — Generation 16A–1 MW+ to DNO networks",
+    "publisher": "ENA",
+    "summary": "Protection requirements for Type A embedded generation.",
+    "tags": [
+      "G99-A",
+      "Protection",
+      "G99 Form A.1"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "erec-g99/12.5",
+    "title": "Type A Reactive Range",
+    "clauseId": "12.5",
+    "docId": "erec-g99",
+    "docTitle": "EREC G99 — Generation 16A–1 MW+ to DNO networks",
+    "publisher": "ENA",
+    "summary": "Reactive capability for Type A — typically unity to 0.95 lag/lead at full output.",
+    "tags": [
+      "G99-A",
+      "Reactive"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "erec-g99/15.3",
+    "title": "Harmonic Emission Compliance",
+    "clauseId": "15.3",
+    "docId": "erec-g99",
+    "docTitle": "EREC G99 — Generation 16A–1 MW+ to DNO networks",
+    "publisher": "ENA",
+    "summary": "Cross-reference to EREC G5/5 for harmonic limits. Form A.2-1 (LV), A.2-2 (HV), A.2-3 (EHV).",
+    "tags": [
+      "G99-A",
+      "G99-B",
+      "G99-C",
+      "BESS",
+      "Harmonics",
+      "G99 Form A.2-1/A.2-2/A.2-3"
+    ]
+  },
+  {
+    "kind": "clause",
+    "ref": "gn-storage/A.6",
+    "title": "Storage Frequency Response (carve-outs)",
+    "clauseId": "Appendix A.6",
+    "docId": "gn-storage",
+    "docTitle": "Compliance Guidance Notes — Electricity Storage (EU User)",
+    "publisher": "NESO",
+    "summary": "Storage-specific carve-outs and clarifications for frequency response — covers state-of-charge dependency and discharge-direction asymmetry.",
+    "tags": [
+      "BESS",
+      "FreqResp"
+    ]
+  }
+]

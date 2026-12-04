@@ -1,0 +1,256 @@
+_meta:
+  domain: circuit-analysis
+  description: 用于分析直流与交流电路的定律、定理与技术
+concepts:
+  impedance:
+    name: 阻抗
+    notes: |
+      阻抗将欧姆定律推广至交流电路，将相量电压与相量电流联系起来。
+
+      $$\boxed{\mathbf{Z} = \frac{\mathbf{V}}{\mathbf{I}}}$$
+
+      **元件阻抗**
+
+      | 元件 | 阻抗 | 相位 |
+      |-----------|-----------|-------|
+      | 电阻 | $Z_R = R$ | 0°（电压与电流同相） |
+      | 电容 | $Z_C = \frac{1}{j\omega C} = -\frac{j}{\omega C}$ | −90°（电流超前电压） |
+      | 电感 | $Z_L = j\omega L$ | +90°（电压超前电流） |
+
+      ![一般交流电路](https://commons.wikimedia.org/wiki/Special:FilePath/General_AC_circuit.svg)
+
+      **直角坐标形式的阻抗**
+
+      $$Z = R + jX$$
+
+      其中 $R$ = 电阻（实部），$X$ = 电抗（虚部）。
+
+      - $X > 0$：感性（电流滞后）
+      - $X < 0$：容性（电流超前）
+
+      **极坐标形式的阻抗**
+
+      $$Z = |Z|\angle\theta$$
+
+      其中 $|Z| = \sqrt{R^2 + X^2}$，$\theta = \arctan(X/R)$
+
+      **串联与并联组合**
+
+      *串联：* $Z_{total} = Z_1 + Z_2 + Z_3 + ...$
+
+      *并联：* $\frac{1}{Z_{total}} = \frac{1}{Z_1} + \frac{1}{Z_2} + ...$
+
+      规则与电阻相同，但需使用复数运算！
+  kvl-and-kcl:
+    name: 基尔霍夫电压定律与基尔霍夫电流定律
+    notes: |
+      基尔霍夫定律是分析任何电路的基础。
+
+      **基尔霍夫电压定律（KVL）**
+
+      *沿任何闭合回路，各电压之和等于零。*
+
+      $$\sum V_{loop} = 0$$
+
+      可以把它理解为能量守恒：电荷沿回路流动时获得并失去能量，最终回到起始电位。
+
+      ![基尔霍夫电压定律](https://commons.wikimedia.org/wiki/Special:FilePath/Kirchhoff_voltage_law.svg)
+
+      **符号约定**：
+      - 电压*升高*（− 到 +）：为正
+      - 电压*降落*（+ 到 −）：为负
+
+      **基尔霍夫电流定律（KCL）**
+
+      *流入任何节点的电流之和等于零。*
+
+      $$\sum I_{node} = 0$$
+
+      可以把它理解为电荷守恒：流入电流 = 流出电流。
+
+      ![基尔霍夫电流定律](https://commons.wikimedia.org/wiki/Special:FilePath/KCL_-_Kirchhoff's_circuit_laws.svg)
+
+      **符号约定**：
+      - *流入*节点的电流：为正
+      - *流出*节点的电流：为负
+
+      **示例：简单回路**
+
+      对于一只电池（$V_s$）与两只串联电阻（$R_1$、$R_2$）：
+
+      KVL：$-V_s + V_1 + V_2 = 0$
+
+      因此：$V_s = IR_1 + IR_2 = I(R_1 + R_2)$
+
+      由此得到串联电阻公式：$R_{total} = R_1 + R_2$
+
+      **实用提示**：先为所有电流和电压标注假定方向。若计算结果为负值，说明实际方向与假定方向相反。
+  ohms-law:
+    name: 欧姆定律
+    notes: |
+      电压、电流与电阻之间的基本关系。
+
+      $$\boxed{V = IR}$$
+
+      ![欧姆定律三角形](https://commons.wikimedia.org/wiki/Special:FilePath/Ohm's_law_triangle.svg)
+
+      **变量**
+
+      - **V** = 电压，单位伏特（V）——驱动电流的“推力”
+      - **I** = 电流，单位安培（A）——电荷的流动
+      - **R** = 电阻，单位欧姆（Ω）——对电流流动的阻碍
+
+      **变形形式**
+
+      $$I = \frac{V}{R} \qquad R = \frac{V}{I}$$
+
+      **功率关系**
+
+      功率有三种计算方式：
+      $$P = IV = I^2R = \frac{V^2}{R}$$
+
+      **实际示例**
+
+      一个 12V 电池连接到 4Ω 电阻：
+      - 电流：$I = 12/4 = 3$ A
+      - 功率：$P = 12 \times 3 = 36$ W（以热量形式耗散）
+
+      **局限性**
+
+      欧姆定律假设：
+      - 线性（恒定）电阻
+      - 温度无显著变化
+      - 直流或交流瞬时值
+
+      非欧姆器件（二极管、晶体管）不遵循这种线性关系。
+
+      更多示例请参见 [SparkFun：电压、电流、电阻](https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law)。
+  phasors:
+    name: 相量
+    notes: |
+      相量将正弦时域信号变换为复数，把微积分转化为代数。
+
+      **核心思想**
+
+      任何正弦量 $v(t) = V_m\cos(\omega t + \phi)$ 都可以表示为：
+
+      $$\mathbf{V} = V_m\angle\phi = V_m e^{j\phi}$$
+
+      相量包含幅度（$V_m$）和相位（$\phi$）——频率（$\omega$）是隐含的，并且在分析中的所有相量必须相同。
+
+      ![相量作为旋转矢量](https://commons.wikimedia.org/wiki/Special:FilePath/Phasor.svg)
+
+      **相量为何有效**
+
+      欧拉公式：$e^{j\omega t} = \cos(\omega t) + j\sin(\omega t)$
+
+      所以：$v(t) = \text{Re}\{V_m e^{j\phi} e^{j\omega t}\} = \text{Re}\{\mathbf{V} e^{j\omega t}\}$
+
+      **关键优势**
+
+      微分变为乘法：
+      $$\frac{d}{dt} \rightarrow j\omega$$
+
+      积分变为除法：
+      $$\int dt \rightarrow \frac{1}{j\omega}$$
+
+      **相量运算**
+
+      - 加法：转换为直角坐标形式，实部和虚部分别相加
+      - 乘法：幅度相乘，角度相加
+      - 除法：幅度相除，角度相减
+
+      **转换回时域**
+
+      由相量 $\mathbf{V} = V_m\angle\phi$：
+      $$v(t) = V_m\cos(\omega t + \phi)$$
+
+      记得包含在相量分析过程中被“隐藏”的 $\omega$。
+  resonance:
+    name: 谐振
+    notes: |
+      当感抗与容抗相互抵消时发生谐振——电路呈现最大或最小阻抗。
+
+      **串联 RLC 谐振**
+
+      谐振时：$X_L = X_C$
+
+      $$\omega_0 L = \frac{1}{\omega_0 C}$$
+
+      解得：$\boxed{f_0 = \frac{1}{2\pi\sqrt{LC}}}$
+
+      谐振时：
+      - 阻抗最小（$Z = R$）
+      - 电流最大
+      - L 和 C 两端的电压可能超过源电压！
+
+      **并联 RLC 谐振**
+
+      谐振时：
+      - 阻抗最大
+      - 源电流最小
+      - 电流在 L 与 C 之间循环
+
+      ![谐振频率幅度](https://commons.wikimedia.org/wiki/Special:FilePath/Resonant_frequency_amplitude.svg)
+
+      **品质因数（Q）**
+
+      $$Q = \frac{f_0}{\Delta f} = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 CR}$$
+
+      Q 越高意味着：
+      - 谐振峰越尖锐
+      - 带宽越窄
+      - 频率选择性越强
+
+      **带宽**
+
+      $$BW = \frac{f_0}{Q}$$
+
+      响应在峰值 3dB 以内的频率范围。
+
+      **应用**
+
+      - 无线电调谐电路（选择一个电台）
+      - 滤波器（带通、陷波）
+      - 振荡器
+  thevenin-and-norton:
+    name: 戴维南与诺顿
+    notes: |
+      这些定理可让你将复杂网络简化为简单的等效电路。
+
+      **戴维南定理**
+
+      任何具有两个端子的线性电路都可以替换为：
+      - 一个电压源 $V_{th}$ 与
+      - 一个电阻 $R_{th}$ 串联
+
+      ![戴维南等效电路](https://commons.wikimedia.org/wiki/Special:FilePath/Thevenin_equivalent_circuit.svg)
+
+      **诺顿定理**
+
+      同一电路也可以替换为：
+      - 一个电流源 $I_N$ 与
+      - 一个电阻 $R_N$ 并联
+
+      **等效关系**
+
+      $$V_{th} = I_N \cdot R_N \qquad I_N = \frac{V_{th}}{R_{th}} \qquad R_{th} = R_N$$
+
+      **求戴维南等效电路——分步进行**
+
+      1. **移除负载**，从端子 A-B 处断开
+      2. **求 $V_{th}$**：计算 A-B 之间的开路电压
+      3. **求 $R_{th}$**：可采用以下任一方法：
+         - 将电源置零（电压源→短路，电流源→开路）并求等效电阻 R，或
+         - 使用 $R_{th} = V_{OC}/I_{SC}$
+      4. **画出等效电路**：$V_{th}$ 与 $R_{th}$ 串联
+
+      **最大功率传输**
+
+      当满足下式时，传输到负载的功率最大：
+      $$R_{load} = R_{th}$$
+
+      最大输出功率：
+      $$P_{max} = \frac{V_{th}^2}{4R_{th}}$$
+
+      **为什么重要**：当需要在同一电路上测试不同负载时，戴维南等效电路可简化分析——你只需对复杂部分求解一次。

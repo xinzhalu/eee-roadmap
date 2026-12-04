@@ -66,6 +66,9 @@ const knownSimulators = [
   'per-unit', 'harmonics', 'protection', 'swing-dynamics',
 ];
 const unknownSimulator = !knownSimulators.includes(lesson.simulator);
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 ---
 
 <Layout
@@ -78,7 +81,7 @@ const unknownSimulator = !knownSimulators.includes(lesson.simulator);
     <div class="container py-16">
 
       <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
-        <a href={internalHref('learn/power-systems')}>Power Systems Lessons</a>
+        <a href={internalHref('learn/power-systems')}>{t('Power Systems Lessons','电力系统课程')}</a>
         <span aria-hidden="true"> / </span>
         <span>{lesson.title}</span>
       </nav>
@@ -88,7 +91,7 @@ const unknownSimulator = !knownSimulators.includes(lesson.simulator);
           <span class={`lesson-badge lesson-badge--${lesson.difficulty}`}>
             {lesson.difficulty}
           </span>
-          <span class="lesson-badge lesson-badge--domain">Power Systems</span>
+          <span class="lesson-badge lesson-badge--domain">{t('Power Systems','电力系统')}</span>
         </div>
         <h1 class="lesson-title">{lesson.title}</h1>
         <p class="lesson-desc">{lesson.description}</p>
@@ -163,7 +166,7 @@ const unknownSimulator = !knownSimulators.includes(lesson.simulator);
 
       {lesson.relatedConcepts && lesson.relatedConcepts.length > 0 && (
         <div class="related-concepts">
-          <span class="related-concepts__label">Related roadmap topics:</span>
+          <span class="related-concepts__label">{isZh ? '相关路线主题：' : 'Related roadmap topics:'}</span>
           {lesson.relatedConcepts.map(rc => (
             <a
               href={internalHref(`roadmaps/${rc.trackSlug}#${rc.topicId}`)}
@@ -177,7 +180,7 @@ const unknownSimulator = !knownSimulators.includes(lesson.simulator);
 
       <div class="lesson-footer-nav">
         <a href={internalHref('learn/power-systems')} class="btn">
-          ← All power systems lessons
+          ← {t('All power systems lessons','全部电力系统课程')}
         </a>
       </div>
 

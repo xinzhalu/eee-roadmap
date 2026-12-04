@@ -1,0 +1,5144 @@
+{
+  "terms": [
+    {
+      "id": "ohms-law",
+      "term": "Ohm's Law",
+      "acronyms": [],
+      "categories": [
+        "fundamentals",
+        "core",
+        "advanced"
+      ],
+      "definition": "Fundamental relationship: $V = IR$ where voltage equals current times \nresistance. Applies to resistive elements in DC circuits.\n",
+      "see_also": [
+        "Kirchhoff's Laws"
+      ],
+      "appears_in": [
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "dc-circuits",
+          "topicTitle": "DC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        }
+      ]
+    },
+    {
+      "id": "kirchhoffs-voltage-law",
+      "term": "Kirchhoff's Voltage Law",
+      "acronyms": [
+        "KVL"
+      ],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "The sum of voltages around any closed loop equals zero: $\\sum V_{loop} = 0$.\nBased on conservation of energy.\n",
+      "see_also": [
+        "KCL",
+        "Ohm's Law"
+      ],
+      "appears_in": [
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "calculus",
+          "topicTitle": "Calculus",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "dc-circuits",
+          "topicTitle": "DC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "busbars-nodes-branches",
+          "topicTitle": "Busbars, Nodes, and Branches",
+          "sectionId": "network-basics",
+          "sectionTitle": "Power Network Basics"
+        }
+      ]
+    },
+    {
+      "id": "kirchhoffs-current-law",
+      "term": "Kirchhoff's Current Law",
+      "acronyms": [
+        "KCL"
+      ],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "The sum of currents entering any node equals zero: $\\sum I_{node} = 0$.\nBased on conservation of charge.\n",
+      "see_also": [
+        "KVL",
+        "Ohm's Law"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "differential-and-distance",
+          "topicTitle": "Differential and Distance Protection",
+          "sectionId": "protection-coordination",
+          "sectionTitle": "Section 3: Protection Coordination"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "dc-circuits",
+          "topicTitle": "DC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "busbars-nodes-branches",
+          "topicTitle": "Busbars, Nodes, and Branches",
+          "sectionId": "network-basics",
+          "sectionTitle": "Power Network Basics"
+        }
+      ]
+    },
+    {
+      "id": "direct-current",
+      "term": "Direct Current",
+      "acronyms": [
+        "DC"
+      ],
+      "categories": [
+        "fundamentals"
+      ],
+      "definition": "Electric current that flows in one constant direction. Batteries and \npower supplies provide DC. Steady-state analysis uses simple algebra.\n",
+      "see_also": [
+        "AC"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "iec-60909-methodology",
+          "topicTitle": "IEC 60909 Methodology",
+          "sectionId": "fault-calculations",
+          "sectionTitle": "SECTION 1: IEC 60909 Fault Calculations"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "excitation-and-pss",
+          "topicTitle": "Excitation Systems and Power System Stabilizers",
+          "sectionId": "transient-stability",
+          "sectionTitle": "Section 4: Transient Stability"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "harmonic-sources-and-effects",
+          "topicTitle": "Harmonic Sources and Distortion Metrics",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "n1-security-criteria",
+          "topicTitle": "N-1 Security Criteria and Screening Methods",
+          "sectionId": "contingency-analysis",
+          "sectionTitle": "Section 7: Contingency Analysis"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "dc-dc-converters",
+          "topicTitle": "DC-DC Converters",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "inverters",
+          "topicTitle": "Inverters & Rectifiers",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "pid-control",
+          "topicTitle": "PID Controllers",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-generation",
+          "topicTitle": "Power Generation",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-transmission",
+          "topicTitle": "Power Transmission & Distribution",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "transistors",
+          "topicTitle": "Transistors (BJT & MOSFET)",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "analog-filters",
+          "topicTitle": "Analog Filters",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "fourier-analysis",
+          "topicTitle": "Fourier Analysis",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "domestic-generation-overview",
+          "topicTitle": "Domestic Generation Overview",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "lv-systems",
+          "topicTitle": "Low Voltage Systems",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "earthing-safety",
+          "topicTitle": "Earthing & Safety",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "system-sizing",
+          "topicTitle": "System Sizing",
+          "sectionId": "system-design",
+          "sectionTitle": "System Design"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "metering-monitoring",
+          "topicTitle": "Metering & Monitoring",
+          "sectionId": "system-design",
+          "sectionTitle": "System Design"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "algebra-trig",
+          "topicTitle": "Algebra & Trigonometry",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "calculus",
+          "topicTitle": "Calculus",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "dc-circuits",
+          "topicTitle": "DC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "magnetic-fields",
+          "topicTitle": "Magnetic Fields & Induction",
+          "sectionId": "electromagnetism",
+          "sectionTitle": "Electromagnetism"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "capacitors",
+          "topicTitle": "Capacitors",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "inductors",
+          "topicTitle": "Inductors & Transformers",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "diodes",
+          "topicTitle": "Diodes",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "multimeter",
+          "topicTitle": "Multimeter",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "oscilloscope",
+          "topicTitle": "Oscilloscope",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "fault-calculations",
+          "topicTitle": "Fault Levels and Short Circuit Calculations",
+          "sectionId": "fault-analysis",
+          "sectionTitle": "Fault Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "protection-principles",
+          "topicTitle": "Protection System Principles",
+          "sectionId": "protection-basics",
+          "sectionTitle": "Protection Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "dg-grid-connection",
+          "topicTitle": "How Renewables Connect to the Grid",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "uk-voltage-levels",
+          "topicTitle": "UK Voltage Levels",
+          "sectionId": "uk-power-system",
+          "sectionTitle": "UK Power System"
+        }
+      ]
+    },
+    {
+      "id": "alternating-current",
+      "term": "Alternating Current",
+      "acronyms": [
+        "AC"
+      ],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "Electric current that periodically reverses direction, typically \nsinusoidal. Mains power (50/60 Hz) is AC. Analysis uses phasors and \ncomplex impedance.\n",
+      "see_also": [
+        "DC",
+        "RMS",
+        "Phasor"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "iec-60909-methodology",
+          "topicTitle": "IEC 60909 Methodology",
+          "sectionId": "fault-calculations",
+          "sectionTitle": "SECTION 1: IEC 60909 Fault Calculations"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "excitation-and-pss",
+          "topicTitle": "Excitation Systems and Power System Stabilizers",
+          "sectionId": "transient-stability",
+          "sectionTitle": "Section 4: Transient Stability"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "voltage-dip-analysis",
+          "topicTitle": "Voltage Dip and Starting Current Analysis",
+          "sectionId": "motor-starting",
+          "sectionTitle": "Section 5: Motor Starting Studies"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "harmonic-sources-and-effects",
+          "topicTitle": "Harmonic Sources and Distortion Metrics",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "n1-security-criteria",
+          "topicTitle": "N-1 Security Criteria and Screening Methods",
+          "sectionId": "contingency-analysis",
+          "sectionTitle": "Section 7: Contingency Analysis"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "inverters",
+          "topicTitle": "Inverters & Rectifiers",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-generation",
+          "topicTitle": "Power Generation",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-transmission",
+          "topicTitle": "Power Transmission & Distribution",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "transistors",
+          "topicTitle": "Transistors (BJT & MOSFET)",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "domestic-generation-overview",
+          "topicTitle": "Domestic Generation Overview",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "lv-systems",
+          "topicTitle": "Low Voltage Systems",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "earthing-safety",
+          "topicTitle": "Earthing & Safety",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "system-sizing",
+          "topicTitle": "System Sizing",
+          "sectionId": "system-design",
+          "sectionTitle": "System Design"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "metering-monitoring",
+          "topicTitle": "Metering & Monitoring",
+          "sectionId": "system-design",
+          "sectionTitle": "System Design"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "algebra-trig",
+          "topicTitle": "Algebra & Trigonometry",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "calculus",
+          "topicTitle": "Calculus",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "dc-circuits",
+          "topicTitle": "DC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "magnetic-fields",
+          "topicTitle": "Magnetic Fields & Induction",
+          "sectionId": "electromagnetism",
+          "sectionTitle": "Electromagnetism"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "capacitors",
+          "topicTitle": "Capacitors",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "inductors",
+          "topicTitle": "Inductors & Transformers",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "diodes",
+          "topicTitle": "Diodes",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "multimeter",
+          "topicTitle": "Multimeter",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "oscilloscope",
+          "topicTitle": "Oscilloscope",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "active-reactive-power",
+          "topicTitle": "Active Power (P) and Reactive Power (Q)",
+          "sectionId": "power-flow-basics",
+          "sectionTitle": "Power Flow Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "dg-grid-connection",
+          "topicTitle": "How Renewables Connect to the Grid",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        }
+      ]
+    },
+    {
+      "id": "bipolar-junction-transistor",
+      "term": "Bipolar Junction Transistor",
+      "acronyms": [
+        "BJT"
+      ],
+      "categories": [
+        "fundamentals",
+        "core",
+        "advanced"
+      ],
+      "definition": "A three-terminal semiconductor device (emitter, base, collector) used \nfor amplification or switching. Current-controlled: base current \ncontrols collector current via $I_C = \\beta I_B$.\n",
+      "see_also": [
+        "MOSFET",
+        "FET"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-devices",
+          "topicTitle": "Power Semiconductor Devices",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "transistors",
+          "topicTitle": "Transistors (BJT & MOSFET)",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "multimeter",
+          "topicTitle": "Multimeter",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        }
+      ]
+    },
+    {
+      "id": "metal-oxide-semiconductor-field-effect-transistor",
+      "term": "Metal-Oxide-Semiconductor Field-Effect Transistor",
+      "acronyms": [
+        "MOSFET"
+      ],
+      "categories": [
+        "core",
+        "advanced"
+      ],
+      "definition": "A voltage-controlled transistor with three terminals (gate, source, \ndrain). Gate voltage controls current flow. Dominant in digital \ncircuits due to low power consumption and high input impedance.\n",
+      "see_also": [
+        "BJT",
+        "FET"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "dc-dc-converters",
+          "topicTitle": "DC-DC Converters",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-devices",
+          "topicTitle": "Power Semiconductor Devices",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "transistors",
+          "topicTitle": "Transistors (BJT & MOSFET)",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        }
+      ]
+    },
+    {
+      "id": "field-effect-transistor",
+      "term": "Field-Effect Transistor",
+      "acronyms": [
+        "FET"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Family of transistors where current is controlled by an electric field.\nIncludes MOSFETs and JFETs. High input impedance compared to BJTs.\n",
+      "see_also": [
+        "MOSFET",
+        "BJT",
+        "JFET"
+      ],
+      "appears_in": []
+    },
+    {
+      "id": "junction-field-effect-transistor",
+      "term": "Junction Field-Effect Transistor",
+      "acronyms": [
+        "JFET"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "A FET that uses a reverse-biased PN junction as its gate. Simpler than \nMOSFETs but less common in modern designs. Depletion-mode only.\n",
+      "see_also": [
+        "FET",
+        "MOSFET"
+      ],
+      "appears_in": []
+    },
+    {
+      "id": "light-emitting-diode",
+      "term": "Light-Emitting Diode",
+      "acronyms": [
+        "LED"
+      ],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "A semiconductor diode that emits light when forward biased. Forward \nvoltage depends on color (red ~1.8V, blue ~3.3V). Requires current-\nlimiting resistor.\n",
+      "see_also": [
+        "PN junction"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "inverters",
+          "topicTitle": "Inverters & Rectifiers",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-quality",
+          "topicTitle": "Power Quality & Protection",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "sequential-circuits",
+          "topicTitle": "Sequential Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-basics",
+          "topicTitle": "Microcontroller Fundamentals",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "diodes",
+          "topicTitle": "Diodes",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "multimeter",
+          "topicTitle": "Multimeter",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "breadboarding",
+          "topicTitle": "Breadboarding & Prototyping",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "uk-standards",
+          "topicTitle": "UK Standards and Engineering Recommendations",
+          "sectionId": "uk-power-system",
+          "sectionTitle": "UK Power System"
+        }
+      ]
+    },
+    {
+      "id": "pn-junction",
+      "term": "PN Junction",
+      "acronyms": [],
+      "categories": [
+        "fundamentals"
+      ],
+      "definition": "The boundary between P-type and N-type semiconductor material. Forms \nthe basis of diodes and transistors. Creates a depletion region with \nbuilt-in potential (~0.7V for silicon).\n",
+      "see_also": [
+        "LED",
+        "BJT"
+      ],
+      "appears_in": [
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "diodes",
+          "topicTitle": "Diodes",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        }
+      ]
+    },
+    {
+      "id": "operational-amplifier",
+      "term": "Operational Amplifier",
+      "acronyms": [
+        "Op-amp",
+        "Op-Amp",
+        "Opamp"
+      ],
+      "categories": [
+        "core",
+        "advanced"
+      ],
+      "definition": "High-gain differential amplifier IC. With negative feedback, follows \ntwo \"golden rules\": virtual short ($V_+ = V_-$) and no input current.\nBuilding block for amplifiers, filters, comparators.\n",
+      "see_also": [
+        "GBW",
+        "Virtual Ground"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        }
+      ]
+    },
+    {
+      "id": "gain-bandwidth-product",
+      "term": "Gain-Bandwidth Product",
+      "acronyms": [
+        "GBW",
+        "GBP"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "For op-amps, the product of closed-loop gain and bandwidth is constant:\n$GBW = A_{closed} \\times f_{-3dB}$. Higher gain means lower bandwidth.\n",
+      "see_also": [
+        "Op-amp"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "pcb-fundamentals",
+          "topicTitle": "PCB Design Fundamentals",
+          "sectionId": "pcb-design",
+          "sectionTitle": "PCB Design"
+        }
+      ]
+    },
+    {
+      "id": "virtual-ground",
+      "term": "Virtual Ground",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "In inverting op-amp configurations, the inverting input is held at \nground potential by negative feedback, though not physically connected \nto ground. Simplifies circuit analysis.\n",
+      "see_also": [
+        "Op-amp"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        }
+      ]
+    },
+    {
+      "id": "root-mean-square",
+      "term": "Root Mean Square",
+      "acronyms": [
+        "RMS"
+      ],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "Effective value of an AC signal that delivers equivalent power to DC.\nFor sinusoids: $V_{RMS} = V_{peak}/\\sqrt{2} \\approx 0.707 V_{peak}$.\n",
+      "see_also": [
+        "AC"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "iec-60909-methodology",
+          "topicTitle": "IEC 60909 Methodology",
+          "sectionId": "fault-calculations",
+          "sectionTitle": "SECTION 1: IEC 60909 Fault Calculations"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "harmonic-sources-and-effects",
+          "topicTitle": "Harmonic Sources and Distortion Metrics",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "dc-dc-converters",
+          "topicTitle": "DC-DC Converters",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "inverters",
+          "topicTitle": "Inverters & Rectifiers",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-quality",
+          "topicTitle": "Power Quality & Protection",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "lv-systems",
+          "topicTitle": "Low Voltage Systems",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "export-limiting",
+          "topicTitle": "Export Limiting & Zero Export",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "anti-islanding",
+          "topicTitle": "Anti-Islanding Protection",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "algebra-trig",
+          "topicTitle": "Algebra & Trigonometry",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "calculus",
+          "topicTitle": "Calculus",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "multimeter",
+          "topicTitle": "Multimeter",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "oscilloscope",
+          "topicTitle": "Oscilloscope",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "fault-calculations",
+          "topicTitle": "Fault Levels and Short Circuit Calculations",
+          "sectionId": "fault-analysis",
+          "sectionTitle": "Fault Analysis"
+        }
+      ]
+    },
+    {
+      "id": "equivalent-series-resistance",
+      "term": "Equivalent Series Resistance",
+      "acronyms": [
+        "ESR"
+      ],
+      "categories": [
+        "fundamentals",
+        "advanced"
+      ],
+      "definition": "The resistive component of a real capacitor or inductor. Causes power \nloss and heat. Critical in switching power supplies and filtering.\nLower ESR = better high-frequency performance.\n",
+      "see_also": [],
+      "appears_in": [
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "capacitors",
+          "topicTitle": "Capacitors",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        }
+      ]
+    },
+    {
+      "id": "impedance",
+      "term": "Impedance",
+      "acronyms": [],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "AC equivalent of resistance: $Z = R + jX$ where $R$ is resistance and \n$X$ is reactance. Measured in ohms. Extends Ohm's law to AC circuits.\n",
+      "see_also": [
+        "Reactance",
+        "Admittance"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "iec-60909-methodology",
+          "topicTitle": "IEC 60909 Methodology",
+          "sectionId": "fault-calculations",
+          "sectionTitle": "SECTION 1: IEC 60909 Fault Calculations"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "asymmetrical-faults",
+          "topicTitle": "Asymmetrical Fault Analysis",
+          "sectionId": "fault-calculations",
+          "sectionTitle": "SECTION 1: IEC 60909 Fault Calculations"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "tcc-and-grading",
+          "topicTitle": "Time-Current Curves and Grading Margins",
+          "sectionId": "protection-coordination",
+          "sectionTitle": "Section 3: Protection Coordination"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "differential-and-distance",
+          "topicTitle": "Differential and Distance Protection",
+          "sectionId": "protection-coordination",
+          "sectionTitle": "Section 3: Protection Coordination"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "excitation-and-pss",
+          "topicTitle": "Excitation Systems and Power System Stabilizers",
+          "sectionId": "transient-stability",
+          "sectionTitle": "Section 4: Transient Stability"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "voltage-dip-analysis",
+          "topicTitle": "Voltage Dip and Starting Current Analysis",
+          "sectionId": "motor-starting",
+          "sectionTitle": "Section 5: Motor Starting Studies"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "resonance-and-mitigation",
+          "topicTitle": "Resonance Analysis and Harmonic Mitigation",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-devices",
+          "topicTitle": "Power Semiconductor Devices",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "transmission-lines",
+          "topicTitle": "Transmission Lines",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "smith-chart",
+          "topicTitle": "Smith Chart",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "antennas",
+          "topicTitle": "Antenna Fundamentals",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-quality",
+          "topicTitle": "Power Quality & Protection",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "transistors",
+          "topicTitle": "Transistors (BJT & MOSFET)",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "pcb-fundamentals",
+          "topicTitle": "PCB Design Fundamentals",
+          "sectionId": "pcb-design",
+          "sectionTitle": "PCB Design"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "dg-power-quality",
+          "topicTitle": "Power Quality",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "anti-islanding",
+          "topicTitle": "Anti-Islanding Protection",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "earthing-safety",
+          "topicTitle": "Earthing & Safety",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "capacitors",
+          "topicTitle": "Capacitors",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "inductors",
+          "topicTitle": "Inductors & Transformers",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "multimeter",
+          "topicTitle": "Multimeter",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "oscilloscope",
+          "topicTitle": "Oscilloscope",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "busbars-nodes-branches",
+          "topicTitle": "Busbars, Nodes, and Branches",
+          "sectionId": "network-basics",
+          "sectionTitle": "Power Network Basics"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "per-unit-system",
+          "topicTitle": "Per-Unit System",
+          "sectionId": "power-flow-basics",
+          "sectionTitle": "Power Flow Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "load-flow-methods",
+          "topicTitle": "Newton-Raphson and Gauss-Seidel Methods",
+          "sectionId": "load-flow-analysis",
+          "sectionTitle": "Load Flow Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "fault-types",
+          "topicTitle": "Types of Faults",
+          "sectionId": "fault-analysis",
+          "sectionTitle": "Fault Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "fault-calculations",
+          "topicTitle": "Fault Levels and Short Circuit Calculations",
+          "sectionId": "fault-analysis",
+          "sectionTitle": "Fault Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "protection-relays",
+          "topicTitle": "Protection Relay Types",
+          "sectionId": "protection-basics",
+          "sectionTitle": "Protection Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "protection-coordination",
+          "topicTitle": "Protection Coordination",
+          "sectionId": "protection-basics",
+          "sectionTitle": "Protection Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "transformers",
+          "topicTitle": "Transformers in Power Networks",
+          "sectionId": "network-components",
+          "sectionTitle": "Network Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "cables",
+          "topicTitle": "Cables and Underground Lines",
+          "sectionId": "network-components",
+          "sectionTitle": "Network Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "overhead-lines",
+          "topicTitle": "Overhead Lines",
+          "sectionId": "network-components",
+          "sectionTitle": "Network Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "voltage-rise",
+          "topicTitle": "Voltage Rise from Embedded Generation",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "power-system-anti-islanding",
+          "topicTitle": "Anti-Islanding Protection",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        }
+      ]
+    },
+    {
+      "id": "reactance",
+      "term": "Reactance",
+      "acronyms": [],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "The imaginary part of impedance, caused by capacitors ($X_C = -1/\\omega C$)\nor inductors ($X_L = \\omega L$). Opposes current flow but doesn't \ndissipate power.\n",
+      "see_also": [
+        "Impedance"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "voltage-dip-analysis",
+          "topicTitle": "Voltage Dip and Starting Current Analysis",
+          "sectionId": "motor-starting",
+          "sectionTitle": "Section 5: Motor Starting Studies"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "resonance-and-mitigation",
+          "topicTitle": "Resonance Analysis and Harmonic Mitigation",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "transmission-lines",
+          "topicTitle": "Transmission Lines",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "smith-chart",
+          "topicTitle": "Smith Chart",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-generation",
+          "topicTitle": "Power Generation",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "fault-calculations",
+          "topicTitle": "Fault Levels and Short Circuit Calculations",
+          "sectionId": "fault-analysis",
+          "sectionTitle": "Fault Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "cables",
+          "topicTitle": "Cables and Underground Lines",
+          "sectionId": "network-components",
+          "sectionTitle": "Network Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "generators",
+          "topicTitle": "Generators and Synchronous Machines",
+          "sectionId": "network-components",
+          "sectionTitle": "Network Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "voltage-rise",
+          "topicTitle": "Voltage Rise from Embedded Generation",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        }
+      ]
+    },
+    {
+      "id": "admittance",
+      "term": "Admittance",
+      "acronyms": [],
+      "categories": [
+        "fundamentals"
+      ],
+      "definition": "The reciprocal of impedance: $Y = 1/Z = G + jB$. Measured in siemens.\n$G$ is conductance, $B$ is susceptance.\n",
+      "see_also": [
+        "Impedance"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "smith-chart",
+          "topicTitle": "Smith Chart",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        }
+      ]
+    },
+    {
+      "id": "quality-factor",
+      "term": "Quality Factor",
+      "acronyms": [
+        "Q",
+        "Q-factor"
+      ],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "Measures sharpness of resonance or energy storage efficiency.\n$Q = f_0/BW = \\omega_0 L/R$. Higher Q = narrower bandwidth, sharper \nfrequency selectivity.\n",
+      "see_also": [
+        "Resonance"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "resonance-and-mitigation",
+          "topicTitle": "Resonance Analysis and Harmonic Mitigation",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "n1-security-criteria",
+          "topicTitle": "N-1 Security Criteria and Screening Methods",
+          "sectionId": "contingency-analysis",
+          "sectionTitle": "Section 7: Contingency Analysis"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "limits-and-corrective-actions",
+          "topicTitle": "System Limits and Corrective Actions",
+          "sectionId": "contingency-analysis",
+          "sectionTitle": "Section 7: Contingency Analysis"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "transmission-lines",
+          "topicTitle": "Transmission Lines",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "smith-chart",
+          "topicTitle": "Smith Chart",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "antennas",
+          "topicTitle": "Antenna Fundamentals",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "transistors",
+          "topicTitle": "Transistors (BJT & MOSFET)",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "sequential-circuits",
+          "topicTitle": "Sequential Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "lv-systems",
+          "topicTitle": "Low Voltage Systems",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "dg-power-quality",
+          "topicTitle": "Power Quality",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "export-limiting",
+          "topicTitle": "Export Limiting & Zero Export",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "anti-islanding",
+          "topicTitle": "Anti-Islanding Protection",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "calculus",
+          "topicTitle": "Calculus",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "electric-fields",
+          "topicTitle": "Electric Fields & Potential",
+          "sectionId": "electromagnetism",
+          "sectionTitle": "Electromagnetism"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "magnetic-fields",
+          "topicTitle": "Magnetic Fields & Induction",
+          "sectionId": "electromagnetism",
+          "sectionTitle": "Electromagnetism"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "capacitors",
+          "topicTitle": "Capacitors",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "inductors",
+          "topicTitle": "Inductors & Transformers",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "diodes",
+          "topicTitle": "Diodes",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "active-reactive-power",
+          "topicTitle": "Active Power (P) and Reactive Power (Q)",
+          "sectionId": "power-flow-basics",
+          "sectionTitle": "Power Flow Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "power-factor",
+          "topicTitle": "Power Factor",
+          "sectionId": "power-flow-basics",
+          "sectionTitle": "Power Flow Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "load-flow-fundamentals",
+          "topicTitle": "What is Load Flow Analysis",
+          "sectionId": "load-flow-analysis",
+          "sectionTitle": "Load Flow Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "load-flow-methods",
+          "topicTitle": "Newton-Raphson and Gauss-Seidel Methods",
+          "sectionId": "load-flow-analysis",
+          "sectionTitle": "Load Flow Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "interpreting-load-flow",
+          "topicTitle": "Interpreting Load Flow Results",
+          "sectionId": "load-flow-analysis",
+          "sectionTitle": "Load Flow Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "generators",
+          "topicTitle": "Generators and Synchronous Machines",
+          "sectionId": "network-components",
+          "sectionTitle": "Network Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "voltage-rise",
+          "topicTitle": "Voltage Rise from Embedded Generation",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "power-system-anti-islanding",
+          "topicTitle": "Anti-Islanding Protection",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        }
+      ]
+    },
+    {
+      "id": "resonance",
+      "term": "Resonance",
+      "acronyms": [],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "When inductive and capacitive reactances cancel: $X_L = X_C$.\nResonant frequency: $f_0 = 1/(2\\pi\\sqrt{LC})$. Impedance becomes \npurely resistive.\n",
+      "see_also": [
+        "Q-factor"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "resonance-and-mitigation",
+          "topicTitle": "Resonance Analysis and Harmonic Mitigation",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "antennas",
+          "topicTitle": "Antenna Fundamentals",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-quality",
+          "topicTitle": "Power Quality & Protection",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "dg-power-quality",
+          "topicTitle": "Power Quality",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        }
+      ]
+    },
+    {
+      "id": "power-factor",
+      "term": "Power Factor",
+      "acronyms": [
+        "PF"
+      ],
+      "categories": [
+        "fundamentals",
+        "advanced"
+      ],
+      "definition": "Ratio of real power to apparent power: $PF = P/S = \\cos\\phi$.\nRanges 0-1. Unity PF means purely resistive load, maximum efficiency.\n",
+      "see_also": [
+        "AC"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "voltage-dip-analysis",
+          "topicTitle": "Voltage Dip and Starting Current Analysis",
+          "sectionId": "motor-starting",
+          "sectionTitle": "Section 5: Motor Starting Studies"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "resonance-and-mitigation",
+          "topicTitle": "Resonance Analysis and Harmonic Mitigation",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "commercial-software-apis",
+          "topicTitle": "Commercial Software Python APIs",
+          "sectionId": "python-automation",
+          "sectionTitle": "Section 8: Python Scripting and Automation"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "inverters",
+          "topicTitle": "Inverters & Rectifiers",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "power-generation",
+          "topicTitle": "Power Generation",
+          "sectionId": "power-systems",
+          "sectionTitle": "Power Systems"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "lv-systems",
+          "topicTitle": "Low Voltage Systems",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "dg-power-quality",
+          "topicTitle": "Power Quality",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "export-limiting",
+          "topicTitle": "Export Limiting & Zero Export",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "standards-regulations",
+          "topicTitle": "Standards & Regulations",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "metering-monitoring",
+          "topicTitle": "Metering & Monitoring",
+          "sectionId": "system-design",
+          "sectionTitle": "System Design"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "algebra-trig",
+          "topicTitle": "Algebra & Trigonometry",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "capacitors",
+          "topicTitle": "Capacitors",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "oscilloscope",
+          "topicTitle": "Oscilloscope",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "breadboarding",
+          "topicTitle": "Breadboarding & Prototyping",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "active-reactive-power",
+          "topicTitle": "Active Power (P) and Reactive Power (Q)",
+          "sectionId": "power-flow-basics",
+          "sectionTitle": "Power Flow Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "power-factor",
+          "topicTitle": "Power Factor",
+          "sectionId": "power-flow-basics",
+          "sectionTitle": "Power Flow Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "dg-grid-connection",
+          "topicTitle": "How Renewables Connect to the Grid",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "uk-grid-codes",
+          "topicTitle": "UK Grid Code Compliance (G99/G100)",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "voltage-rise",
+          "topicTitle": "Voltage Rise from Embedded Generation",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        }
+      ]
+    },
+    {
+      "id": "time-constant",
+      "term": "Time Constant",
+      "acronyms": [
+        "τ",
+        "tau"
+      ],
+      "categories": [
+        "fundamentals"
+      ],
+      "definition": "Time for a first-order system to reach 63.2% of final value.\nRC circuit: $\\tau = RC$. RL circuit: $\\tau = L/R$. \nAfter 5τ, transient is 99% complete.\n",
+      "see_also": [],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "feedback-control",
+          "topicTitle": "Feedback Control Fundamentals",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "pid-control",
+          "topicTitle": "PID Controllers",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "signal-basics",
+          "topicTitle": "Signal Fundamentals",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "calculus",
+          "topicTitle": "Calculus",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        }
+      ]
+    },
+    {
+      "id": "finite-state-machine",
+      "term": "Finite State Machine",
+      "acronyms": [
+        "FSM"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "A sequential circuit model with defined states and transitions.\nMoore machines: outputs depend on state only.\nMealy machines: outputs depend on state and inputs.\n",
+      "see_also": [
+        "Flip-flop"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "sequential-circuits",
+          "topicTitle": "Sequential Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "uk-grid-codes",
+          "topicTitle": "UK Grid Code Compliance (G99/G100)",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        }
+      ]
+    },
+    {
+      "id": "flip-flop",
+      "term": "Flip-flop",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "A bistable circuit that stores one bit. Types include SR (set-reset),\nD (data), JK (universal), and T (toggle). Edge-triggered for \nsynchronous operation.\n",
+      "see_also": [
+        "FSM",
+        "Register"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "sequential-circuits",
+          "topicTitle": "Sequential Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "term": "Register",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "A group of flip-flops storing multi-bit values. Can load (parallel),\nshift (serial), or hold data. Foundation of memory and data paths.\n",
+      "see_also": [
+        "Flip-flop"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "channel-coding",
+          "topicTitle": "Channel Coding & Error Correction",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "sequential-circuits",
+          "topicTitle": "Sequential Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-basics",
+          "topicTitle": "Microcontroller Fundamentals",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "embedded-c",
+          "topicTitle": "Embedded C Programming",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "least-significant-bit",
+      "term": "Least Significant Bit",
+      "acronyms": [
+        "LSB"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "The bit with the smallest weight (rightmost in standard notation).\nIn ADCs, also refers to the smallest voltage step: $LSB = V_{ref}/2^n$.\n",
+      "see_also": [
+        "MSB",
+        "ADC"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "combinational-circuits",
+          "topicTitle": "Combinational Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "sequential-circuits",
+          "topicTitle": "Sequential Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "most-significant-bit",
+      "term": "Most Significant Bit",
+      "acronyms": [
+        "MSB"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "The bit with the largest weight (leftmost in standard notation).\nOften indicates sign in signed numbers.\n",
+      "see_also": [
+        "LSB"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "combinational-circuits",
+          "topicTitle": "Combinational Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "binary-coded-decimal",
+      "term": "Binary Coded Decimal",
+      "acronyms": [
+        "BCD"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Encoding where each decimal digit is represented by 4 bits (0-9).\nUsed in displays and calculators. Less efficient than pure binary \nbut easier for human-readable output.\n",
+      "see_also": [],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "boolean-logic-gates",
+          "topicTitle": "Boolean Algebra & Logic Gates",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "combinational-circuits",
+          "topicTitle": "Combinational Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        }
+      ]
+    },
+    {
+      "id": "microcontroller",
+      "term": "Microcontroller",
+      "acronyms": [
+        "MCU",
+        "µC"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "A computer on a chip: CPU, memory (Flash + SRAM), and peripherals \nintegrated. Examples: Arduino (AVR), STM32 (ARM), ESP32.\n",
+      "see_also": [
+        "GPIO",
+        "ADC"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-basics",
+          "topicTitle": "Microcontroller Fundamentals",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "embedded-c",
+          "topicTitle": "Embedded C Programming",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "pcb-fundamentals",
+          "topicTitle": "PCB Design Fundamentals",
+          "sectionId": "pcb-design",
+          "sectionTitle": "PCB Design"
+        }
+      ]
+    },
+    {
+      "id": "general-purpose-input-output",
+      "term": "General Purpose Input/Output",
+      "acronyms": [
+        "GPIO"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Digital pins configurable as input or output. Each pin controlled by \nregisters (DDR for direction, PORT for output, PIN for input on AVR).\nCurrent limited to ~20-40mA per pin.\n",
+      "see_also": [
+        "MCU"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-basics",
+          "topicTitle": "Microcontroller Fundamentals",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "embedded-c",
+          "topicTitle": "Embedded C Programming",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "pulse-width-modulation",
+      "term": "Pulse Width Modulation",
+      "acronyms": [
+        "PWM"
+      ],
+      "categories": [
+        "core",
+        "advanced"
+      ],
+      "definition": "Technique for analog-like control using digital signals. Duty cycle\ndetermines average voltage: $V_{avg} = D \\times V_{max}$. Used for \nmotor control, LED dimming, and DAC approximation.\n",
+      "see_also": [
+        "DAC",
+        "Duty Cycle"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "dc-dc-converters",
+          "topicTitle": "DC-DC Converters",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "inverters",
+          "topicTitle": "Inverters & Rectifiers",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "sequential-circuits",
+          "topicTitle": "Sequential Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "duty-cycle",
+      "term": "Duty Cycle",
+      "acronyms": [],
+      "categories": [
+        "core",
+        "advanced"
+      ],
+      "definition": "Ratio of on-time to total period: $D = T_{on}/T_{period}$.\nExpressed as percentage (0-100%) or fraction (0-1).\n",
+      "see_also": [
+        "PWM"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "dc-dc-converters",
+          "topicTitle": "DC-DC Converters",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "inverters",
+          "topicTitle": "Inverters & Rectifiers",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "oscilloscope",
+          "topicTitle": "Oscilloscope",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        }
+      ]
+    },
+    {
+      "id": "analog-to-digital-converter",
+      "term": "Analog-to-Digital Converter",
+      "acronyms": [
+        "ADC",
+        "A/D"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Converts continuous analog voltage to discrete digital value.\nResolution in bits (e.g., 10-bit = 1024 levels). Common type: SAR \n(successive approximation register).\n",
+      "see_also": [
+        "DAC",
+        "LSB",
+        "SAR"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-basics",
+          "topicTitle": "Microcontroller Fundamentals",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "digital-to-analog-converter",
+      "term": "Digital-to-Analog Converter",
+      "acronyms": [
+        "DAC",
+        "D/A"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Converts digital value to analog voltage. Not all MCUs have hardware \nDAC; PWM with filtering is a common alternative.\n",
+      "see_also": [
+        "ADC",
+        "PWM"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "successive-approximation-register",
+      "term": "Successive Approximation Register",
+      "acronyms": [
+        "SAR"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Most common ADC type in microcontrollers. Uses binary search algorithm:\ncompares input to DAC output, narrowing down bit by bit. Conversion \ntakes n cycles for n-bit resolution.\n",
+      "see_also": [
+        "ADC"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "universal-asynchronous-receiver-transmitter",
+      "term": "Universal Asynchronous Receiver/Transmitter",
+      "acronyms": [
+        "UART"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Simple serial protocol with no clock line. Both devices must agree on\nbaud rate. Frame: start bit, 8 data bits, optional parity, stop bit.\nCommon rates: 9600, 115200 baud.\n",
+      "see_also": [
+        "SPI",
+        "I2C"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "channel-coding",
+          "topicTitle": "Channel Coding & Error Correction",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "sequential-circuits",
+          "topicTitle": "Sequential Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "embedded-c",
+          "topicTitle": "Embedded C Programming",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "serial-peripheral-interface",
+      "term": "Serial Peripheral Interface",
+      "acronyms": [
+        "SPI"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Synchronous serial protocol with clock line. Full-duplex on 4 wires:\nMOSI (data out), MISO (data in), SCK (clock), SS (chip select).\nFaster than I2C, no addressing overhead.\n",
+      "see_also": [
+        "UART",
+        "I2C"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "inter-integrated-circuit",
+      "term": "Inter-Integrated Circuit",
+      "acronyms": [
+        "I2C",
+        "IIC",
+        "I²C"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Two-wire synchronous protocol: SDA (data) and SCL (clock). Supports\nmultiple devices with 7-bit addressing. Slower than SPI but fewer \nwires. Used for sensors, EEPROMs, RTCs.\n",
+      "see_also": [
+        "UART",
+        "SPI"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "channel-coding",
+          "topicTitle": "Channel Coding & Error Correction",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "interrupt-service-routine",
+      "term": "Interrupt Service Routine",
+      "acronyms": [
+        "ISR"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Function executed when hardware interrupt occurs. Must be fast and \nuse volatile variables for shared data. Preempts normal code execution.\n",
+      "see_also": [
+        "MCU"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "embedded-c",
+          "topicTitle": "Embedded C Programming",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "continuous-conduction-mode",
+      "term": "Continuous Conduction Mode",
+      "acronyms": [
+        "CCM"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "DC-DC converter operation where inductor current never reaches zero.\nSimpler analysis, lower ripple, but requires larger inductor.\n",
+      "see_also": [
+        "DCM",
+        "Buck Converter",
+        "Boost Converter"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "dc-dc-converters",
+          "topicTitle": "DC-DC Converters",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        }
+      ]
+    },
+    {
+      "id": "discontinuous-conduction-mode",
+      "term": "Discontinuous Conduction Mode",
+      "acronyms": [
+        "DCM"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "DC-DC converter operation where inductor current reaches zero each \ncycle. Output voltage depends on load. Higher ripple but smaller \ninductors possible.\n",
+      "see_also": [
+        "CCM"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "dc-dc-converters",
+          "topicTitle": "DC-DC Converters",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        }
+      ]
+    },
+    {
+      "id": "buck-converter",
+      "term": "Buck Converter",
+      "acronyms": [],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Step-down DC-DC converter. Output voltage: $V_{out} = D \\times V_{in}$.\nMost common topology for voltage regulation. Also called step-down \nconverter.\n",
+      "see_also": [
+        "Boost Converter",
+        "CCM",
+        "DCM"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "dc-dc-converters",
+          "topicTitle": "DC-DC Converters",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        }
+      ]
+    },
+    {
+      "id": "boost-converter",
+      "term": "Boost Converter",
+      "acronyms": [],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Step-up DC-DC converter. Output voltage: $V_{out} = V_{in}/(1-D)$.\nOutput always higher than input. Used in battery-powered devices \nneeding higher voltages.\n",
+      "see_also": [
+        "Buck Converter",
+        "CCM",
+        "DCM"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "dc-dc-converters",
+          "topicTitle": "DC-DC Converters",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        }
+      ]
+    },
+    {
+      "id": "photovoltaic",
+      "term": "Photovoltaic",
+      "acronyms": [
+        "PV"
+      ],
+      "categories": [
+        "distributed-generation"
+      ],
+      "definition": "Technology that converts sunlight directly to electricity using \nsemiconductor materials. Solar cells connected in series increase \nvoltage; parallel increases current.\n",
+      "see_also": [
+        "MPPT",
+        "I-V Curve"
+      ],
+      "appears_in": [
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "domestic-generation-overview",
+          "topicTitle": "Domestic Generation Overview",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "dg-power-quality",
+          "topicTitle": "Power Quality",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "export-limiting",
+          "topicTitle": "Export Limiting & Zero Export",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "earthing-safety",
+          "topicTitle": "Earthing & Safety",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "system-sizing",
+          "topicTitle": "System Sizing",
+          "sectionId": "system-design",
+          "sectionTitle": "System Design"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "metering-monitoring",
+          "topicTitle": "Metering & Monitoring",
+          "sectionId": "system-design",
+          "sectionTitle": "System Design"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "diodes",
+          "topicTitle": "Diodes",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "load-flow-fundamentals",
+          "topicTitle": "What is Load Flow Analysis",
+          "sectionId": "load-flow-analysis",
+          "sectionTitle": "Load Flow Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "interpreting-load-flow",
+          "topicTitle": "Interpreting Load Flow Results",
+          "sectionId": "load-flow-analysis",
+          "sectionTitle": "Load Flow Analysis"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "generators",
+          "topicTitle": "Generators and Synchronous Machines",
+          "sectionId": "network-components",
+          "sectionTitle": "Network Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "dg-grid-connection",
+          "topicTitle": "How Renewables Connect to the Grid",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        }
+      ]
+    },
+    {
+      "id": "maximum-power-point-tracking",
+      "term": "Maximum Power Point Tracking",
+      "acronyms": [
+        "MPPT"
+      ],
+      "categories": [
+        "distributed-generation"
+      ],
+      "definition": "Algorithm that continuously adjusts load to extract maximum power \nfrom PV array as conditions change. Common methods: Perturb & Observe\n(P&O), Incremental Conductance.\n",
+      "see_also": [
+        "PV",
+        "P&O"
+      ],
+      "appears_in": [
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "dg-grid-connection",
+          "topicTitle": "How Renewables Connect to the Grid",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation"
+        }
+      ]
+    },
+    {
+      "id": "perturb-and-observe",
+      "term": "Perturb and Observe",
+      "acronyms": [
+        "P&O"
+      ],
+      "categories": [
+        "distributed-generation"
+      ],
+      "definition": "Simple MPPT algorithm. Adjusts operating voltage slightly, measures\npower change, continues in same direction if power increased.\nCan oscillate around MPP.\n",
+      "see_also": [
+        "MPPT"
+      ],
+      "appears_in": [
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        }
+      ]
+    },
+    {
+      "id": "i-v-curve",
+      "term": "I-V Curve",
+      "acronyms": [],
+      "categories": [
+        "distributed-generation"
+      ],
+      "definition": "Current vs. voltage characteristic of a PV cell or module. Key points:\n$I_{sc}$ (short-circuit current), $V_{oc}$ (open-circuit voltage),\nMPP (maximum power point).\n",
+      "see_also": [
+        "PV",
+        "MPPT"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "transistors",
+          "topicTitle": "Transistors (BJT & MOSFET)",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "domestic-generation-overview",
+          "topicTitle": "Domestic Generation Overview",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "diodes",
+          "topicTitle": "Diodes",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        }
+      ]
+    },
+    {
+      "id": "printed-circuit-board",
+      "term": "Printed Circuit Board",
+      "acronyms": [
+        "PCB"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Physical board with copper traces connecting electronic components.\nLayers: substrate, copper, solder mask, silkscreen. Design flow:\nschematic → layout → Gerber files → fabrication.\n",
+      "see_also": [
+        "ERC",
+        "Gerber"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "pcb-fundamentals",
+          "topicTitle": "PCB Design Fundamentals",
+          "sectionId": "pcb-design",
+          "sectionTitle": "PCB Design"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "breadboarding",
+          "topicTitle": "Breadboarding & Prototyping",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "soldering",
+          "topicTitle": "Soldering",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        }
+      ]
+    },
+    {
+      "id": "electrical-rules-check",
+      "term": "Electrical Rules Check",
+      "acronyms": [
+        "ERC"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Automated verification that schematic follows electrical design rules.\nChecks for unconnected pins, conflicting outputs, missing power \nconnections. Run before layout.\n",
+      "see_also": [
+        "PCB",
+        "DRC"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "pcb-fundamentals",
+          "topicTitle": "PCB Design Fundamentals",
+          "sectionId": "pcb-design",
+          "sectionTitle": "PCB Design"
+        }
+      ]
+    },
+    {
+      "id": "design-rules-check",
+      "term": "Design Rules Check",
+      "acronyms": [
+        "DRC"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Automated verification that PCB layout meets manufacturing constraints.\nChecks trace width, clearance, drill sizes, etc.\n",
+      "see_also": [
+        "PCB",
+        "ERC"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "pcb-fundamentals",
+          "topicTitle": "PCB Design Fundamentals",
+          "sectionId": "pcb-design",
+          "sectionTitle": "PCB Design"
+        }
+      ]
+    },
+    {
+      "id": "gerber",
+      "term": "Gerber",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Standard file format for PCB fabrication data. Describes copper layers,\nsolder mask, silkscreen, drill files. Generated by PCB CAD software \nand sent to manufacturer.\n",
+      "see_also": [
+        "PCB"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "pcb-fundamentals",
+          "topicTitle": "PCB Design Fundamentals",
+          "sectionId": "pcb-design",
+          "sectionTitle": "PCB Design"
+        }
+      ]
+    },
+    {
+      "id": "phasor",
+      "term": "Phasor",
+      "acronyms": [],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "Complex number representing sinusoidal signal's magnitude and phase.\n$V = V_m \\angle\\phi$. Converts differential equations to algebra for \nAC circuit analysis.\n",
+      "see_also": [
+        "AC",
+        "Impedance"
+      ],
+      "appears_in": [
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "busbars-nodes-branches",
+          "topicTitle": "Busbars, Nodes, and Branches",
+          "sectionId": "network-basics",
+          "sectionTitle": "Power Network Basics"
+        }
+      ]
+    },
+    {
+      "id": "transfer-function",
+      "term": "Transfer Function",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Ratio of output to input in Laplace (s) or Z domain. $H(s) = Y(s)/X(s)$.\nDescribes system behavior: poles determine stability, zeros shape \nfrequency response.\n",
+      "see_also": [
+        "Laplace Transform",
+        "Bode Plot"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "feedback-control",
+          "topicTitle": "Feedback Control Fundamentals",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "analog-filters",
+          "topicTitle": "Analog Filters",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "laplace-z-transform",
+          "topicTitle": "Laplace & Z-Transform",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "laplace-transform",
+      "term": "Laplace Transform",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Integral transform converting time-domain signals to complex frequency\ndomain (s-domain). Simplifies differential equations to algebra.\nUsed for continuous-time system analysis.\n",
+      "see_also": [
+        "Transfer Function",
+        "Z-Transform"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "feedback-control",
+          "topicTitle": "Feedback Control Fundamentals",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "laplace-z-transform",
+          "topicTitle": "Laplace & Z-Transform",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "z-transform",
+      "term": "Z-Transform",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Discrete-time equivalent of Laplace transform. Converts sequences to\nz-domain. Essential for digital filter design and discrete control \nsystems.\n",
+      "see_also": [
+        "Laplace Transform"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "laplace-z-transform",
+          "topicTitle": "Laplace & Z-Transform",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "bode-plot",
+      "term": "Bode Plot",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Frequency response graph: magnitude (dB) and phase (degrees) vs. \nfrequency (log scale). Shows bandwidth, gain, stability margins.\n",
+      "see_also": [
+        "Transfer Function",
+        "Decibel"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "analog-filters",
+          "topicTitle": "Analog Filters",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        }
+      ]
+    },
+    {
+      "id": "decibel",
+      "term": "Decibel",
+      "acronyms": [
+        "dB"
+      ],
+      "categories": [
+        "fundamentals",
+        "core"
+      ],
+      "definition": "Logarithmic ratio unit. Power: $dB = 10\\log_{10}(P_2/P_1)$.\nVoltage: $dB = 20\\log_{10}(V_2/V_1)$. Key values: 3dB = 2× power,\n6dB = 2× voltage, 20dB = 10× voltage.\n",
+      "see_also": [
+        "Bode Plot"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "transmission-lines",
+          "topicTitle": "Transmission Lines",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "antennas",
+          "topicTitle": "Antenna Fundamentals",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "channel-coding",
+          "topicTitle": "Channel Coding & Error Correction",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "wireless-systems",
+          "topicTitle": "Wireless System Design",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "analog-filters",
+          "topicTitle": "Analog Filters",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "algebra-trig",
+          "topicTitle": "Algebra & Trigonometry",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        }
+      ]
+    },
+    {
+      "id": "signal-to-noise-ratio",
+      "term": "Signal-to-Noise Ratio",
+      "acronyms": [
+        "SNR",
+        "S/N"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Ratio of signal power to noise power, usually in dB.\nFor ideal ADC: $SNR_{max} = 6.02n + 1.76$ dB where n is bit resolution.\n",
+      "see_also": [
+        "ADC",
+        "dB"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "channel-coding",
+          "topicTitle": "Channel Coding & Error Correction",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "wireless-systems",
+          "topicTitle": "Wireless System Design",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "bounded-input-bounded-output",
+      "term": "Bounded-Input Bounded-Output",
+      "acronyms": [
+        "BIBO"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Stability criterion: a system is BIBO stable if every bounded input \nproduces bounded output. Requires all poles in left half-plane (CT) \nor inside unit circle (DT).\n",
+      "see_also": [
+        "Transfer Function"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "feedback-control",
+          "topicTitle": "Feedback Control Fundamentals",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "laplace-z-transform",
+          "topicTitle": "Laplace & Z-Transform",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "transistor-transistor-logic",
+      "term": "Transistor-Transistor Logic",
+      "acronyms": [
+        "TTL"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Logic family using BJTs. 5V supply, fast switching. Legacy but still\nused. Voltage levels: LOW < 0.8V, HIGH > 2.0V.\n",
+      "see_also": [
+        "CMOS"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "complementary-metal-oxide-semiconductor",
+      "term": "Complementary Metal-Oxide-Semiconductor",
+      "acronyms": [
+        "CMOS"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Dominant logic family using paired NMOS/PMOS transistors. Very low \nstatic power (only during switching). Wide voltage range (1.8-5V).\nFull rail-to-rail output swing.\n",
+      "see_also": [
+        "TTL",
+        "MOSFET"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "transistors",
+          "topicTitle": "Transistors (BJT & MOSFET)",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "boolean-logic-gates",
+          "topicTitle": "Boolean Algebra & Logic Gates",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        }
+      ]
+    },
+    {
+      "id": "proportional-integral-derivative-controller",
+      "term": "Proportional-Integral-Derivative Controller",
+      "acronyms": [
+        "PID",
+        "PI",
+        "PD"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "The workhorse of industrial control. Combines three terms:\nP (proportional to error), I (integral of error), D (derivative of error).\n$u(t) = K_p e + K_i \\int e\\,dt + K_d \\frac{de}{dt}$\n",
+      "see_also": [
+        "Gain Margin",
+        "Phase Margin"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "resonance-and-mitigation",
+          "topicTitle": "Resonance Analysis and Harmonic Mitigation",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "n1-security-criteria",
+          "topicTitle": "N-1 Security Criteria and Screening Methods",
+          "sectionId": "contingency-analysis",
+          "sectionTitle": "Section 7: Contingency Analysis"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "inverters",
+          "topicTitle": "Inverters & Rectifiers",
+          "sectionId": "power-electronics",
+          "sectionTitle": "Power Electronics"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "feedback-control",
+          "topicTitle": "Feedback Control Fundamentals",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "pid-control",
+          "topicTitle": "PID Controllers",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "transmission-lines",
+          "topicTitle": "Transmission Lines",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "smith-chart",
+          "topicTitle": "Smith Chart",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "antennas",
+          "topicTitle": "Antenna Fundamentals",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "wireless-systems",
+          "topicTitle": "Wireless System Design",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "transistors",
+          "topicTitle": "Transistors (BJT & MOSFET)",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "analog-filters",
+          "topicTitle": "Analog Filters",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "sequential-circuits",
+          "topicTitle": "Sequential Circuits",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "signal-basics",
+          "topicTitle": "Signal Fundamentals",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "fourier-analysis",
+          "topicTitle": "Fourier Analysis",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "lv-systems",
+          "topicTitle": "Low Voltage Systems",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "anti-islanding",
+          "topicTitle": "Anti-Islanding Protection",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "algebra-trig",
+          "topicTitle": "Algebra & Trigonometry",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "electric-fields",
+          "topicTitle": "Electric Fields & Potential",
+          "sectionId": "electromagnetism",
+          "sectionTitle": "Electromagnetism"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "magnetic-fields",
+          "topicTitle": "Magnetic Fields & Induction",
+          "sectionId": "electromagnetism",
+          "sectionTitle": "Electromagnetism"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "maxwell-equations",
+          "topicTitle": "Maxwell's Equations",
+          "sectionId": "electromagnetism",
+          "sectionTitle": "Electromagnetism"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "inductors",
+          "topicTitle": "Inductors & Transformers",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        },
+        {
+          "track": "power-system-fundamentals",
+          "trackTitle": "Power Systems Fundamentals",
+          "topicId": "fault-calculations",
+          "topicTitle": "Fault Levels and Short Circuit Calculations",
+          "sectionId": "fault-analysis",
+          "sectionTitle": "Fault Analysis"
+        }
+      ]
+    },
+    {
+      "id": "gain-margin",
+      "term": "Gain Margin",
+      "acronyms": [
+        "GM"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "How much loop gain can increase before instability. Measured at phase \ncrossover frequency (where phase = −180°). Typical design target: >6 dB.\n",
+      "see_also": [
+        "Phase Margin",
+        "Bode Plot"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        }
+      ]
+    },
+    {
+      "id": "phase-margin",
+      "term": "Phase Margin",
+      "acronyms": [
+        "PM"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "How much phase lag can be added before instability. Measured at gain \ncrossover frequency (where |G| = 0 dB). PM ≈ 45-60° is typical target.\nRoughly relates to damping: $\\zeta \\approx PM/100$.\n",
+      "see_also": [
+        "Gain Margin",
+        "Bode Plot"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "harmonic-sources-and-effects",
+          "topicTitle": "Harmonic Sources and Distortion Metrics",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "feedback-control",
+          "topicTitle": "Feedback Control Fundamentals",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "pid-control",
+          "topicTitle": "PID Controllers",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "transmission-lines",
+          "topicTitle": "Transmission Lines",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "fourier-analysis",
+          "topicTitle": "Fourier Analysis",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "lv-systems",
+          "topicTitle": "Low Voltage Systems",
+          "sectionId": "distributed-generation",
+          "sectionTitle": "Distributed Generation Basics"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "algebra-trig",
+          "topicTitle": "Algebra & Trigonometry",
+          "sectionId": "math-foundations",
+          "sectionTitle": "Math Foundations"
+        }
+      ]
+    },
+    {
+      "id": "nyquist-criterion",
+      "term": "Nyquist Criterion",
+      "acronyms": [
+        "Nyquist"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Stability test using open-loop frequency response plotted on complex \nplane. Closed-loop is stable if plot doesn't encircle the −1 point \n(for stable open-loop systems). $Z = N + P$ relates encirclements to poles.\n",
+      "see_also": [
+        "Bode Plot",
+        "Phase Margin"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "feedback-control",
+          "topicTitle": "Feedback Control Fundamentals",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "signal-basics",
+          "topicTitle": "Signal Fundamentals",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "laplace-z-transform",
+          "topicTitle": "Laplace & Z-Transform",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "root-locus",
+      "term": "Root Locus",
+      "acronyms": [],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Graphical method showing how closed-loop poles move as loop gain varies.\nPoles start at open-loop poles (K=0) and move toward zeros (K→∞).\nUsed for controller design and stability analysis.\n",
+      "see_also": [
+        "PID",
+        "Nyquist Criterion"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "feedback-control",
+          "topicTitle": "Feedback Control Fundamentals",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        }
+      ]
+    },
+    {
+      "id": "fourier-series",
+      "term": "Fourier Series",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Representation of periodic signals as sum of harmonically related \nsinusoids. $x(t) = a_0 + \\sum[a_n\\cos(n\\omega_0 t) + b_n\\sin(n\\omega_0 t)]$.\nReveals frequency content of periodic waveforms.\n",
+      "see_also": [
+        "Fourier Transform",
+        "Spectrum"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "signal-basics",
+          "topicTitle": "Signal Fundamentals",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "fourier-analysis",
+          "topicTitle": "Fourier Analysis",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "fourier-transform",
+      "term": "Fourier Transform",
+      "acronyms": [
+        "FT"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Decomposes any signal into continuous frequency spectrum.\n$X(j\\omega) = \\int x(t)e^{-j\\omega t}dt$. Convolution in time becomes \nmultiplication in frequency. Foundation of spectral analysis.\n",
+      "see_also": [
+        "Fourier Series",
+        "DFT",
+        "Spectrum"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "fourier-analysis",
+          "topicTitle": "Fourier Analysis",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "discrete-fourier-transform",
+      "term": "Discrete Fourier Transform",
+      "acronyms": [
+        "DFT"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Fourier transform for discrete, finite-length signals. Computes N \nfrequency samples from N time samples. Basis for digital spectral \nanalysis.\n",
+      "see_also": [
+        "FFT",
+        "Fourier Transform"
+      ],
+      "appears_in": []
+    },
+    {
+      "id": "fast-fourier-transform",
+      "term": "Fast Fourier Transform",
+      "acronyms": [
+        "FFT"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Efficient algorithm computing DFT in $O(N \\log N)$ instead of $O(N^2)$.\nEnables real-time spectral analysis. Cooley-Tukey is most common \nimplementation.\n",
+      "see_also": [
+        "DFT"
+      ],
+      "appears_in": [
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "earthing-safety",
+          "topicTitle": "Earthing & Safety",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        }
+      ]
+    },
+    {
+      "id": "discrete-time-fourier-transform",
+      "term": "Discrete-Time Fourier Transform",
+      "acronyms": [
+        "DTFT"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Fourier transform for infinite discrete sequences. Produces continuous \nperiodic spectrum. $X(e^{j\\omega}) = \\sum x[n]e^{-j\\omega n}$. \nDFT samples the DTFT.\n",
+      "see_also": [
+        "DFT",
+        "Z-Transform"
+      ],
+      "appears_in": []
+    },
+    {
+      "id": "impulse-response",
+      "term": "Impulse Response",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Output of an LTI system when input is a unit impulse $\\delta(t)$ or \n$\\delta[n]$. Denoted $h(t)$ or $h[n]$. Completely characterizes system \nbehavior; any output is input convolved with impulse response.\n",
+      "see_also": [
+        "Convolution",
+        "Transfer Function"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "signal-basics",
+          "topicTitle": "Signal Fundamentals",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "laplace-z-transform",
+          "topicTitle": "Laplace & Z-Transform",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "convolution",
+      "term": "Convolution",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Fundamental operation for LTI systems: $y = x * h$.\nOutput equals input convolved with impulse response.\nIn frequency domain: $Y(\\omega) = X(\\omega) \\cdot H(\\omega)$.\n",
+      "see_also": [
+        "Impulse Response",
+        "LTI"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "signal-basics",
+          "topicTitle": "Signal Fundamentals",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "fourier-analysis",
+          "topicTitle": "Fourier Analysis",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "linear-time-invariant",
+      "term": "Linear Time-Invariant",
+      "acronyms": [
+        "LTI"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "System class where superposition holds (linear) and behavior doesn't \nchange over time (time-invariant). Fully characterized by impulse \nresponse or transfer function. Most signal processing theory assumes LTI.\n",
+      "see_also": [
+        "Impulse Response",
+        "Transfer Function"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "feedback-control",
+          "topicTitle": "Feedback Control Fundamentals",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "signal-basics",
+          "topicTitle": "Signal Fundamentals",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "laplace-z-transform",
+          "topicTitle": "Laplace & Z-Transform",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        }
+      ]
+    },
+    {
+      "id": "spectrum",
+      "term": "Spectrum",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Frequency-domain representation showing how signal energy/power is \ndistributed across frequencies. Magnitude spectrum $|X(\\omega)|$ shows \namplitudes; phase spectrum $\\angle X(\\omega)$ shows timing.\n",
+      "see_also": [
+        "Fourier Transform",
+        "Bandwidth"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "resonance-and-mitigation",
+          "topicTitle": "Resonance Analysis and Harmonic Mitigation",
+          "sectionId": "harmonic-analysis",
+          "sectionTitle": "Section 6: Harmonic Analysis"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "fourier-analysis",
+          "topicTitle": "Fourier Analysis",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "earthing-safety",
+          "topicTitle": "Earthing & Safety",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "maxwell-equations",
+          "topicTitle": "Maxwell's Equations",
+          "sectionId": "electromagnetism",
+          "sectionTitle": "Electromagnetism"
+        }
+      ]
+    },
+    {
+      "id": "bandwidth",
+      "term": "Bandwidth",
+      "acronyms": [
+        "BW"
+      ],
+      "categories": [
+        "core",
+        "advanced"
+      ],
+      "definition": "Frequency range occupied by a signal or passed by a system. Often \ndefined at −3dB points. Time-bandwidth product is fundamental limit:\n$\\Delta t \\cdot \\Delta f \\geq 1/(4\\pi)$.\n",
+      "see_also": [
+        "Spectrum",
+        "Cutoff Frequency"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "pid-control",
+          "topicTitle": "PID Controllers",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "transmission-lines",
+          "topicTitle": "Transmission Lines",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "smith-chart",
+          "topicTitle": "Smith Chart",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "antennas",
+          "topicTitle": "Antenna Fundamentals",
+          "sectionId": "rf-microwave",
+          "sectionTitle": "RF & Microwave"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "channel-coding",
+          "topicTitle": "Channel Coding & Error Correction",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "fourier-analysis",
+          "topicTitle": "Fourier Analysis",
+          "sectionId": "signals-systems",
+          "sectionTitle": "Signals & Systems"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "ac-circuits",
+          "topicTitle": "AC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "oscilloscope",
+          "topicTitle": "Oscilloscope",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        },
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "breadboarding",
+          "topicTitle": "Breadboarding & Prototyping",
+          "sectionId": "measurements-lab",
+          "sectionTitle": "Measurements & Lab"
+        }
+      ]
+    },
+    {
+      "id": "cutoff-frequency",
+      "term": "Cutoff Frequency",
+      "acronyms": [
+        "fc"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Frequency where filter response drops to −3dB (half power, 0.707× \nvoltage). For RC low-pass: $f_c = 1/(2\\pi RC)$. Marks transition \nbetween passband and stopband.\n",
+      "see_also": [
+        "Bandwidth",
+        "Roll-off"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "analog-filters",
+          "topicTitle": "Analog Filters",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "roll-off",
+      "term": "Roll-off",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Rate of filter attenuation beyond cutoff, in dB/decade or dB/octave.\nFirst-order: −20 dB/decade. nth-order: $-20n$ dB/decade. Steeper \nroll-off = sharper frequency selection but more complexity.\n",
+      "see_also": [
+        "Cutoff Frequency"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "analog-filters",
+          "topicTitle": "Analog Filters",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        }
+      ]
+    },
+    {
+      "id": "low-pass-filter",
+      "term": "Low-Pass Filter",
+      "acronyms": [
+        "LPF"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Passes frequencies below cutoff, attenuates higher frequencies.\nUsed for noise removal, anti-aliasing, smoothing. RC circuit is \nsimplest implementation.\n",
+      "see_also": [
+        "HPF",
+        "BPF",
+        "Cutoff Frequency"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "analog-filters",
+          "topicTitle": "Analog Filters",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        },
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-peripherals",
+          "topicTitle": "Peripherals & Communication",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        }
+      ]
+    },
+    {
+      "id": "high-pass-filter",
+      "term": "High-Pass Filter",
+      "acronyms": [
+        "HPF"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Passes frequencies above cutoff, blocks lower frequencies including DC.\nUsed for AC coupling, removing DC offset, edge detection.\n",
+      "see_also": [
+        "LPF",
+        "BPF"
+      ],
+      "appears_in": []
+    },
+    {
+      "id": "band-pass-filter",
+      "term": "Band-Pass Filter",
+      "acronyms": [
+        "BPF"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Passes frequencies within a specific range, attenuates outside.\nCharacterized by center frequency and bandwidth (or Q factor).\nUsed in radio tuning, audio equalization.\n",
+      "see_also": [
+        "LPF",
+        "HPF",
+        "Q-factor"
+      ],
+      "appears_in": []
+    },
+    {
+      "id": "butterworth-filter",
+      "term": "Butterworth Filter",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Filter with maximally flat passband response. No ripple but moderate \nroll-off. Good all-purpose choice. $|H|^2 = 1/(1+(\\omega/\\omega_c)^{2n})$.\n",
+      "see_also": [
+        "Chebyshev Filter",
+        "Roll-off"
+      ],
+      "appears_in": []
+    },
+    {
+      "id": "chebyshev-filter",
+      "term": "Chebyshev Filter",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Filter with sharper roll-off than Butterworth but has ripple.\nType I: ripple in passband. Type II: ripple in stopband.\nChoose when sharp cutoff matters more than flat response.\n",
+      "see_also": [
+        "Butterworth Filter"
+      ],
+      "appears_in": []
+    },
+    {
+      "id": "amplitude-modulation",
+      "term": "Amplitude Modulation",
+      "acronyms": [
+        "AM"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Modulation where carrier amplitude varies with message signal.\n$s(t) = A_c[1 + m \\cdot x(t)]\\cos(2\\pi f_c t)$. Simple but inefficient;\nonly 1/3 of power carries information. Bandwidth = 2× message bandwidth.\n",
+      "see_also": [
+        "FM",
+        "ASK"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        }
+      ]
+    },
+    {
+      "id": "frequency-modulation",
+      "term": "Frequency Modulation",
+      "acronyms": [
+        "FM"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Modulation where carrier frequency varies with message signal.\nBetter noise immunity than AM (capture effect), constant envelope.\nWider bandwidth; Carson's rule: $BW \\approx 2(\\Delta f + f_m)$.\n",
+      "see_also": [
+        "AM",
+        "FSK"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        }
+      ]
+    },
+    {
+      "id": "amplitude-shift-keying",
+      "term": "Amplitude Shift Keying",
+      "acronyms": [
+        "ASK",
+        "OOK"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Digital modulation using amplitude levels for symbols. OOK (on-off \nkeying) is binary ASK. Simple but noise-susceptible. Used in RFID, \nIR remotes.\n",
+      "see_also": [
+        "FSK",
+        "PSK"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        }
+      ]
+    },
+    {
+      "id": "frequency-shift-keying",
+      "term": "Frequency Shift Keying",
+      "acronyms": [
+        "FSK"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Digital modulation switching carrier frequency between discrete values.\nMore robust to amplitude noise than ASK. Used in caller ID, Bluetooth \n(GFSK), early modems.\n",
+      "see_also": [
+        "ASK",
+        "PSK"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        }
+      ]
+    },
+    {
+      "id": "phase-shift-keying",
+      "term": "Phase Shift Keying",
+      "acronyms": [
+        "PSK",
+        "BPSK",
+        "QPSK"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Digital modulation using carrier phase for symbols. BPSK: 2 phases \n(1 bit/symbol). QPSK: 4 phases (2 bits/symbol). Efficient and widely \nused in WiFi, satellite, cellular.\n",
+      "see_also": [
+        "ASK",
+        "FSK",
+        "QAM"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        }
+      ]
+    },
+    {
+      "id": "quadrature-amplitude-modulation",
+      "term": "Quadrature Amplitude Modulation",
+      "acronyms": [
+        "QAM"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Combines amplitude and phase modulation for high spectral efficiency.\n16-QAM: 4 bits/symbol. 256-QAM: 8 bits/symbol. Used in cable modems, \nWiFi, LTE. Higher orders need better SNR.\n",
+      "see_also": [
+        "PSK"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        }
+      ]
+    },
+    {
+      "id": "bit-error-rate",
+      "term": "Bit Error Rate",
+      "acronyms": [
+        "BER"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Ratio of bit errors to total bits transmitted. Key metric for digital \ncommunication quality. Depends on modulation scheme, SNR, and channel.\nTypical targets: $10^{-6}$ to $10^{-9}$.\n",
+      "see_also": [
+        "SNR"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "modulation",
+          "topicTitle": "Analog & Digital Modulation",
+          "sectionId": "communications",
+          "sectionTitle": "Communication Systems"
+        }
+      ]
+    },
+    {
+      "id": "karnaugh-map",
+      "term": "Karnaugh Map",
+      "acronyms": [
+        "K-map",
+        "Kmap"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Visual method for simplifying Boolean expressions. Adjacent cells \ndiffer by one variable; grouping 1s reveals simplified terms.\nPractical for up to 4-5 variables.\n",
+      "see_also": [
+        "Boolean Algebra"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "boolean-logic-gates",
+          "topicTitle": "Boolean Algebra & Logic Gates",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        }
+      ]
+    },
+    {
+      "id": "boolean-algebra",
+      "term": "Boolean Algebra",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Mathematical system for digital logic with values 0 and 1. Operations:\nAND (·), OR (+), NOT (‾). Key laws: De Morgan's, absorption, consensus.\nFoundation of all digital design.\n",
+      "see_also": [
+        "K-map"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "boolean-logic-gates",
+          "topicTitle": "Boolean Algebra & Logic Gates",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        }
+      ]
+    },
+    {
+      "id": "de-morgans-theorem",
+      "term": "De Morgan's Theorem",
+      "acronyms": [
+        "De Morgan",
+        "DeMorgan"
+      ],
+      "categories": [
+        "core"
+      ],
+      "definition": "Two laws relating AND, OR, and NOT:\n$\\overline{A \\cdot B} = \\bar{A} + \\bar{B}$ and \n$\\overline{A + B} = \\bar{A} \\cdot \\bar{B}$.\nEssential for logic simplification and NAND/NOR implementations.\n",
+      "see_also": [
+        "Boolean Algebra"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "boolean-logic-gates",
+          "topicTitle": "Boolean Algebra & Logic Gates",
+          "sectionId": "digital-logic",
+          "sectionTitle": "Digital Logic Design"
+        }
+      ]
+    },
+    {
+      "id": "thevenin-equivalent",
+      "term": "Thevenin Equivalent",
+      "acronyms": [
+        "Thevenin"
+      ],
+      "categories": [
+        "fundamentals"
+      ],
+      "definition": "Any linear circuit can be replaced by voltage source $V_{th}$ in \nseries with resistance $R_{th}$. Simplifies analysis of complex \nnetworks. Find $V_{th}$ = open-circuit voltage, $R_{th}$ = looking-back \nresistance.\n",
+      "see_also": [
+        "Norton Equivalent"
+      ],
+      "appears_in": [
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "dc-circuits",
+          "topicTitle": "DC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        }
+      ]
+    },
+    {
+      "id": "norton-equivalent",
+      "term": "Norton Equivalent",
+      "acronyms": [
+        "Norton"
+      ],
+      "categories": [
+        "fundamentals"
+      ],
+      "definition": "Any linear circuit can be replaced by current source $I_N$ in parallel \nwith resistance $R_N$. Dual of Thevenin. $I_N = V_{th}/R_{th}$, \n$R_N = R_{th}$.\n",
+      "see_also": [
+        "Thevenin Equivalent"
+      ],
+      "appears_in": [
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "dc-circuits",
+          "topicTitle": "DC Circuit Analysis",
+          "sectionId": "circuit-fundamentals",
+          "sectionTitle": "Circuit Fundamentals"
+        }
+      ]
+    },
+    {
+      "id": "superposition",
+      "term": "Superposition",
+      "acronyms": [],
+      "categories": [
+        "fundamentals"
+      ],
+      "definition": "In linear circuits, total response equals sum of individual responses \nto each source. Analyze one source at a time (others zeroed), then add.\nOnly valid for linear circuits.\n",
+      "see_also": [
+        "LTI"
+      ],
+      "appears_in": [
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "electric-fields",
+          "topicTitle": "Electric Fields & Potential",
+          "sectionId": "electromagnetism",
+          "sectionTitle": "Electromagnetism"
+        }
+      ]
+    },
+    {
+      "id": "zener-diode",
+      "term": "Zener Diode",
+      "acronyms": [
+        "Zener"
+      ],
+      "categories": [
+        "fundamentals"
+      ],
+      "definition": "Diode designed to operate in reverse breakdown. Maintains nearly \nconstant voltage across it (Zener voltage). Used for voltage \nregulation and reference. Common values: 3.3V, 5.1V, 12V.\n",
+      "see_also": [
+        "PN Junction"
+      ],
+      "appears_in": [
+        {
+          "track": "fundamentals",
+          "trackTitle": "Fundamentals",
+          "topicId": "diodes",
+          "topicTitle": "Diodes",
+          "sectionId": "passive-components",
+          "sectionTitle": "Passive Components"
+        }
+      ]
+    },
+    {
+      "id": "schmitt-trigger",
+      "term": "Schmitt Trigger",
+      "acronyms": [],
+      "categories": [
+        "core"
+      ],
+      "definition": "Comparator with hysteresis—two different thresholds for rising and \nfalling inputs. Prevents oscillation from noisy signals. Creates \nclean digital edges from slow or noisy analog signals.\n",
+      "see_also": [
+        "Op-amp"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "op-amps",
+          "topicTitle": "Operational Amplifiers",
+          "sectionId": "analog-electronics",
+          "sectionTitle": "Analog Electronics"
+        }
+      ]
+    },
+    {
+      "id": "phase-locked-loop",
+      "term": "Phase-Locked Loop",
+      "acronyms": [
+        "PLL"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Feedback system that locks output phase to input reference. Contains\nphase detector, loop filter, and VCO. Used for frequency synthesis, \nclock recovery, demodulation.\n",
+      "see_also": [
+        "VCO"
+      ],
+      "appears_in": [
+        {
+          "track": "core",
+          "trackTitle": "Core Topics",
+          "topicId": "mcu-basics",
+          "topicTitle": "Microcontroller Fundamentals",
+          "sectionId": "microcontrollers",
+          "sectionTitle": "Microcontrollers"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "grid-tied-inverters",
+          "topicTitle": "Grid-Tied Inverters",
+          "sectionId": "grid-connection",
+          "sectionTitle": "Grid Connection & Power Quality"
+        },
+        {
+          "track": "distributed-generation",
+          "trackTitle": "Distributed Generation",
+          "topicId": "anti-islanding",
+          "topicTitle": "Anti-Islanding Protection",
+          "sectionId": "protection-compliance",
+          "sectionTitle": "Protection & Compliance"
+        }
+      ]
+    },
+    {
+      "id": "voltage-controlled-oscillator",
+      "term": "Voltage-Controlled Oscillator",
+      "acronyms": [
+        "VCO"
+      ],
+      "categories": [
+        "advanced"
+      ],
+      "definition": "Oscillator whose frequency varies with input voltage. Key component \nin PLLs and FM modulators. Sensitivity measured in Hz/V or MHz/V.\n",
+      "see_also": [
+        "PLL"
+      ],
+      "appears_in": []
+    },
+    {
+      "id": "damping-ratio",
+      "term": "Damping Ratio",
+      "acronyms": [
+        "ζ",
+        "zeta"
+      ],
+      "categories": [
+        "core",
+        "advanced"
+      ],
+      "definition": "Describes how oscillations decay in second-order systems.\n$\\zeta < 1$: underdamped (oscillates). $\\zeta = 1$: critically damped.\n$\\zeta > 1$: overdamped. Related to phase margin: $\\zeta \\approx PM/100$.\n",
+      "see_also": [
+        "Q-factor",
+        "Phase Margin"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced-power-system-analysis",
+          "trackTitle": "Advanced Power System Analysis",
+          "topicId": "excitation-and-pss",
+          "topicTitle": "Excitation Systems and Power System Stabilizers",
+          "sectionId": "transient-stability",
+          "sectionTitle": "Section 4: Transient Stability"
+        },
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        }
+      ]
+    },
+    {
+      "id": "natural-frequency",
+      "term": "Natural Frequency",
+      "acronyms": [
+        "ωn",
+        "fn"
+      ],
+      "categories": [
+        "core",
+        "advanced"
+      ],
+      "definition": "Frequency at which undamped system oscillates. For RLC: \n$\\omega_n = 1/\\sqrt{LC}$. Actual oscillation frequency depends on \ndamping: $\\omega_d = \\omega_n\\sqrt{1-\\zeta^2}$.\n",
+      "see_also": [
+        "Damping Ratio",
+        "Resonance"
+      ],
+      "appears_in": [
+        {
+          "track": "advanced",
+          "trackTitle": "Advanced",
+          "topicId": "stability-analysis",
+          "topicTitle": "Stability Analysis",
+          "sectionId": "control-systems",
+          "sectionTitle": "Control Systems"
+        }
+      ]
+    }
+  ],
+  "lookup": {
+    "ohm's law": "ohms-law",
+    "kirchhoff's voltage law": "kirchhoffs-voltage-law",
+    "kvl": "kirchhoffs-voltage-law",
+    "kirchhoff's current law": "kirchhoffs-current-law",
+    "kcl": "kirchhoffs-current-law",
+    "direct current": "direct-current",
+    "dc": "direct-current",
+    "alternating current": "alternating-current",
+    "ac": "alternating-current",
+    "bipolar junction transistor": "bipolar-junction-transistor",
+    "bjt": "bipolar-junction-transistor",
+    "metal-oxide-semiconductor field-effect transistor": "metal-oxide-semiconductor-field-effect-transistor",
+    "mosfet": "metal-oxide-semiconductor-field-effect-transistor",
+    "field-effect transistor": "field-effect-transistor",
+    "fet": "field-effect-transistor",
+    "junction field-effect transistor": "junction-field-effect-transistor",
+    "jfet": "junction-field-effect-transistor",
+    "light-emitting diode": "light-emitting-diode",
+    "led": "light-emitting-diode",
+    "pn junction": "pn-junction",
+    "operational amplifier": "operational-amplifier",
+    "op-amp": "operational-amplifier",
+    "opamp": "operational-amplifier",
+    "gain-bandwidth product": "gain-bandwidth-product",
+    "gbw": "gain-bandwidth-product",
+    "gbp": "gain-bandwidth-product",
+    "virtual ground": "virtual-ground",
+    "root mean square": "root-mean-square",
+    "rms": "root-mean-square",
+    "equivalent series resistance": "equivalent-series-resistance",
+    "esr": "equivalent-series-resistance",
+    "impedance": "impedance",
+    "reactance": "reactance",
+    "admittance": "admittance",
+    "quality factor": "quality-factor",
+    "q": "quality-factor",
+    "q-factor": "quality-factor",
+    "resonance": "resonance",
+    "power factor": "power-factor",
+    "pf": "power-factor",
+    "time constant": "time-constant",
+    "τ": "time-constant",
+    "tau": "time-constant",
+    "finite state machine": "finite-state-machine",
+    "fsm": "finite-state-machine",
+    "flip-flop": "flip-flop",
+    "register": "register",
+    "least significant bit": "least-significant-bit",
+    "lsb": "least-significant-bit",
+    "most significant bit": "most-significant-bit",
+    "msb": "most-significant-bit",
+    "binary coded decimal": "binary-coded-decimal",
+    "bcd": "binary-coded-decimal",
+    "microcontroller": "microcontroller",
+    "mcu": "microcontroller",
+    "µc": "microcontroller",
+    "general purpose input/output": "general-purpose-input-output",
+    "gpio": "general-purpose-input-output",
+    "pulse width modulation": "pulse-width-modulation",
+    "pwm": "pulse-width-modulation",
+    "duty cycle": "duty-cycle",
+    "analog-to-digital converter": "analog-to-digital-converter",
+    "adc": "analog-to-digital-converter",
+    "a/d": "analog-to-digital-converter",
+    "digital-to-analog converter": "digital-to-analog-converter",
+    "dac": "digital-to-analog-converter",
+    "d/a": "digital-to-analog-converter",
+    "successive approximation register": "successive-approximation-register",
+    "sar": "successive-approximation-register",
+    "universal asynchronous receiver/transmitter": "universal-asynchronous-receiver-transmitter",
+    "uart": "universal-asynchronous-receiver-transmitter",
+    "serial peripheral interface": "serial-peripheral-interface",
+    "spi": "serial-peripheral-interface",
+    "inter-integrated circuit": "inter-integrated-circuit",
+    "i2c": "inter-integrated-circuit",
+    "iic": "inter-integrated-circuit",
+    "i²c": "inter-integrated-circuit",
+    "interrupt service routine": "interrupt-service-routine",
+    "isr": "interrupt-service-routine",
+    "continuous conduction mode": "continuous-conduction-mode",
+    "ccm": "continuous-conduction-mode",
+    "discontinuous conduction mode": "discontinuous-conduction-mode",
+    "dcm": "discontinuous-conduction-mode",
+    "buck converter": "buck-converter",
+    "boost converter": "boost-converter",
+    "photovoltaic": "photovoltaic",
+    "pv": "photovoltaic",
+    "maximum power point tracking": "maximum-power-point-tracking",
+    "mppt": "maximum-power-point-tracking",
+    "perturb and observe": "perturb-and-observe",
+    "p&o": "perturb-and-observe",
+    "i-v curve": "i-v-curve",
+    "printed circuit board": "printed-circuit-board",
+    "pcb": "printed-circuit-board",
+    "electrical rules check": "electrical-rules-check",
+    "erc": "electrical-rules-check",
+    "design rules check": "design-rules-check",
+    "drc": "design-rules-check",
+    "gerber": "gerber",
+    "phasor": "phasor",
+    "transfer function": "transfer-function",
+    "laplace transform": "laplace-transform",
+    "z-transform": "z-transform",
+    "bode plot": "bode-plot",
+    "decibel": "decibel",
+    "db": "decibel",
+    "signal-to-noise ratio": "signal-to-noise-ratio",
+    "snr": "signal-to-noise-ratio",
+    "s/n": "signal-to-noise-ratio",
+    "bounded-input bounded-output": "bounded-input-bounded-output",
+    "bibo": "bounded-input-bounded-output",
+    "transistor-transistor logic": "transistor-transistor-logic",
+    "ttl": "transistor-transistor-logic",
+    "complementary metal-oxide-semiconductor": "complementary-metal-oxide-semiconductor",
+    "cmos": "complementary-metal-oxide-semiconductor",
+    "proportional-integral-derivative controller": "proportional-integral-derivative-controller",
+    "pid": "proportional-integral-derivative-controller",
+    "pi": "proportional-integral-derivative-controller",
+    "pd": "proportional-integral-derivative-controller",
+    "gain margin": "gain-margin",
+    "gm": "gain-margin",
+    "phase margin": "phase-margin",
+    "pm": "phase-margin",
+    "nyquist criterion": "nyquist-criterion",
+    "nyquist": "nyquist-criterion",
+    "root locus": "root-locus",
+    "fourier series": "fourier-series",
+    "fourier transform": "fourier-transform",
+    "ft": "fourier-transform",
+    "discrete fourier transform": "discrete-fourier-transform",
+    "dft": "discrete-fourier-transform",
+    "fast fourier transform": "fast-fourier-transform",
+    "fft": "fast-fourier-transform",
+    "discrete-time fourier transform": "discrete-time-fourier-transform",
+    "dtft": "discrete-time-fourier-transform",
+    "impulse response": "impulse-response",
+    "convolution": "convolution",
+    "linear time-invariant": "linear-time-invariant",
+    "lti": "linear-time-invariant",
+    "spectrum": "spectrum",
+    "bandwidth": "bandwidth",
+    "bw": "bandwidth",
+    "cutoff frequency": "cutoff-frequency",
+    "fc": "cutoff-frequency",
+    "roll-off": "roll-off",
+    "low-pass filter": "low-pass-filter",
+    "lpf": "low-pass-filter",
+    "high-pass filter": "high-pass-filter",
+    "hpf": "high-pass-filter",
+    "band-pass filter": "band-pass-filter",
+    "bpf": "band-pass-filter",
+    "butterworth filter": "butterworth-filter",
+    "chebyshev filter": "chebyshev-filter",
+    "amplitude modulation": "amplitude-modulation",
+    "am": "amplitude-modulation",
+    "frequency modulation": "frequency-modulation",
+    "fm": "frequency-modulation",
+    "amplitude shift keying": "amplitude-shift-keying",
+    "ask": "amplitude-shift-keying",
+    "ook": "amplitude-shift-keying",
+    "frequency shift keying": "frequency-shift-keying",
+    "fsk": "frequency-shift-keying",
+    "phase shift keying": "phase-shift-keying",
+    "psk": "phase-shift-keying",
+    "bpsk": "phase-shift-keying",
+    "qpsk": "phase-shift-keying",
+    "quadrature amplitude modulation": "quadrature-amplitude-modulation",
+    "qam": "quadrature-amplitude-modulation",
+    "bit error rate": "bit-error-rate",
+    "ber": "bit-error-rate",
+    "karnaugh map": "karnaugh-map",
+    "k-map": "karnaugh-map",
+    "kmap": "karnaugh-map",
+    "boolean algebra": "boolean-algebra",
+    "de morgan's theorem": "de-morgans-theorem",
+    "de morgan": "de-morgans-theorem",
+    "demorgan": "de-morgans-theorem",
+    "thevenin equivalent": "thevenin-equivalent",
+    "thevenin": "thevenin-equivalent",
+    "norton equivalent": "norton-equivalent",
+    "norton": "norton-equivalent",
+    "superposition": "superposition",
+    "zener diode": "zener-diode",
+    "zener": "zener-diode",
+    "schmitt trigger": "schmitt-trigger",
+    "phase-locked loop": "phase-locked-loop",
+    "pll": "phase-locked-loop",
+    "voltage-controlled oscillator": "voltage-controlled-oscillator",
+    "vco": "voltage-controlled-oscillator",
+    "damping ratio": "damping-ratio",
+    "ζ": "damping-ratio",
+    "zeta": "damping-ratio",
+    "natural frequency": "natural-frequency",
+    "ωn": "natural-frequency",
+    "fn": "natural-frequency"
+  }
+}

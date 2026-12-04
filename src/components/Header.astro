@@ -2,15 +2,18 @@
 import ThemeToggle from './ThemeToggle.astro';
 import SearchBar from './SearchBar.astro';
 import LoginButton from './LoginButton.astro';
+import LangSwitch from './LangSwitch.astro';
 
 const baseUrl = import.meta.env.BASE_URL;
+const isZh = baseUrl.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
 
 const labsDomains = [
-  { href: `${baseUrl}labs/#circuits`, label: 'Circuit Simulator' },
-  { href: `${baseUrl}labs/#pcb`, label: 'PCB Design' },
-  { href: `${baseUrl}labs/#digital`, label: 'Digital Electronics' },
-  { href: `${baseUrl}labs/#semiconductor`, label: 'Semiconductor Physics' },
-  { href: `${baseUrl}labs/#power-systems`, label: 'Power Systems' },
+  { href: `${baseUrl}labs/#circuits`, label: isZh ? '电路仿真' : 'Circuit Simulator' },
+  { href: `${baseUrl}labs/#pcb`, label: isZh ? 'PCB 设计' : 'PCB Design' },
+  { href: `${baseUrl}labs/#digital`, label: isZh ? '数字电子' : 'Digital Electronics' },
+  { href: `${baseUrl}labs/#semiconductor`, label: isZh ? '半导体物理' : 'Semiconductor Physics' },
+  { href: `${baseUrl}labs/#power-systems`, label: isZh ? '电力系统' : 'Power Systems' },
 ];
 ---
 
@@ -27,12 +30,12 @@ const labsDomains = [
     </a>
 
     <!-- Navigation -->
-    <nav class="header-nav" aria-label="Main navigation">
-      <a href={`${baseUrl}roadmaps/`} class="header-nav__link">roadmaps</a>
+    <nav class="header-nav" aria-label={isZh ? "主导航" : "Main navigation"}>
+      <a href={`${baseUrl}roadmaps/`} class="header-nav__link">{t('roadmaps','学习路线')}</a>
 
       <div class="header-nav__dropdown">
         <a href={`${baseUrl}labs/`} class="header-nav__link">
-          labs <span class="header-nav__caret" aria-hidden="true">&#9662;</span>
+          {t('labs','实验室')} <span class="header-nav__caret" aria-hidden="true">&#9662;</span>
         </a>
         <div class="header-nav__menu">
           {labsDomains.map((d) => (
@@ -41,7 +44,7 @@ const labsDomains = [
         </div>
       </div>
 
-      <a href={`${baseUrl}tools/`} class="header-nav__link">tools</a>
+      <a href={`${baseUrl}tools/`} class="header-nav__link">{t('tools','工具')}</a>
 
       <a
         href="https://github.com/Muhammad-Hazimi-Yusri/eee-roadmap"
@@ -53,6 +56,7 @@ const labsDomains = [
     
     <SearchBar />
     <div class="header-actions">
+      <LangSwitch />
       <LoginButton />
       <ThemeToggle />
     </div>

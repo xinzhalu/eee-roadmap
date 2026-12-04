@@ -1,0 +1,591 @@
+_meta:
+  description: |
+    全目录中的高价值条款锚点。每个条目由形式为 `<docId>/<clauseId>` 的全局 `ref` 标识（例如 `grid-code/ECC.6.3.15`）。
+    `clauseId` 遵循文档自身的编号方式——ENA 文档使用裸编号（例如 `13.6`），Grid Code/CUSC/STC 使用限定编号（例如 `ECC.6.3.15`）。
+
+    使用方：
+      - RelatedClausesPanel.tsx（右侧窗格速览视图）
+      - SearchPalette.tsx（Fuse.js 索引）
+      - 永久链接：/tools/grid-code-viewer?doc=...&clause=...&page=...
+clauses:
+- ref: grid-code/ECC.6.3.7
+  docId: grid-code
+  clauseId: ECC.6.3.7
+  title: 频率响应（FSM / LFSM-O / LFSM-U）
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  studyTypes:
+  - FreqResp
+  forms:
+  - DRC 附表 1
+  - G99 Form A.2
+  summary: 输电并网和大型嵌入式发电的强制性频率敏感模式（FSM）及有限 FSM 过频/欠频行为要求。商业交付通过 BC3。
+- ref: grid-code/ECP.A.5.6.3
+  docId: grid-code
+  clauseId: ECP.A.5.6.3
+  title: 合规测试程序——频率响应
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  studyTypes:
+  - FreqResp
+  forms:
+  - 合规测试报告
+  summary: 用于证明符合 ECC.6.3.7 频率响应要求的见证测试程序。
+- ref: grid-code/BC3
+  docId: grid-code
+  clauseId: BC3
+  title: 频率控制（商业交付）
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  studyTypes:
+  - FreqResp
+  forms: []
+  summary: 《平衡代码 3》——频率响应交付的商业框架（动态遏制、动态缓和、动态调节）。
+- ref: grid-code/CC.A.3.2
+  docId: grid-code
+  clauseId: CC.A.3.2
+  title: 旧版 GB 频率响应
+  pageStart: 0
+  projectTypes:
+  - Synch
+  studyTypes:
+  - FreqResp
+  forms: []
+  summary: 旧版 GB 频率响应规范——早于 ECC.6.3.7，为享有祖父条款的机组保留。
+- ref: erec-g99/13.2
+  docId: erec-g99
+  clauseId: '13.2'
+  title: 频率响应（B/C/D 型）
+  pageStart: 0
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  studyTypes:
+  - FreqResp
+  forms:
+  - G99 Form A.2
+  summary: 配电网络频率响应——B+ 型强制要求 LFSM-O，C+ 型强制要求 FSM。与 ECC.6.3.7 对应。
+- ref: grid-code/ECC.6.3.15
+  docId: grid-code
+  clauseId: ECC.6.3.15
+  title: 故障穿越（FRT）
+  pageStart: 0
+  projectTypes:
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  studyTypes:
+  - FRT
+  forms:
+  - G99 Form A.2-2
+  - ECP.A.3.5 研究
+  summary: 输电 FRT 包络——发电机必须在具有指定深度和持续时间的电压跌落期间保持并网。研究方法参考 ECP.A.3.5。
+- ref: grid-code/ECC.6.3.15.10
+  docId: grid-code
+  clauseId: ECC.6.3.15.10
+  title: 高电压穿越（HVRT）
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - FRT
+  forms: []
+  summary: HVRT 包络（由 GC0155 新增）——OV ≥1.20 pu 持续 0.5 s，UV <0.8 pu 持续 3 s。
+- ref: grid-code/ECC.6.3.16
+  docId: grid-code
+  clauseId: ECC.6.3.16
+  title: 快速故障电流注入（FFCI）
+  pageStart: 0
+  projectTypes:
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - FFCI
+  - FRT
+  forms: []
+  summary: 快速故障电流注入——非同步发电机必须在电压跌落期间注入与跌落深度成正比的无功电流。
+- ref: grid-code/ECP.A.3.5
+  docId: grid-code
+  clauseId: ECP.A.3.5
+  title: 合规流程——FRT 研究
+  pageStart: 0
+  projectTypes:
+  - G99-C
+  - G99-D
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - FRT
+  - EMT
+  forms:
+  - FRT 研究报告
+  summary: 用于证明 FRT 合规性的送电前研究要求，包括针对 D 型机组和逆变器类场站的 EMT 建模。
+- ref: erec-g99/13.6
+  docId: erec-g99
+  clauseId: '13.6'
+  title: 故障穿越（Type B/C/D）
+  pageStart: 0
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  studyTypes:
+  - FRT
+  forms:
+  - G99 Form A.2-2
+  summary: 按 RfG 的配电侧 FRT 包络 — Type B 使用 Annex C.5，Type C/D 对应 ECC.6.3.15。
+- ref: grid-code/CC.6.3.15.3
+  docId: grid-code
+  clauseId: CC.6.3.15.3
+  title: 保护 / 失主网（输电）
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - Synch
+  - PPM
+  - HVDC
+  studyTypes:
+  - Protection
+  - LoM
+  forms: []
+  summary: 输电并网发电的保护配合与失主网策略。
+- ref: grid-code/ECC.6.3.2
+  docId: grid-code
+  clauseId: ECC.6.3.2
+  title: 无功功率能力
+  pageStart: 0
+  projectTypes:
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  studyTypes:
+  - Reactive
+  forms:
+  - DRC Sch 5
+  - G99 Form A.2
+  summary: Q-V 能力 — 同步发电机按图 4(a)，非同步按图 4(b)。储能变型见《合规指南说明》。
+- ref: grid-code/CC.6.3.2
+  docId: grid-code
+  clauseId: CC.6.3.2
+  title: 无功功率能力（旧版）
+  pageStart: 0
+  projectTypes:
+  - Synch
+  studyTypes:
+  - Reactive
+  forms: []
+  summary: 旧版 GB 无功能力 — 图 CC.A.4.3。保留用于已获豁免的机组。
+- ref: grid-code/ECC.6.3.8
+  docId: grid-code
+  clauseId: ECC.6.3.8
+  title: 电压控制 / AVR
+  pageStart: 0
+  projectTypes:
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  studyTypes:
+  - AVR
+  forms:
+  - G99 Form A.2
+  summary: 电压控制模式 — 同步机采用闭环 AVR，非同步机采用 Q(U) 或 V-droop。
+- ref: grid-code/ECC.A.6.1
+  docId: grid-code
+  clauseId: ECC.A.6.1
+  title: AVR 性能规范
+  pageStart: 0
+  projectTypes:
+  - Synch
+  studyTypes:
+  - AVR
+  forms: []
+  summary: AVR 性能带宽、阶跃响应、顶值电压规范。
+- ref: grid-code/ECC.A.6.2
+  docId: grid-code
+  clauseId: ECC.A.6.2
+  title: PSS 性能规范
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - Synch
+  studyTypes:
+  - PSS
+  - POD
+  forms: []
+  summary: 电力系统稳定器性能要求 — 对 Type D 同步机强制适用。
+- ref: grid-code/ECC.A.6.2.4
+  docId: grid-code
+  clauseId: ECC.A.6.2.4
+  title: PSS 整定与见证试验
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - Synch
+  studyTypes:
+  - PSS
+  forms:
+  - PSS 调试试验
+  summary: 按 BC2.11 进行 PSS 整定，NESO 现场见证。
+- ref: grid-code/BC2.11
+  docId: grid-code
+  clauseId: BC2.11
+  title: NESO 现场见证 — PSS 调试
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - Synch
+  studyTypes:
+  - PSS
+  forms: []
+  summary: 关于 PSS 调试试验期间 NESO 控制工程师须出席的运行要求。
+- ref: grid-code/ECC.6.1.5
+  docId: grid-code
+  clauseId: ECC.6.1.5
+  title: 谐波
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - PPM
+  - HVDC
+  - Demand
+  studyTypes:
+  - Harmonics
+  forms:
+  - G5/5 Stage 3
+  summary: 接入点特定谐波发射要求 — 规划水平参考 EREC G5/5。
+- ref: erec-g55/8
+  docId: erec-g55
+  clauseId: '8'
+  title: Stage 2 评估方法
+  pageStart: 0
+  projectTypes:
+  - G99-A
+  - G99-B
+  - G99-C
+  - BESS
+  - PPM
+  studyTypes:
+  - Harmonics
+  forms:
+  - G5/5 Stage 2 报告
+  summary: 各次谐波分配发射限值 — Stage 2（大多数配电并网项目）。
+- ref: erec-g55/9
+  docId: erec-g55
+  clauseId: '9'
+  title: Stage 3 评估方法
+  pageStart: 0
+  projectTypes:
+  - G99-C
+  - G99-D
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - Harmonics
+  forms:
+  - G5/5 Stage 3 报告
+  - BCA 附录 F
+  summary: 含频率相关阻抗模型的详细谐波网络分析 — EHV 并网和大型 IBR 所必需。
+- ref: grid-code/ECC.6.1.7
+  docId: grid-code
+  clauseId: ECC.6.1.7
+  title: 电压波动 / 闪变
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - PPM
+  studyTypes:
+  - Flicker
+  forms:
+  - P28 Stage 2/3
+  summary: 接入点特定闪变发射要求 — 规划限值参考 EREC P28。
+- ref: grid-code/ECC.6.1.6
+  docId: grid-code
+  clauseId: ECC.6.1.6
+  title: 电压不平衡
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - PPM
+  - Demand
+  studyTypes:
+  - Unbalance
+  forms: []
+  summary: EHV 下负序分量限值 ≤1% — 配电参考 EREC P29。
+- ref: erec-g99/13.3
+  docId: erec-g99
+  clauseId: '13.3'
+  title: 失主网保护
+  pageStart: 0
+  projectTypes:
+  - G99-A
+  - G99-B
+  - G99-C
+  - BESS
+  studyTypes:
+  - LoM
+  - Protection
+  forms:
+  - ALoMCP 见证试验
+  summary: RoCoF 1 Hz/s、500 ms，不允许矢量位移（自 Issue 1 Amd 矩阵更新起）。旧 G59/3 方案需按 ALoMCP 改造。
+- ref: grid-code/CP.11
+  docId: grid-code
+  clauseId: CP.11
+  title: 合规流程 — 数据提交
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  - OFTO
+  studyTypes: []
+  forms:
+  - DRC Sch 1
+  - UDFS
+  summary: 带电前数据提交——注册数据表、用于研究的用户数据文件。
+- ref: grid-code/ECP.A.6
+  docId: grid-code
+  clauseId: ECP.A.6
+  title: 合规流程——Pre-ION
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  studyTypes: []
+  forms:
+  - 合规声明
+  - Self-Cert
+  - 未解决事项清单
+  summary: 临时运行通知前——用户自我认证流程及支持性证据。
+- ref: grid-code/PC.A.9
+  docId: grid-code
+  clauseId: PC.A.9
+  title: 规划规范——建模要求
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - EMT
+  - SSO
+  forms:
+  - PSS/E 或 PowerFactory RMS 模型
+  - PSCAD EMT 模型
+  summary: GC0141 建模要求——必须提交 RMS，HVDC 和大型 IBR 必须提交 EMT。需提供验证报告。
+- ref: grid-code/PC.A.5
+  docId: grid-code
+  clauseId: PC.A.5
+  title: 规划规范——稳态数据
+  pageStart: 0
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  studyTypes:
+  - LoadFlow
+  - FaultLevel
+  - Reactive
+  forms:
+  - DRC 附表 1
+  summary: 稳态规划数据——PQ 包络、变压器阻抗、谐波模型参数。
+- ref: grid-code/ECC.6.3.19
+  docId: grid-code
+  clauseId: ECC.6.3.19
+  title: 构网能力（GBGF）
+  pageStart: 0
+  projectTypes:
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - BlackStart
+  - SSO
+  - FFCI
+  forms:
+  - GBGF 研究报告
+  - GFM 验证报告
+  summary: GB 构网能力要求——跟网型 vs 电流构网型（GBGF-I）vs 电压构网型（GBGF-V）。Stability Pathfinder 合同强制要求。
+- ref: grid-code/BC2
+  docId: grid-code
+  clauseId: BC2
+  title: 运行通信与规程
+  pageStart: 0
+  projectTypes:
+  - Synch
+  - BESS
+  - PPM
+  studyTypes:
+  - BlackStart
+  forms: []
+  summary: 平衡规范 2——运行通信、遥测、恢复支持。
+- ref: nc-rfg/Art.13
+  docId: nc-rfg
+  clauseId: 第 13 条
+  title: RfG 第 13 条——B 型要求
+  pageStart: 0
+  projectTypes:
+  - G99-B
+  studyTypes:
+  - FreqResp
+  - FRT
+  - Reactive
+  forms: []
+  summary: 欧盟 RfG B 型发电机要求——频率、FRT、故障穿越、无功。
+- ref: nc-rfg/Art.14
+  docId: nc-rfg
+  clauseId: 第 14 条
+  title: RfG 第 14 条——C 型要求
+  pageStart: 0
+  projectTypes:
+  - G99-C
+  - BESS
+  studyTypes:
+  - FreqResp
+  - FRT
+  - Reactive
+  - AVR
+  forms: []
+  summary: 欧盟 RfG C 型发电机要求——频率响应、电压控制、FRT、仿真模型。
+- ref: nc-rfg/Art.15
+  docId: nc-rfg
+  clauseId: 第 15 条
+  title: RfG 第 15 条——D 型要求
+  pageStart: 0
+  projectTypes:
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  studyTypes:
+  - FreqResp
+  - FRT
+  - Reactive
+  - AVR
+  - PSS
+  forms: []
+  summary: 欧盟 RfG D 型发电机要求——完整运行范围，包括 HVRT、PSS、验证。
+- ref: nc-hvdc/Art.11
+  docId: nc-hvdc
+  clauseId: 第 11 条
+  title: HVDC 有功功率与频率支撑
+  pageStart: 0
+  projectTypes:
+  - HVDC
+  studyTypes:
+  - FreqResp
+  forms: []
+  summary: 欧盟 NC HVDC 有功功率控制与频率支撑要求。
+- ref: nc-dcc/Art.14
+  docId: nc-dcc
+  clauseId: 第 14 条
+  title: DCC 需求设施 FRT
+  pageStart: 0
+  projectTypes:
+  - Demand
+  studyTypes:
+  - FRT
+  forms: []
+  summary: 欧盟 NC DCC 需求设施故障穿越要求。
+- ref: nc-dcc/Art.15
+  docId: nc-dcc
+  clauseId: 第 15 条
+  title: DCC 无功功率能力
+  pageStart: 0
+  projectTypes:
+  - Demand
+  studyTypes:
+  - Reactive
+  forms: []
+  summary: 欧盟 NC DCC 需求设施无功能力要求。
+- ref: erec-g99/11
+  docId: erec-g99
+  clauseId: '11'
+  title: A 型保护（≤1 MW）
+  pageStart: 0
+  projectTypes:
+  - G99-A
+  studyTypes:
+  - Protection
+  forms:
+  - G99 表 A.1
+  summary: A 型嵌入式发电的保护要求。
+- ref: erec-g99/12.5
+  docId: erec-g99
+  clauseId: '12.5'
+  title: A 型无功范围
+  pageStart: 0
+  projectTypes:
+  - G99-A
+  studyTypes:
+  - Reactive
+  forms: []
+  summary: A 型无功能力——满出力时通常为功率因数 1.0 至 0.95 滞后/超前。
+- ref: erec-g99/15.3
+  docId: erec-g99
+  clauseId: '15.3'
+  title: 谐波发射合规
+  pageStart: 0
+  projectTypes:
+  - G99-A
+  - G99-B
+  - G99-C
+  - BESS
+  studyTypes:
+  - Harmonics
+  forms:
+  - G99 表 A.2-1/A.2-2/A.2-3
+  summary: 谐波限值参见 EREC G5/5。表 A.2-1（LV）、A.2-2（HV）、A.2-3（EHV）。
+- ref: gn-storage/A.6
+  docId: gn-storage
+  clauseId: 附录 A.6
+  title: 储能频率响应（例外条款）
+  pageStart: 0
+  projectTypes:
+  - BESS
+  studyTypes:
+  - FreqResp
+  forms: []
+  summary: 针对频率响应的储能专用例外条款与澄清——涵盖荷电状态依赖性和放电方向不对称性。

@@ -35,6 +35,9 @@ const waveSource = (sp['source'] as string) ?? '';
 const waveTitle  = (sp['title']  as string) ?? undefined;
 const cvEmbedUrl = (sp['embedUrl'] as string) ?? '';
 const cvHeight   = (sp['height'] as number) ?? 600;
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 ---
 
 <Layout
@@ -48,7 +51,7 @@ const cvHeight   = (sp['height'] as number) ?? 600;
 
       <!-- Breadcrumb -->
       <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
-        <a href={internalHref('learn/digital')}>Digital Lessons</a>
+        <a href={internalHref('learn/digital')}>{t('Digital Lessons','数字电子课程')}</a>
         <span aria-hidden="true"> / </span>
         <span>{lesson.title}</span>
       </nav>
@@ -59,7 +62,7 @@ const cvHeight   = (sp['height'] as number) ?? 600;
           <span class={`lesson-badge lesson-badge--${lesson.difficulty}`}>
             {lesson.difficulty}
           </span>
-          <span class="lesson-badge lesson-badge--domain">Digital Electronics</span>
+          <span class="lesson-badge lesson-badge--domain">{t('Digital Electronics','数字电子')}</span>
         </div>
         <h1 class="lesson-title">{lesson.title}</h1>
         <p class="lesson-desc">{lesson.description}</p>
@@ -97,7 +100,7 @@ const cvHeight   = (sp['height'] as number) ?? 600;
       <!-- Related roadmap topics -->
       {lesson.relatedConcepts && lesson.relatedConcepts.length > 0 && (
         <div class="related-concepts">
-          <span class="related-concepts__label">Related roadmap topics:</span>
+          <span class="related-concepts__label">{isZh ? '相关路线主题：' : 'Related roadmap topics:'}</span>
           {lesson.relatedConcepts.map(rc => (
             <a
               href={internalHref(`roadmaps/${rc.trackSlug}#${rc.topicId}`)}
@@ -112,7 +115,7 @@ const cvHeight   = (sp['height'] as number) ?? 600;
       <!-- Footer nav -->
       <div class="lesson-footer-nav">
         <a href={internalHref('learn/digital')} class="btn">
-          ← All digital lessons
+          ← {t('All digital lessons','全部数字电子课程')}
         </a>
       </div>
 

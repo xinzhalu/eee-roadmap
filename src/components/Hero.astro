@@ -19,41 +19,44 @@ allTracks.forEach(({ slug }) => {
   });
 });
 
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 const stats = [
-  { value: String(trackCount), label: 'tracks' },
-  { value: String(topicCount), label: 'topics' },
-  { value: String(conceptCount), label: 'concepts' },
-  { value: 'MIT', label: 'license' },
+  { value: String(trackCount), label: isZh ? '条路线' : 'tracks' },
+  { value: String(topicCount), label: isZh ? '个主题' : 'topics' },
+  { value: String(conceptCount), label: isZh ? '个概念' : 'concepts' },
+  { value: 'MIT', label: isZh ? '许可证' : 'license' },
 ];
+
 ---
 
 <section class="section py-16 md:py-24">
   <div class="container">
     <p class="font-mono text-xs uppercase tracking-widest text-muted mb-2">
-      // open source learning path
+      {isZh ? '// 开源学习路线' : '// open source learning path'}
     </p>
     
     <h1 class="text-2xl sm:text-3xl md:text-4xl mb-4">
-      Learn Electrical &amp; Electronic Engineering
+      {t('Learn Electrical &amp; Electronic Engineering','从零开始学电子电气工程')}
     </h1>
     
     <p class="max-w-xl text-muted mb-6">
-      A structured roadmap from circuit fundamentals to advanced power systems. 
-      Interactive progress tracking for desktop (click) and tablet/stylus (swipe).
+      {t('A structured roadmap from circuit fundamentals to advanced power systems. Interactive progress tracking for desktop (click) and tablet/stylus (swipe).','从电路基础到高级电力系统的结构化学习路线。支持桌面端点击与平板手写笔滑动的交互式进度跟踪。')}
     </p>
     
     <div class="ai-warning mb-6">
       <p class="text-xs text-amber-600 dark:text-amber-400">
-        ⚠️ <strong>AI-Generated Content:</strong> Descriptions, concepts, and resources have not been manually verified. Use as a guide, not authoritative reference.
+        {t('⚠️ AI-Generated Content: Descriptions, concepts, and resources have not been manually verified. Use as a guide, not authoritative reference.','⚠️ AI 生成内容：描述、概念和资源未经人工核实，请作为参考而非权威依据。')}
       </p>
     </div>
     
     <div class="flex flex-wrap gap-4 mb-8">
       <a href="#demo" class="btn btn--primary">
-        Try Demo ↓
+        {t('Try Demo ↓','试试演示 ↓')}
       </a>
       <a href="#roadmaps" class="btn">
-        View Tracks
+        {t('View Tracks','浏览路线')}
       </a>
     </div>
 
@@ -69,7 +72,7 @@ const stats = [
     <!-- Roadmap Graph -->
     <div class="mt-8">
       <p class="font-mono text-xs uppercase tracking-widest text-muted mb-3">
-        // topic connections between tracks
+        {isZh ? '// 各路线之间的主题关联' : '// topic connections between tracks'}
       </p>
       <RoadmapGraph />
     </div>

@@ -107,15 +107,18 @@ function buildSVG(layerCount: 2 | 4 | 6 | 8): string {
 }
 
 const allLayers: Array<2 | 4 | 6 | 8> = [2, 4, 6, 8];
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 ---
 
 <div class="stackup-wrapper">
   {interactive && (
     <div class="stackup-controls">
-      <label class="stackup-lbl" for="stackup-sel">Layer count:</label>
+      <label class="stackup-lbl" for="stackup-sel">{t('Layer count:','层数：')}</label>
       <select class="stackup-sel" id="stackup-sel">
         {allLayers.map(n => (
-          <option value={n} selected={n === layers}>{n}-layer</option>
+          <option value={n} selected={n === layers}>{isZh ? `${n} 层` : `${n}-layer`}</option>
         ))}
       </select>
     </div>

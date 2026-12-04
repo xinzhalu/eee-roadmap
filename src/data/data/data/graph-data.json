@@ -1,0 +1,1849 @@
+{
+  "nodes": [
+    {
+      "id": "advanced-power-system-analysis/iec-60909-methodology",
+      "label": "IEC 60909 Methodology",
+      "track": "advanced-power-system-analysis",
+      "section": "fault-calculations",
+      "sectionTitle": "SECTION 1: IEC 60909 Fault Calculations",
+      "conceptKeys": [
+        "iec-60909-methodology:Voltage Factors (c factors)",
+        "iec-60909-methodology:Initial Symmetrical Short-Circuit Current",
+        "iec-60909-methodology:Peak Current (ip)",
+        "iec-60909-methodology:Impedance Correction Factors",
+        "iec-60909-methodology:Breaking and Thermal Currents"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/asymmetrical-faults",
+      "label": "Asymmetrical Fault Analysis",
+      "track": "advanced-power-system-analysis",
+      "section": "fault-calculations",
+      "sectionTitle": "SECTION 1: IEC 60909 Fault Calculations",
+      "conceptKeys": [
+        "asymmetrical-faults:Sequence Network Connections",
+        "asymmetrical-faults:Zero-Sequence Impedance"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/arc-flash-fundamentals",
+      "label": "Arc Flash Hazard Fundamentals",
+      "track": "advanced-power-system-analysis",
+      "section": "arc-flash",
+      "sectionTitle": "SECTION 2: IEEE 1584 Arc Flash Assessment",
+      "conceptKeys": [
+        "arc-flash-fundamentals:Electrode Configurations",
+        "arc-flash-fundamentals:Arcing Current Calculation",
+        "arc-flash-fundamentals:Incident Energy and Arc Duration",
+        "arc-flash-fundamentals:Applicability Limits"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/ppe-and-boundaries",
+      "label": "PPE Categories and Arc Flash Boundaries",
+      "track": "advanced-power-system-analysis",
+      "section": "arc-flash",
+      "sectionTitle": "SECTION 2: IEEE 1584 Arc Flash Assessment",
+      "conceptKeys": [
+        "ppe-and-boundaries:Arc Flash Boundary (AFB)",
+        "ppe-and-boundaries:NFPA 70E PPE Categories",
+        "ppe-and-boundaries:Arc Energy Reduction (NEC 240.87)"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/tcc-and-grading",
+      "label": "Time-Current Curves and Grading Margins",
+      "track": "advanced-power-system-analysis",
+      "section": "protection-coordination",
+      "sectionTitle": "Section 3: Protection Coordination",
+      "conceptKeys": [
+        "tcc-and-grading:IEC 60255 Standard Inverse Curves",
+        "tcc-and-grading:Coordination Time Interval",
+        "tcc-and-grading:Selectivity Mechanisms"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/differential-and-distance",
+      "label": "Differential and Distance Protection",
+      "track": "advanced-power-system-analysis",
+      "section": "protection-coordination",
+      "sectionTitle": "Section 3: Protection Coordination",
+      "conceptKeys": [
+        "differential-and-distance:Differential Protection Principles",
+        "differential-and-distance:Transformer Differential Settings",
+        "differential-and-distance:Distance Protection Zones",
+        "differential-and-distance:Distance Relay Characteristics"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/swing-equation-and-eac",
+      "label": "Swing Equation and Equal Area Criterion",
+      "track": "advanced-power-system-analysis",
+      "section": "transient-stability",
+      "sectionTitle": "Section 4: Transient Stability",
+      "conceptKeys": [
+        "swing-equation-and-eac:The Swing Equation",
+        "swing-equation-and-eac:Equal Area Criterion",
+        "swing-equation-and-eac:Critical Clearing Time"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/excitation-and-pss",
+      "label": "Excitation Systems and Power System Stabilizers",
+      "track": "advanced-power-system-analysis",
+      "section": "transient-stability",
+      "sectionTitle": "Section 4: Transient Stability",
+      "conceptKeys": [
+        "excitation-and-pss:IEEE 421.5 Excitation Models",
+        "excitation-and-pss:Power System Stabilizer",
+        "excitation-and-pss:Stability Study Methodology"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/voltage-dip-analysis",
+      "label": "Voltage Dip and Starting Current Analysis",
+      "track": "advanced-power-system-analysis",
+      "section": "motor-starting",
+      "sectionTitle": "Section 5: Motor Starting Studies",
+      "conceptKeys": [
+        "voltage-dip-analysis:Locked-Rotor Current Characteristics",
+        "voltage-dip-analysis:Voltage Dip Calculation",
+        "voltage-dip-analysis:Sequential Starting Strategy"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/reduced-voltage-starting",
+      "label": "Reduced-Voltage Starting Methods",
+      "track": "advanced-power-system-analysis",
+      "section": "motor-starting",
+      "sectionTitle": "Section 5: Motor Starting Studies",
+      "conceptKeys": [
+        "reduced-voltage-starting:Star-Delta and Autotransformer Starting",
+        "reduced-voltage-starting:Soft Starters and VFDs"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/harmonic-sources-and-effects",
+      "label": "Harmonic Sources and Distortion Metrics",
+      "track": "advanced-power-system-analysis",
+      "section": "harmonic-analysis",
+      "sectionTitle": "Section 6: Harmonic Analysis",
+      "conceptKeys": [
+        "harmonic-sources-and-effects:Harmonic Sources and Spectra",
+        "harmonic-sources-and-effects:THD Calculation and IEEE 519 Limits",
+        "harmonic-sources-and-effects:Harmonic Effects on Equipment"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/resonance-and-mitigation",
+      "label": "Resonance Analysis and Harmonic Mitigation",
+      "track": "advanced-power-system-analysis",
+      "section": "harmonic-analysis",
+      "sectionTitle": "Section 6: Harmonic Analysis",
+      "conceptKeys": [
+        "resonance-and-mitigation:Resonance with Capacitor Banks",
+        "resonance-and-mitigation:Harmonic Penetration Study Method",
+        "resonance-and-mitigation:Mitigation Strategies"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/n1-security-criteria",
+      "label": "N-1 Security Criteria and Screening Methods",
+      "track": "advanced-power-system-analysis",
+      "section": "contingency-analysis",
+      "sectionTitle": "Section 7: Contingency Analysis",
+      "conceptKeys": [
+        "n1-security-criteria:N-1 Criterion and Reliability Standards",
+        "n1-security-criteria:DC Power Flow Screening",
+        "n1-security-criteria:DC vs AC Contingency Analysis"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/limits-and-corrective-actions",
+      "label": "System Limits and Corrective Actions",
+      "track": "advanced-power-system-analysis",
+      "section": "contingency-analysis",
+      "sectionTitle": "Section 7: Contingency Analysis",
+      "conceptKeys": [
+        "limits-and-corrective-actions:Thermal and Voltage Limits",
+        "limits-and-corrective-actions:Voltage Stability and P-V Curves",
+        "limits-and-corrective-actions:Corrective Actions and SCOPF"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/commercial-software-apis",
+      "label": "Commercial Software Python APIs",
+      "track": "advanced-power-system-analysis",
+      "section": "python-automation",
+      "sectionTitle": "Section 8: Python Scripting and Automation",
+      "conceptKeys": [
+        "commercial-software-apis:PSS/E Python Integration",
+        "commercial-software-apis:PowerWorld and Other APIs",
+        "commercial-software-apis:Core Automation Pattern"
+      ]
+    },
+    {
+      "id": "advanced-power-system-analysis/automation-workflows",
+      "label": "Study Workflows and Report Generation",
+      "track": "advanced-power-system-analysis",
+      "section": "python-automation",
+      "sectionTitle": "Section 8: Python Scripting and Automation",
+      "conceptKeys": [
+        "automation-workflows:Batch Contingency Analysis",
+        "automation-workflows:Sensitivity and Monte Carlo Studies",
+        "automation-workflows:Report Generation and Best Practices"
+      ]
+    },
+    {
+      "id": "advanced/dc-dc-converters",
+      "label": "DC-DC Converters",
+      "track": "advanced",
+      "section": "power-electronics",
+      "sectionTitle": "Power Electronics",
+      "conceptKeys": [
+        "dc-dc-converters:Buck converter",
+        "dc-dc-converters:Boost converter",
+        "dc-dc-converters:Duty cycle",
+        "dc-dc-converters:CCM/DCM"
+      ]
+    },
+    {
+      "id": "advanced/inverters",
+      "label": "Inverters & Rectifiers",
+      "track": "advanced",
+      "section": "power-electronics",
+      "sectionTitle": "Power Electronics",
+      "conceptKeys": [
+        "inverters:Bridge rectifier",
+        "inverters:H-bridge",
+        "inverters:PWM",
+        "inverters:THD"
+      ]
+    },
+    {
+      "id": "advanced/power-devices",
+      "label": "Power Semiconductor Devices",
+      "track": "advanced",
+      "section": "power-electronics",
+      "sectionTitle": "Power Electronics",
+      "conceptKeys": [
+        "power-devices:Power MOSFET",
+        "power-devices:IGBT",
+        "power-devices:Switching losses",
+        "power-devices:Thermal design"
+      ]
+    },
+    {
+      "id": "advanced/feedback-control",
+      "label": "Feedback Control Fundamentals",
+      "track": "advanced",
+      "section": "control-systems",
+      "sectionTitle": "Control Systems",
+      "conceptKeys": [
+        "feedback-control:Open/closed loop",
+        "feedback-control:Transfer function",
+        "feedback-control:Steady-state error",
+        "feedback-control:Stability"
+      ]
+    },
+    {
+      "id": "advanced/pid-control",
+      "label": "PID Controllers",
+      "track": "advanced",
+      "section": "control-systems",
+      "sectionTitle": "Control Systems",
+      "conceptKeys": [
+        "pid-control:P, I, D terms",
+        "pid-control:Tuning methods",
+        "pid-control:Anti-windup",
+        "pid-control:Derivative kick"
+      ]
+    },
+    {
+      "id": "advanced/stability-analysis",
+      "label": "Stability Analysis",
+      "track": "advanced",
+      "section": "control-systems",
+      "sectionTitle": "Control Systems",
+      "conceptKeys": [
+        "stability-analysis:Bode plot",
+        "stability-analysis:Gain/phase margin",
+        "stability-analysis:Nyquist",
+        "stability-analysis:Root locus"
+      ]
+    },
+    {
+      "id": "advanced/transmission-lines",
+      "label": "Transmission Lines",
+      "track": "advanced",
+      "section": "rf-microwave",
+      "sectionTitle": "RF & Microwave",
+      "conceptKeys": [
+        "transmission-lines:Characteristic impedance",
+        "transmission-lines:Reflection coefficient",
+        "transmission-lines:VSWR",
+        "transmission-lines:Matching"
+      ]
+    },
+    {
+      "id": "advanced/smith-chart",
+      "label": "Smith Chart",
+      "track": "advanced",
+      "section": "rf-microwave",
+      "sectionTitle": "RF & Microwave",
+      "conceptKeys": [
+        "smith-chart:Impedance mapping",
+        "smith-chart:Matching network design",
+        "smith-chart:VNA measurements"
+      ]
+    },
+    {
+      "id": "advanced/antennas",
+      "label": "Antenna Fundamentals",
+      "track": "advanced",
+      "section": "rf-microwave",
+      "sectionTitle": "RF & Microwave",
+      "conceptKeys": [
+        "antennas:Radiation pattern",
+        "antennas:Gain",
+        "antennas:Polarization",
+        "antennas:Impedance matching"
+      ]
+    },
+    {
+      "id": "advanced/modulation",
+      "label": "Analog & Digital Modulation",
+      "track": "advanced",
+      "section": "communications",
+      "sectionTitle": "Communication Systems",
+      "conceptKeys": [
+        "modulation:AM/FM",
+        "modulation:ASK/FSK/PSK",
+        "modulation:QAM",
+        "modulation:Bandwidth efficiency"
+      ]
+    },
+    {
+      "id": "advanced/channel-coding",
+      "label": "Channel Coding & Error Correction",
+      "track": "advanced",
+      "section": "communications",
+      "sectionTitle": "Communication Systems",
+      "conceptKeys": [
+        "channel-coding:Parity",
+        "channel-coding:Hamming code",
+        "channel-coding:CRC",
+        "channel-coding:Shannon limit"
+      ]
+    },
+    {
+      "id": "advanced/wireless-systems",
+      "label": "Wireless System Design",
+      "track": "advanced",
+      "section": "communications",
+      "sectionTitle": "Communication Systems",
+      "conceptKeys": [
+        "wireless-systems:Link budget",
+        "wireless-systems:Path loss",
+        "wireless-systems:Fading",
+        "wireless-systems:RSSI"
+      ]
+    },
+    {
+      "id": "advanced/power-generation",
+      "label": "Power Generation",
+      "track": "advanced",
+      "section": "power-systems",
+      "sectionTitle": "Power Systems",
+      "conceptKeys": [
+        "power-generation:Synchronous generator",
+        "power-generation:Prime movers",
+        "power-generation:Excitation",
+        "power-generation:Grid synchronization"
+      ]
+    },
+    {
+      "id": "advanced/power-transmission",
+      "label": "Power Transmission & Distribution",
+      "track": "advanced",
+      "section": "power-systems",
+      "sectionTitle": "Power Systems",
+      "conceptKeys": [
+        "power-transmission:Transmission losses",
+        "power-transmission:Voltage levels",
+        "power-transmission:Delta/Wye",
+        "power-transmission:Single-line diagrams"
+      ]
+    },
+    {
+      "id": "advanced/power-quality",
+      "label": "Power Quality & Protection",
+      "track": "advanced",
+      "section": "power-systems",
+      "sectionTitle": "Power Systems",
+      "conceptKeys": [
+        "power-quality:Harmonics",
+        "power-quality:Sags/swells",
+        "power-quality:Protective relays",
+        "power-quality:Grounding"
+      ]
+    },
+    {
+      "id": "core/transistors",
+      "label": "Transistors (BJT & MOSFET)",
+      "track": "core",
+      "section": "analog-electronics",
+      "sectionTitle": "Analog Electronics",
+      "conceptKeys": [
+        "transistors:BJT biasing",
+        "transistors:MOSFET operation",
+        "transistors:Small-signal models",
+        "transistors:Saturation vs active region"
+      ]
+    },
+    {
+      "id": "core/op-amps",
+      "label": "Operational Amplifiers",
+      "track": "core",
+      "section": "analog-electronics",
+      "sectionTitle": "Analog Electronics",
+      "conceptKeys": [
+        "op-amps:Virtual short",
+        "op-amps:Gain-bandwidth product",
+        "op-amps:Feedback",
+        "op-amps:Comparators"
+      ]
+    },
+    {
+      "id": "core/analog-filters",
+      "label": "Analog Filters",
+      "track": "core",
+      "section": "analog-electronics",
+      "sectionTitle": "Analog Electronics",
+      "conceptKeys": [
+        "analog-filters:Cutoff frequency",
+        "analog-filters:Roll-off",
+        "analog-filters:Butterworth vs Chebyshev",
+        "analog-filters:Bode plots"
+      ]
+    },
+    {
+      "id": "core/boolean-logic-gates",
+      "label": "Boolean Algebra & Logic Gates",
+      "track": "core",
+      "section": "digital-logic",
+      "sectionTitle": "Digital Logic Design",
+      "conceptKeys": [
+        "boolean-logic-gates:Truth tables",
+        "boolean-logic-gates:K-maps",
+        "boolean-logic-gates:De Morgan's theorem",
+        "boolean-logic-gates:Universal gates"
+      ]
+    },
+    {
+      "id": "core/combinational-circuits",
+      "label": "Combinational Circuits",
+      "track": "core",
+      "section": "digital-logic",
+      "sectionTitle": "Digital Logic Design",
+      "conceptKeys": [
+        "combinational-circuits:Mux/Demux",
+        "combinational-circuits:Encoders/Decoders",
+        "combinational-circuits:Adders",
+        "combinational-circuits:Comparators"
+      ]
+    },
+    {
+      "id": "core/sequential-circuits",
+      "label": "Sequential Circuits",
+      "track": "core",
+      "section": "digital-logic",
+      "sectionTitle": "Digital Logic Design",
+      "conceptKeys": [
+        "sequential-circuits:Flip-flops",
+        "sequential-circuits:Registers",
+        "sequential-circuits:Counters",
+        "sequential-circuits:State machines"
+      ]
+    },
+    {
+      "id": "core/signal-basics",
+      "label": "Signal Fundamentals",
+      "track": "core",
+      "section": "signals-systems",
+      "sectionTitle": "Signals & Systems",
+      "conceptKeys": [
+        "signal-basics:Continuous vs discrete",
+        "signal-basics:Periodic signals",
+        "signal-basics:Impulse function",
+        "signal-basics:Convolution"
+      ]
+    },
+    {
+      "id": "core/fourier-analysis",
+      "label": "Fourier Analysis",
+      "track": "core",
+      "section": "signals-systems",
+      "sectionTitle": "Signals & Systems",
+      "conceptKeys": [
+        "fourier-analysis:Fourier series",
+        "fourier-analysis:Fourier transform",
+        "fourier-analysis:Spectrum",
+        "fourier-analysis:Bandwidth"
+      ]
+    },
+    {
+      "id": "core/laplace-z-transform",
+      "label": "Laplace & Z-Transform",
+      "track": "core",
+      "section": "signals-systems",
+      "sectionTitle": "Signals & Systems",
+      "conceptKeys": [
+        "laplace-z-transform:Transfer function",
+        "laplace-z-transform:Poles and zeros",
+        "laplace-z-transform:ROC",
+        "laplace-z-transform:Stability"
+      ]
+    },
+    {
+      "id": "core/mcu-basics",
+      "label": "Microcontroller Fundamentals",
+      "track": "core",
+      "section": "microcontrollers",
+      "sectionTitle": "Microcontrollers",
+      "conceptKeys": [
+        "mcu-basics:Architecture",
+        "mcu-basics:GPIO",
+        "mcu-basics:Clock",
+        "mcu-basics:Memory map"
+      ]
+    },
+    {
+      "id": "core/mcu-peripherals",
+      "label": "Peripherals & Communication",
+      "track": "core",
+      "section": "microcontrollers",
+      "sectionTitle": "Microcontrollers",
+      "conceptKeys": [
+        "mcu-peripherals:UART",
+        "mcu-peripherals:SPI",
+        "mcu-peripherals:I2C",
+        "mcu-peripherals:ADC/DAC",
+        "mcu-peripherals:PWM",
+        "mcu-peripherals:Interrupts"
+      ]
+    },
+    {
+      "id": "core/embedded-c",
+      "label": "Embedded C Programming",
+      "track": "core",
+      "section": "microcontrollers",
+      "sectionTitle": "Microcontrollers",
+      "conceptKeys": [
+        "embedded-c:Bit manipulation",
+        "embedded-c:Registers",
+        "embedded-c:Volatile",
+        "embedded-c:Memory-mapped I/O"
+      ]
+    },
+    {
+      "id": "core/pcb-fundamentals",
+      "label": "PCB Design Fundamentals",
+      "track": "core",
+      "section": "pcb-design",
+      "sectionTitle": "PCB Design",
+      "conceptKeys": [
+        "pcb-fundamentals:Schematic capture",
+        "pcb-fundamentals:Layout",
+        "pcb-fundamentals:Gerbers",
+        "pcb-fundamentals:Design rules"
+      ]
+    },
+    {
+      "id": "distributed-generation/domestic-generation-overview",
+      "label": "Domestic Generation Overview",
+      "track": "distributed-generation",
+      "section": "distributed-generation",
+      "sectionTitle": "Distributed Generation Basics",
+      "conceptKeys": [
+        "domestic-generation-overview:Solar PV systems",
+        "domestic-generation-overview:Battery energy storage",
+        "domestic-generation-overview:Grid-tied vs off-grid",
+        "domestic-generation-overview:Feed-in tariffs"
+      ]
+    },
+    {
+      "id": "distributed-generation/lv-systems",
+      "label": "Low Voltage Systems",
+      "track": "distributed-generation",
+      "section": "distributed-generation",
+      "sectionTitle": "Distributed Generation Basics",
+      "conceptKeys": [
+        "lv-systems:LV definitions",
+        "lv-systems:Single-phase supply",
+        "lv-systems:Three-phase supply",
+        "lv-systems:Point of common coupling"
+      ]
+    },
+    {
+      "id": "distributed-generation/grid-tied-inverters",
+      "label": "Grid-Tied Inverters",
+      "track": "distributed-generation",
+      "section": "grid-connection",
+      "sectionTitle": "Grid Connection & Power Quality",
+      "conceptKeys": [
+        "grid-tied-inverters:Grid synchronization",
+        "grid-tied-inverters:Grid-following inverter",
+        "grid-tied-inverters:Grid-forming inverter",
+        "grid-tied-inverters:MPPT"
+      ]
+    },
+    {
+      "id": "distributed-generation/dg-power-quality",
+      "label": "Power Quality",
+      "track": "distributed-generation",
+      "section": "grid-connection",
+      "sectionTitle": "Grid Connection & Power Quality",
+      "conceptKeys": [
+        "dg-power-quality:Harmonics & THD",
+        "dg-power-quality:Voltage rise",
+        "dg-power-quality:Power factor",
+        "dg-power-quality:Flicker"
+      ]
+    },
+    {
+      "id": "distributed-generation/export-limiting",
+      "label": "Export Limiting & Zero Export",
+      "track": "distributed-generation",
+      "section": "grid-connection",
+      "sectionTitle": "Grid Connection & Power Quality",
+      "conceptKeys": [
+        "export-limiting:Export limiting",
+        "export-limiting:Zero export",
+        "export-limiting:CT clamp monitoring",
+        "export-limiting:Dynamic curtailment"
+      ]
+    },
+    {
+      "id": "distributed-generation/anti-islanding",
+      "label": "Anti-Islanding Protection",
+      "track": "distributed-generation",
+      "section": "protection-compliance",
+      "sectionTitle": "Protection & Compliance",
+      "conceptKeys": [
+        "anti-islanding:Islanding",
+        "anti-islanding:Loss of mains (LoM)",
+        "anti-islanding:Passive detection",
+        "anti-islanding:Active detection"
+      ]
+    },
+    {
+      "id": "distributed-generation/standards-regulations",
+      "label": "Standards & Regulations",
+      "track": "distributed-generation",
+      "section": "protection-compliance",
+      "sectionTitle": "Protection & Compliance",
+      "conceptKeys": [
+        "standards-regulations:G98 (formerly G83)",
+        "standards-regulations:G99 (formerly G59)",
+        "standards-regulations:DNO notification",
+        "standards-regulations:Type testing"
+      ]
+    },
+    {
+      "id": "distributed-generation/earthing-safety",
+      "label": "Earthing & Safety",
+      "track": "distributed-generation",
+      "section": "protection-compliance",
+      "sectionTitle": "Protection & Compliance",
+      "conceptKeys": [
+        "earthing-safety:Earthing arrangements",
+        "earthing-safety:RCD protection",
+        "earthing-safety:DC isolation",
+        "earthing-safety:Arc fault detection"
+      ]
+    },
+    {
+      "id": "distributed-generation/system-sizing",
+      "label": "System Sizing",
+      "track": "distributed-generation",
+      "section": "system-design",
+      "sectionTitle": "System Design",
+      "conceptKeys": [
+        "system-sizing:Sizing methodology",
+        "system-sizing:Load analysis",
+        "system-sizing:Generation estimation",
+        "system-sizing:Storage sizing"
+      ]
+    },
+    {
+      "id": "distributed-generation/metering-monitoring",
+      "label": "Metering & Monitoring",
+      "track": "distributed-generation",
+      "section": "system-design",
+      "sectionTitle": "System Design",
+      "conceptKeys": [
+        "metering-monitoring:Smart meters",
+        "metering-monitoring:Monitoring systems",
+        "metering-monitoring:Data logging",
+        "metering-monitoring:Performance metrics"
+      ]
+    },
+    {
+      "id": "fundamentals/algebra-trig",
+      "label": "Algebra & Trigonometry",
+      "track": "fundamentals",
+      "section": "math-foundations",
+      "sectionTitle": "Math Foundations",
+      "conceptKeys": [
+        "algebra-trig:Complex numbers",
+        "algebra-trig:Trig identities",
+        "algebra-trig:Unit conversions"
+      ]
+    },
+    {
+      "id": "fundamentals/calculus",
+      "label": "Calculus",
+      "track": "fundamentals",
+      "section": "math-foundations",
+      "sectionTitle": "Math Foundations",
+      "conceptKeys": [
+        "calculus:Differentiation",
+        "calculus:Integration",
+        "calculus:ODEs"
+      ]
+    },
+    {
+      "id": "fundamentals/linear-algebra",
+      "label": "Linear Algebra",
+      "track": "fundamentals",
+      "section": "math-foundations",
+      "sectionTitle": "Math Foundations",
+      "conceptKeys": [
+        "linear-algebra:Matrix operations",
+        "linear-algebra:Determinants",
+        "linear-algebra:Eigenvalues"
+      ]
+    },
+    {
+      "id": "fundamentals/dc-circuits",
+      "label": "DC Circuit Analysis",
+      "track": "fundamentals",
+      "section": "circuit-fundamentals",
+      "sectionTitle": "Circuit Fundamentals",
+      "conceptKeys": [
+        "dc-circuits:Ohm's Law",
+        "dc-circuits:KVL & KCL",
+        "dc-circuits:Thevenin & Norton"
+      ]
+    },
+    {
+      "id": "fundamentals/ac-circuits",
+      "label": "AC Circuit Analysis",
+      "track": "fundamentals",
+      "section": "circuit-fundamentals",
+      "sectionTitle": "Circuit Fundamentals",
+      "conceptKeys": [
+        "ac-circuits:Phasors",
+        "ac-circuits:Impedance",
+        "ac-circuits:Resonance",
+        "ac-circuits:Power factor"
+      ]
+    },
+    {
+      "id": "fundamentals/electric-fields",
+      "label": "Electric Fields & Potential",
+      "track": "fundamentals",
+      "section": "electromagnetism",
+      "sectionTitle": "Electromagnetism",
+      "conceptKeys": [
+        "electric-fields:Coulomb's law",
+        "electric-fields:Electric potential",
+        "electric-fields:Gauss's law"
+      ]
+    },
+    {
+      "id": "fundamentals/magnetic-fields",
+      "label": "Magnetic Fields & Induction",
+      "track": "fundamentals",
+      "section": "electromagnetism",
+      "sectionTitle": "Electromagnetism",
+      "conceptKeys": [
+        "magnetic-fields:Magnetic force",
+        "magnetic-fields:Faraday's law",
+        "magnetic-fields:Lenz's law",
+        "magnetic-fields:Inductance"
+      ]
+    },
+    {
+      "id": "fundamentals/maxwell-equations",
+      "label": "Maxwell's Equations",
+      "track": "fundamentals",
+      "section": "electromagnetism",
+      "sectionTitle": "Electromagnetism",
+      "conceptKeys": [
+        "maxwell-equations:Differential form",
+        "maxwell-equations:Integral form",
+        "maxwell-equations:Wave equation"
+      ]
+    },
+    {
+      "id": "fundamentals/resistors",
+      "label": "Resistors",
+      "track": "fundamentals",
+      "section": "passive-components",
+      "sectionTitle": "Passive Components",
+      "conceptKeys": [
+        "resistors:Color codes",
+        "resistors:Power ratings",
+        "resistors:Resistor types"
+      ]
+    },
+    {
+      "id": "fundamentals/capacitors",
+      "label": "Capacitors",
+      "track": "fundamentals",
+      "section": "passive-components",
+      "sectionTitle": "Passive Components",
+      "conceptKeys": [
+        "capacitors:Capacitance",
+        "capacitors:Dielectrics",
+        "capacitors:Capacitor types"
+      ]
+    },
+    {
+      "id": "fundamentals/inductors",
+      "label": "Inductors & Transformers",
+      "track": "fundamentals",
+      "section": "passive-components",
+      "sectionTitle": "Passive Components",
+      "conceptKeys": [
+        "inductors:Inductance basics",
+        "inductors:Core materials",
+        "inductors:Inductor types"
+      ]
+    },
+    {
+      "id": "fundamentals/diodes",
+      "label": "Diodes",
+      "track": "fundamentals",
+      "section": "passive-components",
+      "sectionTitle": "Passive Components",
+      "conceptKeys": [
+        "diodes:PN junction",
+        "diodes:Diode characteristics",
+        "diodes:Diode types"
+      ]
+    },
+    {
+      "id": "fundamentals/multimeter",
+      "label": "Multimeter",
+      "track": "fundamentals",
+      "section": "measurements-lab",
+      "sectionTitle": "Measurements & Lab",
+      "conceptKeys": [
+        "multimeter:Voltage measurement",
+        "multimeter:Current measurement",
+        "multimeter:Resistance measurement",
+        "multimeter:Diode and continuity"
+      ]
+    },
+    {
+      "id": "fundamentals/oscilloscope",
+      "label": "Oscilloscope",
+      "track": "fundamentals",
+      "section": "measurements-lab",
+      "sectionTitle": "Measurements & Lab",
+      "conceptKeys": [
+        "oscilloscope:Time domain basics",
+        "oscilloscope:Probes",
+        "oscilloscope:Measurements"
+      ]
+    },
+    {
+      "id": "fundamentals/breadboarding",
+      "label": "Breadboarding & Prototyping",
+      "track": "fundamentals",
+      "section": "measurements-lab",
+      "sectionTitle": "Measurements & Lab",
+      "conceptKeys": [
+        "breadboarding:Breadboard layout",
+        "breadboarding:Wiring techniques",
+        "breadboarding:Common problems",
+        "breadboarding:Prototyping workflow"
+      ]
+    },
+    {
+      "id": "fundamentals/soldering",
+      "label": "Soldering",
+      "track": "fundamentals",
+      "section": "measurements-lab",
+      "sectionTitle": "Measurements & Lab",
+      "conceptKeys": [
+        "soldering:Iron tips",
+        "soldering:Flux",
+        "soldering:Desoldering",
+        "soldering:SMD basics"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/busbars-nodes-branches",
+      "label": "Busbars, Nodes, and Branches",
+      "track": "power-system-fundamentals",
+      "section": "network-basics",
+      "sectionTitle": "Power Network Basics",
+      "conceptKeys": [
+        "busbars-nodes-branches:Node (Bus)",
+        "busbars-nodes-branches:Branch",
+        "busbars-nodes-branches:Busbar",
+        "busbars-nodes-branches:Kirchhoff's Laws"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/network-topologies",
+      "label": "Radial vs Ring vs Mesh Networks",
+      "track": "power-system-fundamentals",
+      "section": "network-basics",
+      "sectionTitle": "Power Network Basics",
+      "conceptKeys": [
+        "network-topologies:Radial Topology",
+        "network-topologies:Ring Topology",
+        "network-topologies:Mesh Topology"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/single-line-diagrams",
+      "label": "Single Line Diagrams",
+      "track": "power-system-fundamentals",
+      "section": "network-basics",
+      "sectionTitle": "Power Network Basics",
+      "conceptKeys": [
+        "single-line-diagrams:SLD Purpose",
+        "single-line-diagrams:Reading Convention",
+        "single-line-diagrams:Common Symbols"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/active-reactive-power",
+      "label": "Active Power (P) and Reactive Power (Q)",
+      "track": "power-system-fundamentals",
+      "section": "power-flow-basics",
+      "sectionTitle": "Power Flow Fundamentals",
+      "conceptKeys": [
+        "active-reactive-power:Active Power (P)",
+        "active-reactive-power:Reactive Power (Q)",
+        "active-reactive-power:Apparent Power (S)",
+        "active-reactive-power:Power Triangle"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/power-factor",
+      "label": "Power Factor",
+      "track": "power-system-fundamentals",
+      "section": "power-flow-basics",
+      "sectionTitle": "Power Flow Fundamentals",
+      "conceptKeys": [
+        "power-factor:Power Factor Definition",
+        "power-factor:Leading vs Lagging",
+        "power-factor:Power Factor Correction"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/voltage-levels",
+      "label": "Voltage Levels and Transformation",
+      "track": "power-system-fundamentals",
+      "section": "power-flow-basics",
+      "sectionTitle": "Power Flow Fundamentals",
+      "conceptKeys": [
+        "voltage-levels:Voltage Classifications",
+        "voltage-levels:Why Transform Voltage",
+        "voltage-levels:System Hierarchy"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/per-unit-system",
+      "label": "Per-Unit System",
+      "track": "power-system-fundamentals",
+      "section": "power-flow-basics",
+      "sectionTitle": "Power Flow Fundamentals",
+      "conceptKeys": [
+        "per-unit-system:Per-Unit Basics",
+        "per-unit-system:Base Selection",
+        "per-unit-system:Per-Unit Conversion",
+        "per-unit-system:Change of Base"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/load-flow-fundamentals",
+      "label": "What is Load Flow Analysis",
+      "track": "power-system-fundamentals",
+      "section": "load-flow-analysis",
+      "sectionTitle": "Load Flow Analysis",
+      "conceptKeys": [
+        "load-flow-fundamentals:Load Flow Purpose",
+        "load-flow-fundamentals:Bus Types",
+        "load-flow-fundamentals:Applications"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/load-flow-methods",
+      "label": "Newton-Raphson and Gauss-Seidel Methods",
+      "track": "power-system-fundamentals",
+      "section": "load-flow-analysis",
+      "sectionTitle": "Load Flow Analysis",
+      "conceptKeys": [
+        "load-flow-methods:Why Iterative?",
+        "load-flow-methods:Gauss-Seidel Method",
+        "load-flow-methods:Newton-Raphson Method",
+        "load-flow-methods:Fast Decoupled Method",
+        "load-flow-methods:Convergence"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/interpreting-load-flow",
+      "label": "Interpreting Load Flow Results",
+      "track": "power-system-fundamentals",
+      "section": "load-flow-analysis",
+      "sectionTitle": "Load Flow Analysis",
+      "conceptKeys": [
+        "interpreting-load-flow:Voltage Profile",
+        "interpreting-load-flow:Branch Loading",
+        "interpreting-load-flow:System Losses",
+        "interpreting-load-flow:Reactive Power Flow",
+        "interpreting-load-flow:Results Table Example"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/fault-types",
+      "label": "Types of Faults",
+      "track": "power-system-fundamentals",
+      "section": "fault-analysis",
+      "sectionTitle": "Fault Analysis",
+      "conceptKeys": [
+        "fault-types:Three-Phase Fault (LLL)",
+        "fault-types:Single Line-to-Ground (SLG)",
+        "fault-types:Line-to-Line Fault (LL)",
+        "fault-types:Double Line-to-Ground (LLG)",
+        "fault-types:Fault Severity Ranking"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/symmetrical-components",
+      "label": "Symmetrical Components Theory",
+      "track": "power-system-fundamentals",
+      "section": "fault-analysis",
+      "sectionTitle": "Fault Analysis",
+      "conceptKeys": [
+        "symmetrical-components:Why Symmetrical Components?",
+        "symmetrical-components:The Three Sequences",
+        "symmetrical-components:The 'a' Operator",
+        "symmetrical-components:Transformation Equations",
+        "symmetrical-components:Sequence Network Connections"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/fault-calculations",
+      "label": "Fault Levels and Short Circuit Calculations",
+      "track": "power-system-fundamentals",
+      "section": "fault-analysis",
+      "sectionTitle": "Fault Analysis",
+      "conceptKeys": [
+        "fault-calculations:Fault Level Definition",
+        "fault-calculations:Per-Unit Method",
+        "fault-calculations:MVA Method",
+        "fault-calculations:X/R Ratio",
+        "fault-calculations:Making vs Breaking Current"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/why-fault-analysis",
+      "label": "Why Fault Analysis Matters",
+      "track": "power-system-fundamentals",
+      "section": "fault-analysis",
+      "sectionTitle": "Fault Analysis",
+      "conceptKeys": [
+        "why-fault-analysis:Equipment Rating",
+        "why-fault-analysis:Protection Design",
+        "why-fault-analysis:Arc Flash Safety",
+        "why-fault-analysis:Impact of Distributed Generation",
+        "why-fault-analysis:Standards"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/protection-principles",
+      "label": "Protection System Principles",
+      "track": "power-system-fundamentals",
+      "section": "protection-basics",
+      "sectionTitle": "Protection Fundamentals",
+      "conceptKeys": [
+        "protection-principles:Purpose of Protection",
+        "protection-principles:The Four S's",
+        "protection-principles:Protection System Components",
+        "protection-principles:Protection Chain"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/protection-relays",
+      "label": "Protection Relay Types",
+      "track": "power-system-fundamentals",
+      "section": "protection-basics",
+      "sectionTitle": "Protection Fundamentals",
+      "conceptKeys": [
+        "protection-relays:Overcurrent Relays (50/51)",
+        "protection-relays:IDMT Characteristics",
+        "protection-relays:Distance Relays (21)",
+        "protection-relays:Differential Relays (87)",
+        "protection-relays:ANSI Device Numbers"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/protection-coordination",
+      "label": "Protection Coordination",
+      "track": "power-system-fundamentals",
+      "section": "protection-basics",
+      "sectionTitle": "Protection Fundamentals",
+      "conceptKeys": [
+        "protection-coordination:Discrimination Principle",
+        "protection-coordination:Time Grading",
+        "protection-coordination:Current Grading",
+        "protection-coordination:Grading Margin Calculation",
+        "protection-coordination:Coordination Challenges"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/time-current-curves",
+      "label": "Time-Current Curves",
+      "track": "power-system-fundamentals",
+      "section": "protection-basics",
+      "sectionTitle": "Protection Fundamentals",
+      "conceptKeys": [
+        "time-current-curves:TCC Basics",
+        "time-current-curves:Device Curves",
+        "time-current-curves:Coordination on TCCs",
+        "time-current-curves:Damage Curves",
+        "time-current-curves:TCC Example"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/protection-zones",
+      "label": "Protection Zones and Backup",
+      "track": "power-system-fundamentals",
+      "section": "protection-basics",
+      "sectionTitle": "Protection Fundamentals",
+      "conceptKeys": [
+        "protection-zones:Zone Definition",
+        "protection-zones:Zone Overlap",
+        "protection-zones:Primary Protection",
+        "protection-zones:Backup Protection",
+        "protection-zones:Typical Protection Schemes",
+        "protection-zones:Breaker Failure Protection"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/transformers",
+      "label": "Transformers in Power Networks",
+      "track": "power-system-fundamentals",
+      "section": "network-components",
+      "sectionTitle": "Network Components",
+      "conceptKeys": [
+        "transformers:Transformer Basics",
+        "transformers:Transformer Impedance",
+        "transformers:Tap Changers",
+        "transformers:Vector Groups",
+        "transformers:Parallel Operation"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/cables",
+      "label": "Cables and Underground Lines",
+      "track": "power-system-fundamentals",
+      "section": "network-components",
+      "sectionTitle": "Network Components",
+      "conceptKeys": [
+        "cables:Cable Construction",
+        "cables:Cable Impedance",
+        "cables:Current Rating (Ampacity)",
+        "cables:Derating Factors",
+        "cables:Voltage Drop Calculation"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/overhead-lines",
+      "label": "Overhead Lines",
+      "track": "power-system-fundamentals",
+      "section": "network-components",
+      "sectionTitle": "Network Components",
+      "conceptKeys": [
+        "overhead-lines:Line Construction",
+        "overhead-lines:Line Impedance",
+        "overhead-lines:Thermal Ratings",
+        "overhead-lines:Sag and Clearance",
+        "overhead-lines:OHL vs Cable Comparison"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/generators",
+      "label": "Generators and Synchronous Machines",
+      "track": "power-system-fundamentals",
+      "section": "network-components",
+      "sectionTitle": "Network Components",
+      "conceptKeys": [
+        "generators:Synchronous Machine Basics",
+        "generators:Generator Reactances",
+        "generators:Capability Curve",
+        "generators:Excitation and Reactive Power",
+        "generators:Generator Control Modes",
+        "generators:Fault Current Contribution"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/dg-grid-connection",
+      "label": "How Renewables Connect to the Grid",
+      "track": "power-system-fundamentals",
+      "section": "distributed-generation",
+      "sectionTitle": "Distributed Generation",
+      "conceptKeys": [
+        "dg-grid-connection:Solar PV Connection",
+        "dg-grid-connection:Wind Turbine Connection",
+        "dg-grid-connection:Connection Voltage Selection",
+        "dg-grid-connection:Inverter-Based Resources (IBR)",
+        "dg-grid-connection:Connection Equipment"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/uk-grid-codes",
+      "label": "UK Grid Code Compliance (G99/G100)",
+      "track": "power-system-fundamentals",
+      "section": "distributed-generation",
+      "sectionTitle": "Distributed Generation",
+      "conceptKeys": [
+        "uk-grid-codes:G99 Overview",
+        "uk-grid-codes:Generator Classification",
+        "uk-grid-codes:Key Technical Requirements",
+        "uk-grid-codes:G100 - Export Limiting",
+        "uk-grid-codes:Connection Process"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/voltage-rise",
+      "label": "Voltage Rise from Embedded Generation",
+      "track": "power-system-fundamentals",
+      "section": "distributed-generation",
+      "sectionTitle": "Distributed Generation",
+      "conceptKeys": [
+        "voltage-rise:The Voltage Rise Problem",
+        "voltage-rise:Voltage Rise Formula",
+        "voltage-rise:R/X Ratio Effect",
+        "voltage-rise:UK Voltage Limits",
+        "voltage-rise:Mitigation Strategies"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/power-system-anti-islanding",
+      "label": "Anti-Islanding Protection",
+      "track": "power-system-fundamentals",
+      "section": "distributed-generation",
+      "sectionTitle": "Distributed Generation",
+      "conceptKeys": [
+        "power-system-anti-islanding:What is Islanding?",
+        "power-system-anti-islanding:Islanding Hazards",
+        "power-system-anti-islanding:Passive Detection Methods",
+        "power-system-anti-islanding:Active Detection Methods",
+        "power-system-anti-islanding:UK G99 Requirements",
+        "power-system-anti-islanding:Interface Protection Panel"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/uk-network-structure",
+      "label": "UK Network Structure",
+      "track": "power-system-fundamentals",
+      "section": "uk-power-system",
+      "sectionTitle": "UK Power System",
+      "conceptKeys": [
+        "uk-network-structure:GB System Overview",
+        "uk-network-structure:National Energy System Operator (NESO)",
+        "uk-network-structure:Transmission Owners (TOs)",
+        "uk-network-structure:Distribution Network Operators (DNOs)",
+        "uk-network-structure:Regulatory Framework"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/uk-voltage-levels",
+      "label": "UK Voltage Levels",
+      "track": "power-system-fundamentals",
+      "section": "uk-power-system",
+      "sectionTitle": "UK Power System",
+      "conceptKeys": [
+        "uk-voltage-levels:Transmission Voltages",
+        "uk-voltage-levels:Distribution Voltages",
+        "uk-voltage-levels:Interface Points",
+        "uk-voltage-levels:Substation Diagram",
+        "uk-voltage-levels:Nominal vs Declared Voltage"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/uk-standards",
+      "label": "UK Standards and Engineering Recommendations",
+      "track": "power-system-fundamentals",
+      "section": "uk-power-system",
+      "sectionTitle": "UK Power System",
+      "conceptKeys": [
+        "uk-standards:Engineering Recommendations Overview",
+        "uk-standards:G99 - Generator Connections",
+        "uk-standards:G100 - Export Limiting",
+        "uk-standards:P28 - Voltage Fluctuations",
+        "uk-standards:P29 - Voltage Unbalance",
+        "uk-standards:G5 - Harmonics",
+        "uk-standards:Other Key Standards"
+      ]
+    },
+    {
+      "id": "power-system-fundamentals/uk-system-operation",
+      "label": "UK System Operation Basics",
+      "track": "power-system-fundamentals",
+      "section": "uk-power-system",
+      "sectionTitle": "UK Power System",
+      "conceptKeys": [
+        "uk-system-operation:Frequency Control",
+        "uk-system-operation:Balancing Mechanism",
+        "uk-system-operation:Constraint Management",
+        "uk-system-operation:Demand Forecasting",
+        "uk-system-operation:Future Challenges"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "power-system-fundamentals/per-unit-system",
+      "target": "advanced-power-system-analysis/iec-60909-methodology"
+    },
+    {
+      "source": "power-system-fundamentals/why-fault-analysis",
+      "target": "advanced-power-system-analysis/iec-60909-methodology"
+    },
+    {
+      "source": "advanced-power-system-analysis/iec-60909-methodology",
+      "target": "advanced-power-system-analysis/asymmetrical-faults"
+    },
+    {
+      "source": "advanced-power-system-analysis/iec-60909-methodology",
+      "target": "advanced-power-system-analysis/arc-flash-fundamentals"
+    },
+    {
+      "source": "power-system-fundamentals/why-fault-analysis",
+      "target": "advanced-power-system-analysis/arc-flash-fundamentals"
+    },
+    {
+      "source": "advanced-power-system-analysis/arc-flash-fundamentals",
+      "target": "advanced-power-system-analysis/ppe-and-boundaries"
+    },
+    {
+      "source": "power-system-fundamentals/protection-coordination",
+      "target": "advanced-power-system-analysis/tcc-and-grading"
+    },
+    {
+      "source": "power-system-fundamentals/time-current-curves",
+      "target": "advanced-power-system-analysis/tcc-and-grading"
+    },
+    {
+      "source": "power-system-fundamentals/protection-relays",
+      "target": "advanced-power-system-analysis/differential-and-distance"
+    },
+    {
+      "source": "power-system-fundamentals/protection-zones",
+      "target": "advanced-power-system-analysis/differential-and-distance"
+    },
+    {
+      "source": "advanced-power-system-analysis/tcc-and-grading",
+      "target": "advanced-power-system-analysis/differential-and-distance"
+    },
+    {
+      "source": "power-system-fundamentals/generators",
+      "target": "advanced-power-system-analysis/swing-equation-and-eac"
+    },
+    {
+      "source": "power-system-fundamentals/generators",
+      "target": "advanced-power-system-analysis/swing-equation-and-eac"
+    },
+    {
+      "source": "power-system-fundamentals/generators",
+      "target": "advanced-power-system-analysis/excitation-and-pss"
+    },
+    {
+      "source": "advanced-power-system-analysis/swing-equation-and-eac",
+      "target": "advanced-power-system-analysis/excitation-and-pss"
+    },
+    {
+      "source": "power-system-fundamentals/generators",
+      "target": "advanced-power-system-analysis/voltage-dip-analysis"
+    },
+    {
+      "source": "advanced-power-system-analysis/voltage-dip-analysis",
+      "target": "advanced-power-system-analysis/reduced-voltage-starting"
+    },
+    {
+      "source": "advanced-power-system-analysis/harmonic-sources-and-effects",
+      "target": "advanced-power-system-analysis/resonance-and-mitigation"
+    },
+    {
+      "source": "advanced-power-system-analysis/n1-security-criteria",
+      "target": "advanced-power-system-analysis/limits-and-corrective-actions"
+    },
+    {
+      "source": "advanced-power-system-analysis/n1-security-criteria",
+      "target": "advanced-power-system-analysis/commercial-software-apis"
+    },
+    {
+      "source": "advanced-power-system-analysis/commercial-software-apis",
+      "target": "advanced-power-system-analysis/automation-workflows"
+    },
+    {
+      "source": "fundamentals/inductors",
+      "target": "advanced/dc-dc-converters"
+    },
+    {
+      "source": "fundamentals/diodes",
+      "target": "advanced/dc-dc-converters"
+    },
+    {
+      "source": "core/transistors",
+      "target": "advanced/dc-dc-converters"
+    },
+    {
+      "source": "advanced/dc-dc-converters",
+      "target": "advanced/inverters"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "advanced/inverters"
+    },
+    {
+      "source": "core/transistors",
+      "target": "advanced/power-devices"
+    },
+    {
+      "source": "advanced/dc-dc-converters",
+      "target": "advanced/power-devices"
+    },
+    {
+      "source": "core/laplace-z-transform",
+      "target": "advanced/feedback-control"
+    },
+    {
+      "source": "core/signal-basics",
+      "target": "advanced/feedback-control"
+    },
+    {
+      "source": "advanced/feedback-control",
+      "target": "advanced/pid-control"
+    },
+    {
+      "source": "advanced/pid-control",
+      "target": "advanced/stability-analysis"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "advanced/transmission-lines"
+    },
+    {
+      "source": "advanced/transmission-lines",
+      "target": "advanced/smith-chart"
+    },
+    {
+      "source": "advanced/transmission-lines",
+      "target": "advanced/antennas"
+    },
+    {
+      "source": "fundamentals/maxwell-equations",
+      "target": "advanced/antennas"
+    },
+    {
+      "source": "core/fourier-analysis",
+      "target": "advanced/modulation"
+    },
+    {
+      "source": "core/signal-basics",
+      "target": "advanced/modulation"
+    },
+    {
+      "source": "core/boolean-logic-gates",
+      "target": "advanced/channel-coding"
+    },
+    {
+      "source": "advanced/modulation",
+      "target": "advanced/wireless-systems"
+    },
+    {
+      "source": "advanced/antennas",
+      "target": "advanced/wireless-systems"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "advanced/power-generation"
+    },
+    {
+      "source": "fundamentals/magnetic-fields",
+      "target": "advanced/power-generation"
+    },
+    {
+      "source": "advanced/power-generation",
+      "target": "advanced/power-transmission"
+    },
+    {
+      "source": "fundamentals/inductors",
+      "target": "advanced/power-transmission"
+    },
+    {
+      "source": "advanced/power-transmission",
+      "target": "advanced/power-quality"
+    },
+    {
+      "source": "fundamentals/dc-circuits",
+      "target": "core/transistors"
+    },
+    {
+      "source": "fundamentals/diodes",
+      "target": "core/transistors"
+    },
+    {
+      "source": "fundamentals/dc-circuits",
+      "target": "core/op-amps"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "core/op-amps"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "core/analog-filters"
+    },
+    {
+      "source": "core/op-amps",
+      "target": "core/analog-filters"
+    },
+    {
+      "source": "fundamentals/algebra-trig",
+      "target": "core/boolean-logic-gates"
+    },
+    {
+      "source": "core/boolean-logic-gates",
+      "target": "core/combinational-circuits"
+    },
+    {
+      "source": "core/combinational-circuits",
+      "target": "core/sequential-circuits"
+    },
+    {
+      "source": "fundamentals/calculus",
+      "target": "core/signal-basics"
+    },
+    {
+      "source": "core/signal-basics",
+      "target": "core/fourier-analysis"
+    },
+    {
+      "source": "fundamentals/calculus",
+      "target": "core/fourier-analysis"
+    },
+    {
+      "source": "core/fourier-analysis",
+      "target": "core/laplace-z-transform"
+    },
+    {
+      "source": "core/boolean-logic-gates",
+      "target": "core/mcu-basics"
+    },
+    {
+      "source": "core/mcu-basics",
+      "target": "core/mcu-peripherals"
+    },
+    {
+      "source": "core/mcu-basics",
+      "target": "core/embedded-c"
+    },
+    {
+      "source": "fundamentals/dc-circuits",
+      "target": "core/pcb-fundamentals"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "distributed-generation/lv-systems"
+    },
+    {
+      "source": "advanced/inverters",
+      "target": "distributed-generation/grid-tied-inverters"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "distributed-generation/dg-power-quality"
+    },
+    {
+      "source": "distributed-generation/grid-tied-inverters",
+      "target": "distributed-generation/export-limiting"
+    },
+    {
+      "source": "distributed-generation/grid-tied-inverters",
+      "target": "distributed-generation/anti-islanding"
+    },
+    {
+      "source": "distributed-generation/anti-islanding",
+      "target": "distributed-generation/standards-regulations"
+    },
+    {
+      "source": "fundamentals/dc-circuits",
+      "target": "distributed-generation/earthing-safety"
+    },
+    {
+      "source": "distributed-generation/domestic-generation-overview",
+      "target": "distributed-generation/system-sizing"
+    },
+    {
+      "source": "distributed-generation/lv-systems",
+      "target": "distributed-generation/system-sizing"
+    },
+    {
+      "source": "distributed-generation/system-sizing",
+      "target": "distributed-generation/metering-monitoring"
+    },
+    {
+      "source": "fundamentals/algebra-trig",
+      "target": "fundamentals/calculus"
+    },
+    {
+      "source": "fundamentals/algebra-trig",
+      "target": "fundamentals/linear-algebra"
+    },
+    {
+      "source": "fundamentals/calculus",
+      "target": "fundamentals/linear-algebra"
+    },
+    {
+      "source": "fundamentals/algebra-trig",
+      "target": "fundamentals/dc-circuits"
+    },
+    {
+      "source": "fundamentals/dc-circuits",
+      "target": "fundamentals/ac-circuits"
+    },
+    {
+      "source": "fundamentals/calculus",
+      "target": "fundamentals/ac-circuits"
+    },
+    {
+      "source": "fundamentals/calculus",
+      "target": "fundamentals/electric-fields"
+    },
+    {
+      "source": "fundamentals/electric-fields",
+      "target": "fundamentals/magnetic-fields"
+    },
+    {
+      "source": "fundamentals/calculus",
+      "target": "fundamentals/magnetic-fields"
+    },
+    {
+      "source": "fundamentals/electric-fields",
+      "target": "fundamentals/maxwell-equations"
+    },
+    {
+      "source": "fundamentals/magnetic-fields",
+      "target": "fundamentals/maxwell-equations"
+    },
+    {
+      "source": "fundamentals/dc-circuits",
+      "target": "fundamentals/resistors"
+    },
+    {
+      "source": "fundamentals/dc-circuits",
+      "target": "fundamentals/capacitors"
+    },
+    {
+      "source": "fundamentals/electric-fields",
+      "target": "fundamentals/capacitors"
+    },
+    {
+      "source": "fundamentals/magnetic-fields",
+      "target": "fundamentals/inductors"
+    },
+    {
+      "source": "fundamentals/dc-circuits",
+      "target": "fundamentals/diodes"
+    },
+    {
+      "source": "fundamentals/dc-circuits",
+      "target": "fundamentals/multimeter"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "fundamentals/multimeter"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "fundamentals/oscilloscope"
+    },
+    {
+      "source": "fundamentals/breadboarding",
+      "target": "fundamentals/soldering"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "power-system-fundamentals/busbars-nodes-branches"
+    },
+    {
+      "source": "power-system-fundamentals/busbars-nodes-branches",
+      "target": "power-system-fundamentals/network-topologies"
+    },
+    {
+      "source": "power-system-fundamentals/network-topologies",
+      "target": "power-system-fundamentals/single-line-diagrams"
+    },
+    {
+      "source": "power-system-fundamentals/single-line-diagrams",
+      "target": "power-system-fundamentals/active-reactive-power"
+    },
+    {
+      "source": "fundamentals/ac-circuits",
+      "target": "power-system-fundamentals/active-reactive-power"
+    },
+    {
+      "source": "power-system-fundamentals/active-reactive-power",
+      "target": "power-system-fundamentals/power-factor"
+    },
+    {
+      "source": "power-system-fundamentals/power-factor",
+      "target": "power-system-fundamentals/voltage-levels"
+    },
+    {
+      "source": "power-system-fundamentals/voltage-levels",
+      "target": "power-system-fundamentals/per-unit-system"
+    },
+    {
+      "source": "power-system-fundamentals/per-unit-system",
+      "target": "power-system-fundamentals/load-flow-fundamentals"
+    },
+    {
+      "source": "power-system-fundamentals/load-flow-fundamentals",
+      "target": "power-system-fundamentals/load-flow-methods"
+    },
+    {
+      "source": "power-system-fundamentals/load-flow-methods",
+      "target": "power-system-fundamentals/interpreting-load-flow"
+    },
+    {
+      "source": "power-system-fundamentals/interpreting-load-flow",
+      "target": "power-system-fundamentals/fault-types"
+    },
+    {
+      "source": "power-system-fundamentals/fault-types",
+      "target": "power-system-fundamentals/symmetrical-components"
+    },
+    {
+      "source": "power-system-fundamentals/symmetrical-components",
+      "target": "power-system-fundamentals/fault-calculations"
+    },
+    {
+      "source": "power-system-fundamentals/fault-calculations",
+      "target": "power-system-fundamentals/why-fault-analysis"
+    },
+    {
+      "source": "power-system-fundamentals/why-fault-analysis",
+      "target": "power-system-fundamentals/protection-principles"
+    },
+    {
+      "source": "power-system-fundamentals/protection-principles",
+      "target": "power-system-fundamentals/protection-relays"
+    },
+    {
+      "source": "power-system-fundamentals/protection-relays",
+      "target": "power-system-fundamentals/protection-coordination"
+    },
+    {
+      "source": "power-system-fundamentals/protection-coordination",
+      "target": "power-system-fundamentals/time-current-curves"
+    },
+    {
+      "source": "power-system-fundamentals/time-current-curves",
+      "target": "power-system-fundamentals/protection-zones"
+    },
+    {
+      "source": "power-system-fundamentals/protection-zones",
+      "target": "power-system-fundamentals/transformers"
+    },
+    {
+      "source": "power-system-fundamentals/transformers",
+      "target": "power-system-fundamentals/cables"
+    },
+    {
+      "source": "power-system-fundamentals/cables",
+      "target": "power-system-fundamentals/overhead-lines"
+    },
+    {
+      "source": "power-system-fundamentals/overhead-lines",
+      "target": "power-system-fundamentals/generators"
+    },
+    {
+      "source": "power-system-fundamentals/generators",
+      "target": "power-system-fundamentals/dg-grid-connection"
+    },
+    {
+      "source": "power-system-fundamentals/dg-grid-connection",
+      "target": "power-system-fundamentals/uk-grid-codes"
+    },
+    {
+      "source": "power-system-fundamentals/uk-grid-codes",
+      "target": "power-system-fundamentals/voltage-rise"
+    },
+    {
+      "source": "power-system-fundamentals/voltage-rise",
+      "target": "power-system-fundamentals/power-system-anti-islanding"
+    },
+    {
+      "source": "power-system-fundamentals/power-system-anti-islanding",
+      "target": "power-system-fundamentals/uk-network-structure"
+    },
+    {
+      "source": "power-system-fundamentals/uk-network-structure",
+      "target": "power-system-fundamentals/uk-voltage-levels"
+    },
+    {
+      "source": "power-system-fundamentals/uk-voltage-levels",
+      "target": "power-system-fundamentals/uk-standards"
+    },
+    {
+      "source": "power-system-fundamentals/uk-standards",
+      "target": "power-system-fundamentals/uk-system-operation"
+    }
+  ],
+  "tracks": [
+    {
+      "slug": "fundamentals",
+      "title": "Fundamentals",
+      "order": 1
+    },
+    {
+      "slug": "core",
+      "title": "Core Topics",
+      "order": 2
+    },
+    {
+      "slug": "advanced",
+      "title": "Advanced",
+      "order": 3
+    },
+    {
+      "slug": "power-system-fundamentals",
+      "title": "Power Systems Fundamentals",
+      "order": 20
+    },
+    {
+      "slug": "advanced-power-system-analysis",
+      "title": "Advanced Power System Analysis",
+      "order": 25
+    },
+    {
+      "slug": "distributed-generation",
+      "title": "Distributed Generation",
+      "order": 999
+    }
+  ]
+}

@@ -3,19 +3,21 @@
  * Progress filter buttons for filtering tracks by completion state.
  * Works alongside category filters - both must pass for card to show.
  */
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
 ---
 
 <div class="progress-filter" id="progress-filter">
-  <span class="progress-filter__label">Filter by Progress</span>
+  <span class="progress-filter__label">{t('Filter by Progress','按进度筛选')}</span>
   <div class="progress-filter__buttons">
     <button class="progress-btn progress-btn--active" data-progress="all">
-      All
+      {t('All','全部')}
     </button>
     <button class="progress-btn" data-progress="incomplete">
-      Has Incomplete
+      {t('Has Incomplete','有未完成')}
     </button>
     <button class="progress-btn" data-progress="highlighted">
-      Has Highlighted
+      {t('Has Highlighted','有重点标记')}
     </button>
   </div>
 </div>

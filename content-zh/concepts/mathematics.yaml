@@ -1,0 +1,352 @@
+_meta:
+  domain: mathematics
+  description: 数学基础：复数、微积分、线性代数与变换
+concepts:
+  complex-numbers:
+    name: 复数
+    notes: |
+      复数是交流电路分析的基础，使我们能够用单一量同时表示幅值和相位。
+
+      **直角坐标形式**
+
+      $$z = a + jb$$
+
+      其中 $a$ = 实部（Re{z}），$b$ = 虚部（Im{z}），且 $j = \sqrt{-1}$。
+
+      **为什么电气工程使用 'j' 而不是 'i'**：在电气工程中，$i$ 专门用于表示电流。使用 $j$ 可以避免电路方程中的混淆。
+
+      **极坐标形式**
+
+      $$z = r\angle\theta = r(\cos\theta + j\sin\theta)$$
+
+      其中 $r = |z| = \sqrt{a^2 + b^2}$（模值），$\theta = \arctan(b/a)$（幅角）。
+
+      ![复平面上的复数](https://commons.wikimedia.org/wiki/Special:FilePath/Complex_number_illustration.svg)
+
+      **欧拉公式** —— 关键联系：
+
+      $$e^{j\theta} = \cos\theta + j\sin\theta$$
+
+      由此得到指数形式：$z = re^{j\theta}$
+
+      **形式转换**
+
+      *直角坐标 → 极坐标：*
+      $$r = \sqrt{a^2 + b^2}, \quad \theta = \arctan\left(\frac{b}{a}\right)$$
+
+      *极坐标 → 直角坐标：*
+      $$a = r\cos\theta, \quad b = r\sin\theta$$
+
+      **共轭复数**
+
+      $z = a + jb$ 的共轭为 $z^* = a - jb$。主要用途：
+      - 功率计算：复功率 $S = VI^*$
+      - 求模值：$|z|^2 = z \cdot z^*$
+
+      **为什么对交流分析至关重要？**
+
+      正弦信号如 $v(t) = V_m\cos(\omega t + \phi)$ 可以表示为相量：$\mathbf{V} = V_m\angle\phi$。这将微积分转化为代数——微分变为乘以 $j\omega$。
+
+      如需深入学习，请参阅 [Khan Academy：复数](https://www.khanacademy.org/math/algebra-home/alg-complex-numbers)。
+  determinants:
+    name: 行列式
+    notes: |
+      行列式可判断系统是否有唯一解，并支撑克拉默法则。
+
+      **2×2 行列式**
+
+      $$\det\begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc$$
+
+      ![行列式作为平行四边形面积](https://commons.wikimedia.org/wiki/Special:FilePath/Area_parallellogram_as_determinant.svg)
+
+      **3×3 行列式**（按第一行展开）
+
+      $$\det\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix} = a(ei-fh) - b(di-fg) + c(dh-eg)$$
+
+      **克拉默法则**
+
+      对于系统 $\mathbf{A}\mathbf{x} = \mathbf{b}$：
+      $$x_i = \frac{\det(\mathbf{A}_i)}{\det(\mathbf{A})}$$
+
+      其中 $\mathbf{A}_i$ 是将矩阵 $\mathbf{A}$ 的第 $i$ 列替换为 $\mathbf{b}$ 后得到的矩阵。
+
+      **适用场景**：对 2×2 和 3×3 系统较为实用。对于更大规模的系统，应使用高斯消元法或软件。
+
+      **电路解释**：若 $\det(\mathbf{A}) = 0$，则电路方程线性相关——通常表明存在建模错误。
+  differentiation:
+    name: 微分
+    notes: |
+      微分描述各量如何变化——对理解电容和电感的行为至关重要。
+
+      ![切线显示导数即斜率](https://commons.wikimedia.org/wiki/Special:FilePath/Tangent_to_a_curve.svg)
+
+      **基本法则**
+
+      *幂法则：* $\frac{d}{dx}[x^n] = nx^{n-1}$
+
+      *链式法则：* $\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)$
+
+      *乘积法则：* $\frac{d}{dx}[uv] = u\frac{dv}{dx} + v\frac{du}{dx}$
+
+      *指数函数：* $\frac{d}{dx}[e^{ax}] = ae^{ax}$
+
+      *三角函数：*
+      $$\frac{d}{dt}[\sin(\omega t)] = \omega\cos(\omega t)$$
+      $$\frac{d}{dt}[\cos(\omega t)] = -\omega\sin(\omega t)$$
+
+      **电容行为**
+
+      $$\boxed{i = C\frac{dv}{dt}}$$
+
+      流过电容的电流与电压的*变化率*成正比。
+      - 若电压恒定（直流稳态）：$i = 0$——电容相当于**开路**
+      - 电压不能突变（否则需要无穷大电流）
+
+      **电感行为**
+
+      $$\boxed{v = L\frac{di}{dt}}$$
+
+      电感两端的电压与电流的*变化率*成正比。
+      - 若电流恒定（直流稳态）：$v = 0$——电感相当于**短路**
+      - 电流不能突变（否则需要无穷大电压）
+
+      **实用见解**：这些关系解释了为什么电容隔直通交，而电感则相反。
+  eigenvalues:
+    name: 特征值
+    notes: |
+      特征值可预测系统稳定性与自然响应行为。
+
+      **定义**
+
+      对于矩阵 $\mathbf{A}$，特征值 $\lambda$ 与特征向量 $\mathbf{v}$ 满足：
+      $$\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$$
+
+      特征值是*特征方程*的根：
+      $$\det(\mathbf{A} - \lambda\mathbf{I}) = 0$$
+
+      ![特征值方程可视化](https://commons.wikimedia.org/wiki/Special:FilePath/Eigenvalue_equation.svg)
+
+      **稳定性分析**
+
+      对于由 $\frac{d\mathbf{x}}{dt} = \mathbf{A}\mathbf{x}$ 描述的系统：
+
+      | 特征值类型 | 系统行为 |
+      |-----------------|-----------------|
+      | 所有 Re{λ} < 0 | **稳定**（衰减至零） |
+      | 任一 Re{λ} > 0 | **不稳定**（无界增长） |
+      | 纯虚数 | 振荡（临界稳定） |
+
+      **RLC 电路关联**
+
+      对于串联 RLC 电路，特征方程为：
+      $$s^2 + \frac{R}{L}s + \frac{1}{LC} = 0$$
+
+      其根（特征值）决定：
+      - **过阻尼**：两个实负根
+      - **临界阻尼**：一个重实根
+      - **欠阻尼**：共轭复根对（振荡）
+
+      这就是特征值重要的原因——它们告诉你电路将如何自然响应。
+  integration:
+    name: 积分
+    notes: |
+      积分用于计算累积量——电荷、能量和平均值。
+
+      ![积分作为曲线下的面积](https://commons.wikimedia.org/wiki/Special:FilePath/Integral_as_region_under_curve.svg)
+
+      **基本规则**
+
+      *幂法则：* $\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$（当 $n \neq -1$ 时）
+
+      *指数函数：* $\int e^{ax}\,dx = \frac{1}{a}e^{ax} + C$
+
+      *三角函数：*
+      $$\int \sin(\omega t)\,dt = -\frac{1}{\omega}\cos(\omega t) + C$$
+      $$\int \cos(\omega t)\,dt = \frac{1}{\omega}\sin(\omega t) + C$$
+
+      **电容中储存的能量**
+
+      从 $p = vi$ 和 $i = C\frac{dv}{dt}$ 出发：
+
+      $$\boxed{E = \frac{1}{2}CV^2}$$
+
+      能量储存在两极板之间的电场中。
+
+      **电感中储存的能量**
+
+      $$\boxed{E = \frac{1}{2}LI^2}$$
+
+      能量储存在线圈周围的磁场中。
+
+      **由电流求电荷**
+
+      由于 $i = \frac{dq}{dt}$：
+
+      $$\boxed{Q = \int i\,dt}$$
+
+      **周期信号的平均值**
+
+      $$f_{avg} = \frac{1}{T}\int_0^T f(t)\,dt$$
+
+      对于正弦波：平均值为零（关于 x 轴对称）。
+      对于 $\sin^2$：平均值为 $\frac{1}{2}$——这就是 $V_{rms} = V_m/\sqrt{2}$ 的原因。
+  matrix-operations:
+    name: 矩阵运算
+    notes: |
+      矩阵为求解多回路电路提供了系统化的方法。
+
+      **矩阵加法/减法**
+
+      对应元素相加：
+      $$\begin{bmatrix} a & b \\ c & d \end{bmatrix} + \begin{bmatrix} e & f \\ g & h \end{bmatrix} = \begin{bmatrix} a+e & b+f \\ c+g & d+h \end{bmatrix}$$
+
+      **矩阵乘法**
+
+      对于 $\mathbf{C} = \mathbf{A}\mathbf{B}$，元素 $c_{ij}$ 是 A 的第 $i$ 行与 B 的第 $j$ 列的点积：
+      $$c_{ij} = \sum_{k} a_{ik}b_{kj}$$
+
+      ![矩阵乘法示意图](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram_2.svg)
+
+      **重要**：矩阵乘法*不*满足交换律：一般情况下 $\mathbf{AB} \neq \mathbf{BA}$。
+
+      **2×2 矩阵求逆**
+
+      $$\mathbf{A}^{-1} = \frac{1}{ad-bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$$
+
+      仅当行列式 $(ad-bc) \neq 0$ 时逆矩阵才存在。
+
+      **电路分析应用**
+
+      节点分析或网孔分析会产生形如 $\mathbf{Y}\mathbf{V} = \mathbf{I}$ 的方程组
+
+      解为：$\mathbf{V} = \mathbf{Y}^{-1}\mathbf{I}$
+
+      对于更大的电路，可使用高斯消元法或计算工具。
+  odes:
+    name: 常微分方程
+    notes: |
+      一阶常微分方程用于建模 RC 和 RL 电路的暂态过程。
+
+      **RC 电路（电容充电）**
+
+      应用 KVL：$V_s = RC\frac{dv_C}{dt} + v_C$
+
+      $$\boxed{\frac{dv_C}{dt} + \frac{v_C}{RC} = \frac{V_s}{RC}}$$
+
+      *解（阶跃输入）：*
+      $$v_C(t) = V_s\left(1 - e^{-t/RC}\right)$$
+
+      ![RC 电容电压响应](https://commons.wikimedia.org/wiki/Special:FilePath/Series_RC_capacitor_voltage.svg)
+
+      *时间常数：* $\boxed{\tau = RC}$
+
+      **RL 电路（电感电流）**
+
+      $$\boxed{\frac{di}{dt} + \frac{R}{L}i = \frac{V_s}{L}}$$
+
+      *解（阶跃输入）：*
+      $$i(t) = \frac{V_s}{R}\left(1 - e^{-Rt/L}\right)$$
+
+      *时间常数：* $\boxed{\tau = \frac{L}{R}}$
+
+      **通用解模式**
+
+      对于任意一阶系统：
+      $$x(t) = x_{final} + (x_{initial} - x_{final})e^{-t/\tau}$$
+
+      **5τ 法则**
+
+      | 时间 | 最终值的百分比 |
+      |------|-----------|
+      | 1τ | 63.2% |
+      | 2τ | 86.5% |
+      | 3τ | 95.0% |
+      | **5τ** | **99.3%** |
+
+      经过 **5 个时间常数**后，暂态基本结束。这是估算建立时间的实用法则。
+
+      **为什么重要**：在电路中拨动开关时，任何量都不会瞬间变化。时间常数告诉你电路响应的快慢。
+  trig-identities:
+    name: 三角恒等式
+    notes: |
+      三角恒等式是简化信号分析与功率计算的工具。
+
+      ![带角度的单位圆](https://commons.wikimedia.org/wiki/Special:FilePath/Unit_circle_angles_color.svg)
+
+      **毕达哥拉斯恒等式**
+
+      $$\sin^2\theta + \cos^2\theta = 1$$
+
+      **倍角公式**
+
+      $$\sin(2\theta) = 2\sin\theta\cos\theta$$
+
+      $$\cos(2\theta) = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1$$
+
+      **和差公式**
+
+      $$\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$$
+
+      $$\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$$
+
+      **积化和差（信号混频）**
+
+      $$\cos\alpha\cos\beta = \frac{1}{2}[\cos(\alpha-\beta) + \cos(\alpha+\beta)]$$
+
+      **电子工程应用**
+
+      - **功率计算**：对于 $v(t) = V_m\cos(\omega t)$ 和 $i(t) = I_m\cos(\omega t - \phi)$：
+
+      $$p(t) = \frac{V_m I_m}{2}[\cos\phi + \cos(2\omega t - \phi)]$$
+
+      直流项 $\frac{V_m I_m}{2}\cos\phi$ 为平均功率。
+
+      - **RMS 值**：恒等式 $\cos^2\theta = \frac{1}{2}(1 + \cos 2\theta)$ 解释了为何 $V_{rms} = V_m/\sqrt{2}$。
+
+      - **相移**：$\cos\theta = \sin(\theta + 90°)$ —— 电容电流超前电压 90°。
+  unit-conversions:
+    name: 单位换算
+    notes: |
+      **电子工程中的 SI 词头**
+
+      | 词头 | 符号 | 因数 | 示例 |
+      |--------|--------|--------|---------|
+      | 吉 | G | $10^{9}$ | GHz |
+      | 兆 | M | $10^{6}$ | MHz, MΩ |
+      | 千 | k | $10^{3}$ | kHz, kΩ |
+      | 毫 | m | $10^{-3}$ | mA, mV |
+      | 微 | μ | $10^{-6}$ | μF, μH |
+      | 纳 | n | $10^{-9}$ | nF, ns |
+      | 皮 | p | $10^{-12}$ | pF |
+
+      **分贝 (dB) 计算**
+
+      *功率比：*
+      $$dB = 10\log_{10}\left(\frac{P_2}{P_1}\right)$$
+
+      *电压比（阻抗相等）：*
+      $$dB = 20\log_{10}\left(\frac{V_2}{V_1}\right)$$
+
+      **需记住的关键值：**
+
+      | dB | 功率 | 电压 |
+      |----|-------|---------|
+      | **3 dB** | **2×** | 1.414× |
+      | **6 dB** | 4× | **2×** |
+      | 10 dB | 10× | 3.16× |
+      | 20 dB | 100× | 10× |
+      | -3 dB | 0.5× | 0.707× |
+
+      **关键结论**：+3 dB = 功率翻倍；+6 dB = 电压翻倍
+
+      ![对数刻度](https://commons.wikimedia.org/wiki/Special:FilePath/Logarithmic_scale.svg)
+
+      **参考电平：**
+      - **dBm**：0 dBm = 1 mW（用于 RF）
+      - **dBV**：0 dBV = 1 V
+
+      **频率换算：**
+
+      $$f = \frac{1}{T}, \quad \omega = 2\pi f \text{ (rad/s)}$$
+
+      快速参考：60 Hz → $\omega$ = 377 rad/s（市电频率）

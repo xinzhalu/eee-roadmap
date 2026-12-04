@@ -1,0 +1,53 @@
+meta:
+  title: 我的学习路径标题
+  description: 本学习路径内容简介。
+  icon: grid-3x3
+  featured: false
+  category: uncategorized
+  order: 10
+sections:
+- id: section-id
+  title: 章节标题
+  items:
+  - id: topic-id
+    title: 主题标题
+    description: 清晰、简洁地说明本主题涵盖的内容及其重要性。对于应作为单个段落连贯呈现的多行文本，使用 >-。
+    prerequisites:
+    - other-track/topic-id/Display Name
+    - Basic algebra
+    outcomes:
+    - 完成本主题后学习者能够做什么
+    - 另一个可衡量的学习成果
+    concepts:
+    - ref: ohms-law
+    - ref: power-factor
+      override:
+        context_note: |
+          附加在库笔记之后的学习路径特定上下文。
+    - name: 概念名称
+      notes: |
+        包含 **粗体** 和 *斜体* 的 Markdown 内容。
+
+        LaTeX 行内公式：$V = IR$
+
+        LaTeX 块级公式（前后需留空行）：
+
+        $$P = \frac{V^2}{R}$$
+    - name: 另一个概念
+    resources:
+    - label: 资源名称
+      url: https://example.com
+    optional: false
+  - id: minimal-topic
+    title: 最小主题
+    description: 仅包含必填字段的示例。
+    concepts:
+    - ref: some-library-concept
+- id: another-section
+  title: 另一个章节
+  items:
+  - id: section-two-topic
+    title: 第二节主题
+    description: 主题按章节分组以便组织。
+    concepts:
+    - name: 示例概念

@@ -1,0 +1,1207 @@
+_meta:
+  domain: digital-electronics
+  description: 逻辑电路、数字设计与微处理器基础
+concepts:
+  adc-dac:
+    name: ADC/DAC
+    notes: |
+      ## 模数转换
+
+      MCU 工作在数字域，但现实世界是模拟的。ADC 弥合了这一差距，将连续电压转换为离散数值。
+
+      ![SAR ADC 框图](https://upload.wikimedia.org/wikipedia/commons/6/61/Sar_adc.svg)
+
+      ### SAR ADC（逐次逼近寄存器）
+
+      MCU 中最常见的类型。使用二分查找算法：
+
+      ![SAR ADC 过程](https://upload.wikimedia.org/wikipedia/commons/4/45/Successive-approximation_ADC_example_Setup.svg)
+
+      1. 将输入与 DAC 输出进行比较（从半量程开始）
+      2. 如果输入 > DAC：保持 MSB = 1，否则 MSB = 0
+      3. 转到下一位，重复
+      4. n 位之后，转换完成
+
+      转换时间：n 位分辨率需要 n 个时钟周期。
+
+      ### 分辨率
+
+      $$\text{LSB} = \frac{V_{ref}}{2^n}$$
+
+      | 分辨率 | 量化级数 | LSB（5V 参考） |
+      |------------|--------|--------------|
+      | 8 位 | 256 | 19.5 mV |
+      | 10 位 | 1024 | 4.88 mV |
+      | 12 位 | 4096 | 1.22 mV |
+
+      ### 关键规格
+
+      - **INL/DNL**：线性误差（以 LSB 计）
+      - **SNR**：信噪比
+      - **采样率**：每秒转换次数
+
+      $$SNR_{max} = 6.02n + 1.76 \text{ dB}$$
+
+      ### Arduino ADC
+      ```c
+      int value = analogRead(A0);  // 0-1023（10 位）
+      float voltage = value * (5.0 / 1023.0);
+      ```
+
+      默认：10 位，转换时间约 100 µs，单端输入。
+
+      ### DAC（数模转换）
+
+      并非所有 MCU 都具备 DAC。替代方案：
+      - **PWM + 滤波器**：简单，适用于音频/电机控制
+      - **外部 DAC**：更高精度（MCP4725 等）
+  adders:
+    name: 加法器
+    notes: |
+      二进制加法器是算术逻辑单元的基础。
+      它们由简单门电路构建而成，完成我们习以为常的加法运算。
+
+      **半加器：**
+      将两个 1 位数字相加，产生和与进位。
+
+      $$Sum = A \oplus B$$
+      $$Carry = A \cdot B$$
+
+      ![半加器电路](https://upload.wikimedia.org/wikipedia/commons/d/d9/Half-adder.svg)
+
+      **全加器：**
+      将三个 1 位数字（A、B 和进位输入）相加。
+
+      $$Sum = A \oplus B \oplus C_{in}$$
+      $$C_{out} = AB + C_{in}(A \oplus B)$$
+
+      ![全加器逻辑图](https://upload.wikimedia.org/wikipedia/commons/6/69/Full-adder_logic_diagram.svg)
+
+      **行波进位加法器：**
+      将全加器级联起来——进位从最低有效位（LSB）逐级传播到最高有效位（MSB）。
+
+      ![行波进位加法器](https://upload.wikimedia.org/wikipedia/commons/5/5d/Full_Adder_Modules.svg)
+
+      **传播延迟问题：**
+      对于 n 位加法，最坏情况为 n ×（全加器延迟）。
+      32 位行波进位加法器速度很慢！
+
+      ![全加器传播延迟](https://upload.wikimedia.org/wikipedia/commons/d/d5/Full-Adder_Propagation_Delay.svg)
+
+      **更快的加法器：**
+      - **超前进位（CLA）：** 使用生成（$G = AB$）和传播（$P = A \oplus B$）信号并行计算进位
+      - **进位选择：** 计算两种可能结果，在进位到达时选择
+      - **进位跳跃：** 跳过可传播的块
+
+      **减法：**
+      使用补码：$A - B = A + \bar{B} + 1$
+      对 B 取反，将进位输入置 1。
+  architecture:
+    name: 架构
+    notes: |
+      ## 微控制器架构
+
+      微控制器（MCU）将处理器内核、存储器和外设集成在单芯片上——一个微型完整计算机系统。
+
+      ### 冯·诺依曼架构与哈佛架构
+
+      ![冯·诺依曼架构](https://upload.wikimedia.org/wikipedia/commons/e/e5/Von_Neumann_Architecture.svg)
+
+      **冯·诺依曼架构** 对指令和数据使用单一总线：
+      - 设计更简单，连接更少
+      - 潜在瓶颈（访问数据时无法取指令）
+      - 用于：x86 处理器、部分 ARM 内核
+
+      ![哈佛架构](https://upload.wikimedia.org/wikipedia/commons/3/3f/Harvard_architecture.svg)
+
+      **哈佛架构** 将指令总线和数据总线分离：
+      - 可同时取指令和访问数据
+      - 嵌入式应用性能更高
+      - 用于：AVR（Arduino）、PIC、大多数 ARM Cortex-M
+
+      ### 核心组件
+
+      ![8051 框图](https://upload.wikimedia.org/wikipedia/commons/7/79/Microcontroller_8051.gif)
+
+      | 组件 | 功能 |
+      |-----------|----------|
+      | CPU | 执行指令（ALU、寄存器、控制单元） |
+      | Flash | 程序存储器（非易失性，存储代码） |
+      | SRAM | 数据存储器（易失性，变量、栈） |
+      | 外设 | I/O 端口、定时器、ADC、通信接口 |
+      | 时钟 | 系统定时（内部 RC 或外部晶体） |
+
+      ### 字长
+
+      - **8 位**：AVR、PIC、8051——简单、低功耗、低成本
+      - **16 位**：MSP430——超低功耗应用
+      - **32 位**：ARM Cortex-M——高性能、复杂应用
+
+      字长影响寄存器宽度、地址空间和算术效率。
+      8 位 MCU 通过多条操作处理 32 位数学运算。
+
+      ### 流水线与执行
+
+      大多数 MCU 使用流水线提高效率：
+
+      $$\text{Throughput} = \frac{\text{Instructions}}{\text{Clock cycles}}$$
+
+      AVR 通过大多数指令的单周期执行达到约 1 MIPS/MHz。
+  bit-manipulation:
+    name: 位操作
+    notes: |
+      ## 位操作
+
+      嵌入式系统存在于位级别。每个寄存器、每个标志、每个硬件配置都通过位来控制。
+
+      ### 按位运算符
+
+      | 运算符 | 符号 | 操作 |
+      |----------|--------|-----------|
+      | AND | & | 掩码位 |
+      | OR | \| | 置位 |
+      | XOR | ^ | 翻转位 |
+      | NOT | ~ | 反转所有位 |
+      | 左移 | << | 乘以 2^n |
+      | 右移 | >> | 除以 2^n |
+
+      ### 常用宏
+      ```c
+      #define BIT_SET(reg, bit)     ((reg) |= (1 << (bit)))
+      #define BIT_CLEAR(reg, bit)   ((reg) &= ~(1 << (bit)))
+      #define BIT_TOGGLE(reg, bit)  ((reg) ^= (1 << (bit)))
+      #define BIT_CHECK(reg, bit)   ((reg) & (1 << (bit)))
+      ```
+
+      ### 示例
+      ```c
+      // 置位第 5 位
+      PORTB |= (1 << 5);       // PORTB = PORTB | 0b00100000
+
+      // 清除第 3 位
+      PORTB &= ~(1 << 3);      // PORTB = PORTB & 0b11110111
+
+      // 翻转第 0 位
+      PORTB ^= (1 << 0);       // 翻转状态
+
+      // 检查第 2 位是否置位
+      if (PINB & (1 << 2)) { /* 该位为 1 */ }
+
+      // 置位多个位
+      PORTB |= (1 << 5) | (1 << 3);  // 置位第 5 位和第 3 位
+
+      // 清除多个位
+      PORTB &= ~((1 << 5) | (1 << 3));
+      ```
+
+      ### 位域（替代方案）
+      ```c
+      struct {
+          uint8_t enable : 1;
+          uint8_t mode   : 2;
+          uint8_t speed  : 3;
+          uint8_t reserved : 2;
+        } config;
+
+      config.enable = 1;
+      config.mode = 2;
+      ```
+
+      注意：位域的排列顺序取决于编译器。请谨慎使用。
+  clock:
+    name: 时钟
+    notes: |
+      ## 时钟系统
+
+      时钟是 MCU 的心跳——每一个操作都与它同步。
+      对于时序敏感的应用，理解时钟配置至关重要。
+
+      ### 时钟源
+
+      | 时钟源 | 精度 | 启动时间 | 功耗 |
+      |--------|----------|---------|-------|
+      | 内部 RC | ±1-10% | 快（约 µs） | 最低 |
+      | 外部晶振 | ±20-50 ppm | 慢（约 ms） | 中等 |
+      | 外部振荡器 | 最佳 | 快 | 最高 |
+      | PLL（倍频） | 不定 | 中等 | 高 |
+
+      ### 时钟树
+
+      系统时钟通过分频器为各子系统提供时钟：
+      ![时钟树示例](https://upload.wikimedia.org/wikipedia/commons/2/2e/Clock_tree_MCU.svg)
+
+      ```plaintext
+      主时钟 → CPU 时钟
+             → 外设时钟（可能经过分频）
+             → 定时器时钟
+             → ADC 时钟
+      ```
+
+      ### 预分频器
+
+      预分频器对时钟进行分频，以供给较慢的外设：
+
+      $$f_{peripheral} = \frac{f_{system}}{2^n}$$
+
+      常见预分频值：1、2、4、8、16、32、64、128、256
+
+      ### 功耗与性能
+
+      时钟频率直接影响功耗：
+
+      $$P \propto f \cdot V^2$$
+
+      频率越低 = 功耗越低，但执行速度越慢。
+      许多 MCU 支持动态频率调节。
+
+      ### Arduino 默认时钟
+
+      | 开发板 | MCU | 时钟 |
+      |-------|-----|-------|
+      | Uno | ATmega328P | 16 MHz（外部） |
+      | Nano | ATmega328P | 16 MHz（外部） |
+      | Pro Mini 3.3V | ATmega328P | 8 MHz（内部） |
+  counters:
+    name: 计数器
+    notes: |
+      计数器按一系列状态依次跳转，通常以二进制向上或向下计数。
+
+      **异步（行波）计数器：**
+      每个触发器都由前一级的输出提供时钟。
+      结构简单但速度慢——延迟会逐级累积。
+
+      **同步计数器：**
+      所有触发器共用同一个时钟。速度更快、更可靠。
+
+      ![同步加计数器](https://upload.wikimedia.org/wikipedia/commons/8/86/3_bit_up_synchronous_counter.svg)
+
+      **二进制加计数器设计：**
+      - LSB（Q₀）每个时钟翻转一次
+      - 当 Q₀=1 时 Q₁ 翻转
+      - 当 Q₁Q₀=11 时 Q₂ 翻转
+      - 规律：当所有低位均为 1 时，Qₙ 翻转
+
+      **模 N 计数器：**
+      从 0 计数到 N-1，然后回绕。模 10 计数器计 0-9。
+      用附加逻辑检测 N 并复位。
+
+      ![同步减计数器](https://upload.wikimedia.org/wikipedia/commons/9/91/3_bit_down_synchronous_counter.svg)
+
+      **加/减计数器：**
+      方向控制输入选择计数方向。
+      这会改变反馈逻辑。
+
+      **计数器 IC：**
+      - 74HC161：4 位同步二进制
+      - 74HC190：十进制加/减
+      - 74HC4520：双 4 位二进制
+
+      **应用：**
+      - 分频
+      - 事件计数
+      - 定时器/PWM 生成
+      - 存储器地址生成
+  de-morgans-theorem:
+    name: 德摩根定理
+    notes: |
+      德摩根定理可用于在 AND/OR 运算之间进行转换，并将反相推入表达式中。对于 NAND/NOR 实现至关重要。
+
+      **两个定理：**
+
+      $$\overline{A + B} = \bar{A} \cdot \bar{B}$$
+
+      $$\overline{A \cdot B} = \bar{A} + \bar{B}$$
+
+      用文字表述：
+      - NOT(OR) = 各 NOT 的 AND → “拆横线，改符号”
+      - NOT(AND) = 各 NOT 的 OR
+
+      ![德摩根门等效图](https://upload.wikimedia.org/wikipedia/commons/e/e1/DeMorgan_Logic_Circuit_diagram_DIN.svg)
+
+      **气泡推移：**
+      一种使用德摩根定理的图形化技巧：
+      - 将气泡推过门，同时改变 AND↔OR
+      - 门两侧的气泡相互抵消
+
+      **推广形式：**
+
+      $$\overline{A_1 + A_2 + ... + A_n} = \bar{A_1} \cdot \bar{A_2} \cdot ... \cdot \bar{A_n}$$
+
+      $$\overline{A_1 \cdot A_2 \cdot ... \cdot A_n} = \bar{A_1} + \bar{A_2} + ... + \bar{A_n}$$
+
+      **实际应用：**
+      将 SOP 转换为仅使用 NAND 门：
+      1. 从 $F = AB + CD$ 开始
+      2. 双重取反：$F = \overline{\overline{AB + CD}}$
+      3. 应用德摩根定理：$F = \overline{\overline{AB} \cdot \overline{CD}}$
+      4. 结果：NAND 的 NAND！
+  encoders-decoders:
+    name: 编码器/译码器
+    notes: |
+      编码器压缩信息（多输入 → 少输出）。
+      译码器扩展信息（少输入 → 多输出）。
+
+      **二进制编码器（2ⁿ:n）：**
+      将独热输入转换为二进制码。
+      - 8:3 编码器：8 个输入，3 位二进制输出
+      - 同一时刻只应有一个输入有效
+
+      **优先级编码器：**
+      通过编码优先级最高的输入来处理多个同时有效的输入。
+      还会输出一个“有效”信号，表示至少有一个输入有效。
+
+      **二进制译码器（n:2ⁿ）：**
+      根据 n 位输入，仅激活 $2^n$ 个输出中的一个。
+
+      | A₁ | A₀ | Y₃ | Y₂ | Y₁ | Y₀ |
+      |----|----|----|----|----|-----|
+      | 0  | 0  | 0  | 0  | 0  | 1   |
+      | 0  | 1  | 0  | 0  | 1  | 0   |
+      | 1  | 0  | 0  | 1  | 0  | 0   |
+      | 1  | 1  | 1  | 0  | 0  | 0   |
+
+      ![译码器电路](https://upload.wikimedia.org/wikipedia/commons/c/c6/Decoder_Example.svg)
+
+      **七段译码器：**
+      将 4 位 BCD 转换为 7 个输出，用于驱动显示段。
+
+      ![七段数码管显示](https://upload.wikimedia.org/wikipedia/commons/0/02/7_segment_display_labeled.svg)
+
+      **应用：**
+      - 存储器片选（地址译码）
+      - CPU 中的指令译码
+      - 键盘编码
+      - 显示驱动
+  flip-flops:
+    name: 触发器
+    notes: |
+      触发器是存储一位信息的双稳态电路。它们是
+      所有时序逻辑的基本构建模块。
+
+      **SR（置位-复位）触发器：**
+      最简单的存储元件，但存在禁止状态。
+
+      | S | R | Q⁺ | 动作 |
+      |---|---|----|--------|
+      | 0 | 0 | Q  | 保持 |
+      | 0 | 1 | 0  | 复位 |
+      | 1 | 0 | 1  | 置位 |
+      | 1 | 1 | ?  | **禁止** |
+
+      ![使用 NOR 门的 SR 触发器](https://upload.wikimedia.org/wikipedia/commons/c/c6/RS_Flip-flop_%28NOR%29.svg)
+
+      **D（数据）触发器：**
+      最常用的类型。在时钟边沿，输出跟随输入。
+
+      $$Q^+ = D$$
+
+      ![D 触发器符号](https://upload.wikimedia.org/wikipedia/commons/8/8c/D-Type_Flip-flop.svg)
+
+      **JK 触发器：**
+      类似 SR，但没有禁止状态。J=K=1 时输出翻转。
+
+      $$Q^+ = J\bar{Q} + \bar{K}Q$$
+
+      | J | K | Q⁺ | 动作 |
+      |---|---|----|--------|
+      | 0 | 0 | Q  | 保持 |
+      | 0 | 1 | 0  | 复位 |
+      | 1 | 0 | 1  | 置位 |
+      | 1 | 1 | Q̄  | 翻转 |
+
+      ![JK 触发器](https://upload.wikimedia.org/wikipedia/commons/1/1c/JK_Flip-flop.svg)
+
+      **T（翻转）触发器：**
+      当 T=1 时，每个时钟都会翻转。非常适合计数器。
+
+      $$Q^+ = T \oplus Q$$
+
+      ![T 触发器](https://upload.wikimedia.org/wikipedia/commons/e/e2/T-Type_Flip-flop.svg)
+
+      **边沿触发：**
+      现代触发器是边沿触发的（上升沿或下降沿），
+      而不是电平触发的。这避免了透明性问题。
+
+      **时序参数：**
+      - **建立时间（$t_{su}$）：** 数据必须在时钟边沿之前保持稳定
+      - **保持时间（$t_h$）：** 数据必须在时钟边沿之后保持稳定
+      - **传播延迟（$t_{pd}$）：** 从时钟边沿到输出变化
+  gpio:
+    name: GPIO
+    notes: |
+      ## 通用输入/输出（GPIO）
+
+      GPIO 引脚是 MCU 与外部世界之间的基础接口。
+      每个引脚都可配置为输入（读取传感器、按键）或输出
+      （驱动 LED、电机）。
+
+      ### 端口寄存器（AVR 示例）
+
+      ![端口寄存器结构](https://upload.wikimedia.org/wikipedia/commons/d/d6/MFrey_Port_1_MCS-51.svg)
+
+      每个 I/O 端口通常有三个寄存器：
+
+      | 寄存器 | 功能 |
+      |----------|----------|
+      | DDRx | 数据方向（0 = 输入，1 = 输出） |
+      | PORTx | 输出数据 / 使能上拉 |
+      | PINx | 读取输入状态 |
+
+      ### 基本配置
+      ```c
+      // 将引脚设置为输出
+      DDRB |= (1 << PB5);    // Arduino Uno 上的引脚 13
+
+      // 输出高电平
+      PORTB |= (1 << PB5);   // LED 点亮
+
+      // 输出低电平
+      PORTB &= ~(1 << PB5);  // LED 熄灭
+
+      // 翻转输出
+      PORTB ^= (1 << PB5);
+
+      // 将引脚设置为带内部上拉的输入
+      DDRD &= ~(1 << PD2);   // 输入
+      PORTD |= (1 << PD2);   // 使能上拉
+
+      // 读取输入
+      if (PIND & (1 << PD2)) {
+          // 引脚为高电平
+      }
+      ```
+
+      ### 输入模式
+
+      - **浮空（Hi-Z）**：电压不确定，易受噪声影响
+      - **上拉**：内部电阻连接到 VCC（约 20-50kΩ）
+      - **下拉**：外部电阻连接到 GND（内部并非总是提供）
+
+      ### 输出模式
+
+      - **推挽**：可拉电流和灌电流
+      - **开漏**：只能灌电流（需要外部上拉）
+
+      ### 电流限制
+
+      $$I_{max} \approx 20-40\text{ mA per pin}$$
+      $$I_{total} \approx 100-200\text{ mA per port}$$
+
+      超出限制会损坏 MCU。大电流负载请使用晶体管或驱动器。
+  i2c:
+    name: I2C
+    notes: |
+      ## I2C（集成电路间总线）
+
+      I2C 仅用两根导线即可连接多个器件。每个器件都有唯一地址。
+      非常适合传感器、EEPROM、RTC 等不需要高速的场合。
+
+      ![I2C 总线](https://upload.wikimedia.org/wikipedia/commons/3/3e/I2C.svg)
+
+      ### 信号线
+
+      | 线 | 功能 |
+      |------|----------|
+      | SDA | 串行数据（双向） |
+      | SCL | 串行时钟（由主机驱动） |
+
+      两根线均为**开漏**结构，需接上拉电阻（典型值 4.7kΩ）。
+
+      ### 寻址
+
+      7 位地址 = 最多 128 个器件（部分地址保留）。
+      START 之后的第一个字节：`[7 位地址][R/W 位]`
+
+      - R/W = 0：主机向从机写
+      - R/W = 1：主机从从机读
+
+      ![I2C 数据传输](https://upload.wikimedia.org/wikipedia/commons/3/3b/I2C_data_transfer.svg)
+
+      ### 速度模式
+
+      | 模式 | 速度 | 应用场景 |
+      |------|-------|----------|
+      | 标准 | 100 kHz | 通用 |
+      | 快速 | 400 kHz | 大多数传感器 |
+      | 快速+ | 1 MHz | 更高带宽 |
+      | 高速 | 3.4 MHz | 少见，专用场合 |
+
+      ### 协议时序
+
+      1. **START**：SCL 为高时 SDA 拉低
+      2. **地址 + R/W**：8 位，从机以 ACK 应答
+      3. **数据**：每次 8 位，每字节后跟 ACK
+      4. **STOP**：SCL 为高时 SDA 拉高
+
+      ![I2C 起始条件](https://upload.wikimedia.org/wikipedia/commons/4/48/I2C_START.svg)
+
+      ### Arduino 示例
+      ```c
+      #include <Wire.h>
+      Wire.begin();
+      Wire.beginTransmission(0x48);  // 地址
+      Wire.write(0x00);              // 寄存器
+      Wire.endTransmission();
+      Wire.requestFrom(0x48, 2);     // 读取 2 字节
+      int value = Wire.read() << 8 | Wire.read();
+      ```
+
+      参见 [SparkFun I2C 教程](https://learn.sparkfun.com/tutorials/i2c/all)。
+  interrupts:
+    name: 中断
+    notes: |
+      ## 中断
+
+      中断允许硬件事件抢占正常代码执行。
+      对于响应迅速、高效的嵌入式系统至关重要。
+
+      ### 为什么需要中断？
+
+      **轮询**（反复检查）：
+      ```c
+      while (1) {
+          if (button_pressed()) handle_button();
+          if (serial_available()) handle_serial();
+          // 浪费 CPU 时间等待
+        }
+      ```
+
+      **中断**（事件驱动）：
+      ```c
+      ISR(INT0_vect) { handle_button(); }
+      ISR(USART_RX_vect) { handle_serial(); }
+      // 主循环执行有用的工作
+      ```
+
+      ### 中断向量表
+
+      ![中断向量表](https://upload.wikimedia.org/wikipedia/commons/6/67/X86_Interrupt_Vector_Table.svg)
+
+      每个中断源都有一个固定地址（向量），其中包含跳转到其处理程序（ISR——中断服务例程）的指令。
+
+      ### 中断类型
+
+      | 类型 | 来源 | 示例 |
+      |------|--------|---------|
+      | 外部 | 引脚变化 | 按键按下 |
+      | 定时器 | 计数器溢出/匹配 | 周期性任务 |
+      | 串行 | TX/RX 完成 | UART 数据 |
+      | ADC | 转换完成 | 传感器读数 |
+
+      ### ISR 规则
+
+      1. **保持简短**：进入、置标志、退出
+      2. **禁止阻塞**：不得延时，不得使用 Serial.print
+      3. **volatile 变量**：ISR 与主程序通信所必需
+      4. **原子访问**：读取多字节共享数据时禁用中断
+      ```c
+      volatile uint8_t flag = 0;
+
+      ISR(INT0_vect) {
+          flag = 1;  // 仅设置标志
+      }
+
+      int main() {
+          while (1) {
+              if (flag) {
+                  flag = 0;
+                  handle_event();  // 在 ISR 外处理
+              }
+          }
+      }
+      ```
+
+      ### 使能/禁用
+      ```c
+      sei();  // 使能全局中断
+      cli();  // 禁用全局中断
+
+      // 临界区
+      cli();
+      uint16_t copy = shared_value;  // 原子读取
+      sei();
+      ```
+  k-maps:
+    name: 卡诺图
+    notes: |
+      卡诺图提供了一种用于化简布尔表达式的可视化方法。
+      相邻单元格恰好只有一个变量不同，便于轻松分组。
+
+      **2 变量卡诺图：**
+      ```
+            B=0  B=1
+      A=0 |  0  |  1  |
+      A=1 |  2  |  3  |
+      ```
+
+      **3 变量卡诺图：**
+      ```
+             BC=00  BC=01  BC=11  BC=10
+      A=0  |   0  |   1  |   3  |   2  |
+      A=1  |   4  |   5  |   7  |   6  |
+      ```
+
+      注意格雷码排序：00、01、11、10（只有一位发生变化）。
+
+      ![带分组的卡诺图](https://upload.wikimedia.org/wikipedia/commons/2/2c/Karnaugh_map_KV_Venn_Diagramm.svg)
+
+      **化简规则：**
+      1. 将相邻的 1 按 2 的幂次（1、2、4、8……）分组
+      2. 分组可以跨边缘环绕（该图是一个环面！）
+      3. 使分组尽可能大
+      4. 用最少的分组覆盖所有 1
+      5. 每个分组对应一个乘积项
+
+      **读取分组：**
+      - 在整个分组中保持不变的变量 → 保留在项中
+      - 发生变化的变量 → 从项中消去
+
+      一个包含 $2^k$ 个单元格的分组可消去 $k$ 个变量。
+
+      ![卡诺图环面拓扑](https://upload.wikimedia.org/wikipedia/commons/f/fb/Karnaugh_map_torus.svg)
+
+      **无关项（X）：**
+      可按 0 或 1 处理——选择能得到更大分组的方式。
+      在 BCD 电路中很常见，其中编码 10-15 未使用。
+  memory-map:
+    name: 内存映射
+    notes: |
+      ## 存储器组织
+
+      MCU 将存储器划分为具有不同特性和访问方式的不同区域。
+
+      ![MCS-51 存储器映射](https://upload.wikimedia.org/wikipedia/commons/5/54/Mcs-51_pamet.png)
+
+      ### 存储器类型
+
+      | 类型 | 易失性 | 用途 | 典型大小 |
+      |------|----------|-----|--------------|
+      | Flash | 否 | 程序代码、常量 | 16-256 KB |
+      | SRAM | 是 | 变量、栈、堆 | 1-32 KB |
+      | EEPROM | 否 | 配置、校准 | 512-4096 字节 |
+      | 寄存器 | 是 | CPU 和外设控制 | 数百个 |
+
+      ### 存储器映射（AVR ATmega328P）
+      ```plaintext
+      0x0000-0x001F  通用寄存器（R0-R31）
+      0x0020-0x005F  I/O 寄存器（64 个位置）
+      0x0060-0x00FF  扩展 I/O 寄存器
+      0x0100-0x08FF  SRAM（2KB）
+      0x0900-0x1FFF  EEPROM（1KB）
+      0x2000-0xFFFF  Flash 程序存储器（32KB）
+      ```
+
+      ### 特殊段
+
+      ![内部 RAM 组织](https://upload.wikimedia.org/wikipedia/commons/8/82/MFrey_Internal_RAM_MCS-51-DE.svg)
+
+      - **.text**：程序代码（位于 Flash）
+      - **.data**：已初始化的全局变量（启动时从 Flash → SRAM）
+      - **.bss**：未初始化的全局变量（启动时清零）
+      - **.stack**：函数调用帧、局部变量（向下增长）
+      - **.heap**：动态分配（向上增长，嵌入式系统中应避免）
+
+      ### 栈的注意事项
+
+      $$\text{栈使用量} = \text{局部变量} + \text{返回地址} + \text{保存的寄存器}$$
+
+      中断会增加栈深度。深层调用链 + ISR 可能溢出。
+      始终留出余量——栈溢出会导致难以解释的崩溃。
+
+      ### 访问 Flash 数据
+
+      在哈佛架构中，Flash 中的常量需要特殊访问：
+      ```c
+      #include <avr/pgmspace.h>
+      const char message[] PROGMEM = "Hello";
+      char c = pgm_read_byte(&message[0]);
+      ```
+  memory-mapped-i-o:
+    name: 存储器映射 I/O
+    notes: |
+      ## 内存映射 I/O
+
+      在大多数 MCU 中，硬件外设以内存地址的形式呈现。
+      对这些地址的读写即控制硬件。
+
+      ### 工作原理
+      ```
+      CPU ─────┬───── Memory Bus ─────┬───── RAM
+               │                      │
+               └──── I/O Decoder ─────┴───── Peripherals
+                                      │
+                                 GPIO, UART,
+                                 Timers, etc.
+      ```
+
+      ### 访问硬件
+      ```c
+      // 定义寄存器地址
+      #define GPIO_BASE    0x40020000
+      #define GPIO_MODER   (*(volatile uint32_t *)(GPIO_BASE + 0x00))
+      #define GPIO_ODR     (*(volatile uint32_t *)(GPIO_BASE + 0x14))
+
+      // 像普通变量一样使用
+      GPIO_MODER = 0x55555555;  // 全部配置为输出
+      GPIO_ODR = 0x0000FFFF;    // 低 16 位置高
+      ```
+
+      ### 结构体叠加模式
+      ```c
+      typedef struct {
+          volatile uint32_t MODER;
+          volatile uint32_t OTYPER;
+          volatile uint32_t OSPEEDR;
+          volatile uint32_t PUPDR;
+          volatile uint32_t IDR;
+          volatile uint32_t ODR;
+        } GPIO_TypeDef;
+
+      #define GPIOA ((GPIO_TypeDef *)0x40020000)
+      #define GPIOB ((GPIO_TypeDef *)0x40020400)
+
+      // 简洁的访问方式
+      GPIOA->ODR = 0xFF;
+      uint32_t input = GPIOB->IDR;
+      ```
+
+      ### 为什么使用内存映射？
+
+      - 统一编址简化了 CPU 设计
+      - 内存与 I/O 使用相同的指令
+      - 指针可直接操作硬件
+      - C 语言可直接操作硬件
+
+      这正是嵌入式 C 仍然占据主导地位的原因——无需汇编语言即可直接控制硬件。
+  mux-demux:
+    name: 多路复用器/解复用器
+    notes: |
+      多路复用器（MUX）从多个输入中选择一个传递到输出。
+      解复用器（DEMUX）将一路输入路由到多个输出之一。
+
+      **2:1 多路复用器：**
+
+      $$Y = \bar{S} \cdot I_0 + S \cdot I_1$$
+
+      当 S=0 时，Y=I₀；当 S=1 时，Y=I₁。
+
+      ![2 选 1 MUX](https://upload.wikimedia.org/wikipedia/commons/e/e0/Multiplexer_2-to-1.svg)
+
+      **通用 MUX：**
+      - $n$ 条选择线 → $2^n$ 个数据输入
+      - 4:1 MUX 具有 2 条选择线、4 个数据输入
+      - 8:1 MUX 具有 3 条选择线、8 个数据输入
+
+      ![4 选 1 MUX](https://upload.wikimedia.org/wikipedia/commons/7/75/4-to-1_multiplexer.svg)
+
+      **MUX 作为通用逻辑：**
+      任意 n 变量函数均可用 $2^n$:1 MUX 实现：
+      - 将变量连接到选择线
+      - 根据真值表将 0、1 或变量连接到数据输入
+
+      **解复用器（1:n DEMUX）：**
+      根据选择线将单路输入路由到 $2^n$ 个输出之一。
+      通常与译码器功能结合。
+
+      ![解复用器](https://upload.wikimedia.org/wikipedia/commons/1/15/Demultiplexer_Example01.svg)
+
+      **应用：**
+      - 总线中的数据路由
+      - 时分复用
+      - 存储器地址译码
+      - 函数发生器
+  pwm:
+    name: PWM
+    notes: |
+      ## 脉宽调制（PWM）
+
+      PWM 利用数字引脚产生“类模拟”输出。通过在 HIGH 和 LOW 之间快速切换，即可控制平均电压。
+
+      ![PWM 信号](https://upload.wikimedia.org/wikipedia/commons/8/8e/Pwm_signal.png)
+
+      ### 占空比
+
+      $$\text{占空比} = \frac{T_{ON}}{T_{period}} \times 100\%$$
+
+      ![占空比示例](https://upload.wikimedia.org/wikipedia/commons/4/49/Duty_Cycle_Examples.png)
+
+      | 占空比 | 平均电压（5V） |
+      |------------|---------------------|
+      | 0% | 0V |
+      | 25% | 1.25V |
+      | 50% | 2.5V |
+      | 75% | 3.75V |
+      | 100% | 5V |
+
+      ### 应用
+
+      - **LED 调光**：占空比控制亮度
+      - **电机转速**：平均电压控制转速
+      - **舵机控制**：脉宽编码位置
+      - **音频**：配合低通滤波器的 PWM DAC
+
+      ### Arduino PWM
+      ```c
+      analogWrite(9, 127);  // 50% duty cycle (0-255)
+      ```
+
+      | 开发板 | PWM 引脚 | 频率 |
+      |-------|----------|-----------|
+      | Uno | 3,5,6,9,10,11 | 490 Hz（5,6：980 Hz） |
+      | Mega | 2-13, 44-46 | 490 Hz |
+
+      ### 基于定时器的 PWM
+
+      PWM 由硬件定时器产生，而非软件。如需自定义频率：
+      ```c
+      // Fast PWM, prescaler 8, ~7.8 kHz on Timer1
+      TCCR1A = _BV(COM1A1) | _BV(WGM11);
+      TCCR1B = _BV(WGM13) | _BV(WGM12) | _BV(CS11);
+      ICR1 = 255;
+      OCR1A = 127;  // Duty cycle
+      ```
+
+      $$f_{PWM} = \frac{f_{clock}}{prescaler \times (TOP + 1)}$$
+  registers:
+    name: 寄存器
+    notes: |
+      ## 硬件寄存器
+
+      寄存器是控制硬件的特殊内存位置。
+      每一位通常在数据手册中定义有特定功能。
+
+      ### 寄存器访问
+      ```c
+      // 直接使用寄存器名（来自头文件）
+      DDRB = 0xFF;           // 所有引脚设为输出
+      PORTB = 0x0F;          // 低四位为高电平
+      uint8_t val = PINB;    // 读取端口
+
+      // 使用地址
+      #define PORTB  (*(volatile uint8_t *)0x25)
+      #define DDRB   (*(volatile uint8_t *)0x24)
+      ```
+
+      ### 寄存器类型
+
+      | 类型 | 说明 | 访问方式 |
+      |------|-------------|--------|
+      | 控制 | 配置外设 | 读/写 |
+      | 状态 | 当前状态/标志 | 读（部分为 W1C） |
+      | 数据 | 输入/输出值 | 读/写 |
+
+      W1C = 写 1 清零（常用于中断标志）
+
+      ### 阅读数据手册
+      ```
+      TCCR1A – Timer/Counter1 Control Register A
+      ┌───┬───┬───┬───┬───┬───┬───┬───┐
+      │COM1A1│COM1A0│COM1B1│COM1B0│ - │ - │WGM11│WGM10│
+      └───┴───┴───┴───┴───┴───┴───┴───┘
+      ```
+
+      每一位/字段的文档包含：
+      - 名称与位置
+      - 读/写能力
+      - 每个取值的作用
+
+      ### 安全地修改寄存器
+      ```c
+      // 读-改-写模式
+      uint8_t temp = TCCR1A;
+      temp &= ~(0x03);       // 清零第 0-1 位
+      temp |= (0x01);        // 设置新值
+      TCCR1A = temp;
+
+      // 或写成一行
+      TCCR1A = (TCCR1A & ~0x03) | 0x01;
+      ```
+  spi:
+    name: SPI
+    notes: |
+      ## SPI（串行外设接口）
+
+      SPI 速度快、支持全双工、且为同步通信。时钟由主机提供，因此无需约定波特率。常用于显示屏、SD 卡和传感器。
+
+      ![SPI 单从机](https://upload.wikimedia.org/wikipedia/commons/e/ed/SPI_single_slave.svg)
+
+      ### 信号线
+
+      | 信号线 | 方向 | 功能 |
+      |------|-----------|----------|
+      | MOSI | 主机 → 从机 | 主机输出，从机输入 |
+      | MISO | 从机 → 主机 | 主机输入，从机输出 |
+      | SCK | 主机 → 从机 | 串行时钟 |
+      | CS/SS | 主机 → 从机 | 片选（低电平有效） |
+
+      ### 多从机
+
+      ![SPI 三从机](https://upload.wikimedia.org/wikipedia/commons/f/fc/SPI_three_slaves.svg)
+
+      每个从机都需要独立的 CS 线。同一时刻只有一个从机处于活动状态。
+
+      ### 时钟模式
+
+      ![SPI 时序图](https://upload.wikimedia.org/wikipedia/commons/6/6b/SPI_timing_diagram.svg)
+
+      | 模式 | CPOL | CPHA | 说明 |
+      |------|------|------|-------------|
+      | 0 | 0 | 0 | 空闲时为低电平，上升沿采样 |
+      | 1 | 0 | 1 | 空闲时为低电平，下降沿采样 |
+      | 2 | 1 | 0 | 空闲时为高电平，下降沿采样 |
+      | 3 | 1 | 1 | 空闲时为高电平，上升沿采样 |
+
+      请查阅器件数据手册以确认所需模式！
+
+      ### 速度
+
+      SPI 通常可运行在 1-50 MHz。受限因素包括：
+      - 从机器件的最高频率
+      - 线长与电容
+      - EMI 考量
+
+      ### Arduino 示例
+      ```c
+      #include <SPI.h>
+      SPI.begin();
+      SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+      digitalWrite(CS_PIN, LOW);
+      byte response = SPI.transfer(0x42);  // 发送并接收
+      digitalWrite(CS_PIN, HIGH);
+      SPI.endTransaction();
+      ```
+
+      参见 [SparkFun SPI 教程](https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all)。
+  state-machines:
+    name: 状态机
+    notes: |-
+      有限状态机（FSM）是时序电路的通用模型。它们由状态、转移和输出组成。
+
+      **摩尔型状态机：**
+      输出仅取决于当前状态。
+      输出更稳定（仅在时钟边沿变化）。
+
+      ![摩尔型状态机示例](https://upload.wikimedia.org/wikipedia/commons/a/ab/FSM_mooreModel_doorCtrl.png)
+
+      **米利型状态机：**
+      输出取决于当前状态和输入。
+      响应更快，但输出可能产生毛刺。
+
+      ![米利型状态机示例](https://upload.wikimedia.org/wikipedia/commons/f/f3/FSM_Mealy_model_doorCtrl.png)
+
+      **FSM 设计流程：**
+      1. 定义状态和状态图
+      2. 创建状态转移表
+      3. 选择状态编码（二进制、独热、格雷码）
+      4. 推导次态逻辑（卡诺图或方程）
+      5. 推导输出逻辑
+      6. 用触发器和门电路实现
+
+      ![FSM 框图](https://upload.wikimedia.org/wikipedia/commons/8/80/Finite_State_Machine_Logic.svg)
+
+      **状态编码：**
+      - **二进制：** 触发器最少，逻辑复杂
+      - **独热：** 每个状态一个触发器，逻辑简单，触发器更多
+      - **格雷码：** 每次转移仅一位变化，减少毛刺
+
+      **示例：交通灯控制器**
+      状态：绿灯→黄灯→红灯→绿灯……
+      输入：定时器、传感器
+      输出：灯光信号
+
+      **避免常见陷阱：**
+      - 初始化为已知状态（复位）
+      - 处理未使用状态（不要让 FSM 卡死）
+      - 注意异步输入同步
+  truth-tables:
+    name: 真值表
+    notes: |
+      真值表详尽列出所有输入组合及其输出。
+      它们是设计任何组合逻辑电路的起点。
+
+      **基本门真值表：**
+
+      | A | B | AND | OR | NAND | NOR | XOR | XNOR |
+      |---|---|-----|----|----- |-----|-----|------|
+      | 0 | 0 |  0  | 0  |  1   |  1  |  0  |  1   |
+      | 0 | 1 |  0  | 1  |  1   |  0  |  1  |  0   |
+      | 1 | 0 |  0  | 1  |  1   |  0  |  1  |  0   |
+      | 1 | 1 |  1  | 1  |  0   |  0  |  0  |  1   |
+
+      ![逻辑门符号](https://upload.wikimedia.org/wikipedia/commons/0/0f/LogicGates.svg)
+
+      **由真值表导出布尔表达式：**
+      1. 找出所有输出 = 1 的行
+      2. 为每一行写出一个乘积（与）项
+      3. 将所有乘积项相加（或）
+
+      这样便得到乘积之和（SOP）形式。
+
+      **示例：** $F = \bar{A}\bar{B}C + \bar{A}BC + AB\bar{C} + ABC$
+
+      **最小项与最大项：**
+      - 最小项：使输出为 1 的所有变量（原变量或反变量）的与
+      - 最大项：使输出为 0 的所有变量的或
+      - $F = \sum m(1,3,5,7)$ 表示当最小项为 1、3、5、7 时 F=1
+
+      如需深入了解，请参见 [All About Circuits - Boolean Algebra](https://www.allaboutcircuits.com/textbook/digital/chpt-7/introduction-boolean-algebra/)。
+  uart:
+    name: UART
+    notes: |
+      ## UART（通用异步收发器）
+
+      UART 是最简单的串行协议——没有时钟线，只有两根数据线。
+      两台设备必须事先约定好波特率。
+
+      ![UART 帧格式](https://upload.wikimedia.org/wikipedia/commons/2/24/UART_Frame.svg)
+
+      ### 帧结构
+
+      | 字段 | 位数 | 说明 |
+      |-------|------|-------------|
+      | 起始位 | 1 | 恒为低电平，标志帧开始 |
+      | 数据位 | 5-9 | 低位在前，通常为 8 位 |
+      | 校验位 | 0-1 | 可选的错误检测 |
+      | 停止位 | 1-2 | 恒为高电平，标志帧结束 |
+
+      ### 波特率
+
+      常见速率：9600、19200、38400、57600、**115200**（如今最常用）
+
+      $$\text{位时间} = \frac{1}{\text{波特率}}$$
+
+      在 115200 波特下：每位约 8.68 µs，每字节约 86.8 µs（含额外开销）。
+
+      ### 连接方式
+      ```plaintext
+      设备 A            设备 B
+      TX  ───────────── RX
+      RX  ───────────── TX
+      GND ───────────── GND
+      ```
+
+      TX/RX 要交叉连接！这是初学者常犯的错误。
+
+      ### 电平标准
+
+      | 标准 | 逻辑高 | 逻辑低 |
+      |----------|------------|-----------|
+      | TTL | 3.3V 或 5V | 0V |
+      | RS-232 | -3 至 -15V | +3 至 +15V |
+
+      切勿将 RS-232 直接接到 MCU 引脚——请使用电平转换器（MAX232）。
+
+      ### Arduino 示例
+      ```c
+      Serial.begin(115200);
+      Serial.println("Hello, World!");
+      if (Serial.available()) {
+          char c = Serial.read();
+          Serial.print("Received: ");
+          Serial.println(c);
+        }
+      ```
+
+      完整指南参见 [SparkFun 串行通信教程](https://learn.sparkfun.com/tutorials/serial-communication/all)。
+  universal-gates:
+    name: 通用门
+    notes: |
+      NAND 门和 NOR 门是“通用”的——任何布尔函数都可以仅使用 NAND 门或仅使用 NOR 门来构建。这简化了制造。
+
+      **为什么是通用的？**
+      如果你能用单一门类型实现 NOT、AND 和 OR，你就能构建任何东西。NAND 和 NOR 都能做到这一点。
+
+      **用 NAND 构建基本门：**
+
+      ![由 NAND 实现 NOT](https://upload.wikimedia.org/wikipedia/commons/f/f9/NOT_from_NAND.svg)
+
+      - **NOT：** 将两个输入连接在一起：$\bar{A} = \overline{A \cdot A}$
+      - **AND：** NAND 后接 NOT：$AB = \overline{\overline{AB}}$
+      - **OR：** 输入先取反，再进行 NAND：$A+B = \overline{\bar{A} \cdot \bar{B}}$
+
+      ![由 NAND 实现 AND](https://upload.wikimedia.org/wikipedia/commons/1/16/AND_from_NAND.svg)
+
+      ![由 NAND 实现 OR](https://upload.wikimedia.org/wikipedia/commons/9/90/OR_from_NAND.svg)
+
+      **用 NOR 构建基本门：**
+
+      - **NOT：** $\bar{A} = \overline{A + A}$
+      - **OR：** NOR 后接 NOT
+      - **AND：** 输入先取反，再进行 NOR
+
+      ![由 NOR 实现 AND](https://upload.wikimedia.org/wikipedia/commons/9/9e/AND_from_NOR.svg)
+
+      **为什么 NAND 占主导：**
+      在 CMOS 中，NAND 门比 NOR 门更快且更小，因为 NMOS 晶体管（在 NAND 中串联）比 PMOS 更快。
+
+      **门数优化：**
+      直接采用 NAND/NOR 实现通常比从 AND/OR/NOT 转换使用更少的晶体管。现代综合工具会自动处理这一点。
+
+      ![MIT OCW 组合逻辑](/pdfs/mit-combinational-logic.pdf)
+  volatile:
+    name: 易失性
+    notes: |
+      ## volatile 关键字
+
+      `volatile` 告诉编译器“这个变量可能意外改变”。
+      没有它，优化可能会破坏你的代码。
+
+      ### 为什么重要
+      ```c
+      // 没有 volatile - 错误
+      uint8_t flag = 0;
+
+      ISR(INT0_vect) { flag = 1; }
+
+      void main() {
+          while (!flag) { }  // 可能被优化为 while(1)
+          // 编译器认为 flag 在循环中永不改变
+        }
+      ```
+      ```c
+      // 使用 volatile - 正确
+      volatile uint8_t flag = 0;
+
+      ISR(INT0_vect) { flag = 1; }
+
+      void main() {
+          while (!flag) { }  // 每次都会实际读取 flag
+        }
+      ```
+
+      ### 何时使用 volatile
+
+      1. **与 ISR 共享的变量**
+      2. **内存映射的硬件寄存器**
+      3. **由 DMA 修改的变量**
+      4. **多线程共享数据**（需配合正确的同步机制）
+
+      ### 硬件寄存器
+      ```c
+      // 所有硬件寄存器都应为 volatile
+      volatile uint8_t *port = (volatile uint8_t *)0x25;
+      *port = 0xFF;  // 编译器不会将其优化掉
+      ```
+
+      MCU 头文件使用 volatile 定义寄存器：
+      ```c
+      #define PORTB (*(volatile uint8_t *)0x25)
+      ```
+
+      ### volatile 不能做什么
+
+      - 不能使访问具有原子性
+      - 不提供内存屏障
+      - 不阻止 volatile 访问之间的重排序
+
+      对于与 ISR 共享的多字节变量：
+      ```c
+      volatile uint16_t counter;
+
+      uint16_t read_counter() {
+          cli();  // 关闭中断
+          uint16_t copy = counter;
+          sei();  // 重新开启
+          return copy;
+        }
+      ```

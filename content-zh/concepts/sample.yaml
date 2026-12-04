@@ -1,0 +1,25 @@
+_meta:
+  domain: my-domain
+  description: 简要说明该领域涵盖的内容
+concepts:
+  example-concept:
+    name: 示例概念
+    tags:
+    - example
+    - fundamentals
+    prerequisites: []
+    notes: |
+      Markdown 说明，包含 **粗体**、*斜体* 和内联 LaTeX：$V = IR$。
+
+      块级公式前后需要空行：
+
+      $$P = \frac{V^2}{R}$$
+
+      支持嵌入 PDF：![数据手册](/path/to/file.pdf)
+  another-concept:
+    name: 另一个概念
+    notes: |
+      一段更简短的说明。你可以通过提及
+      其他概念的名称来引用它们——术语表自动链接器会识别这些引用。
+  minimal-concept:
+    name: 最简概念

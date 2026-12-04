@@ -1,0 +1,189 @@
+meta:
+  title: 分布式发电
+  description: 低压家庭发电与并网。
+  icon: house-plug
+  featured: true
+  category: specialization
+sections:
+- id: distributed-generation
+  title: 分布式发电基础
+  items:
+  - id: domestic-generation-overview
+    title: 家庭发电概述
+    description: 介绍住宅和建筑中的小规模发电。涵盖太阳能光伏、小型风电和电池储能系统。理解分布式发电为何增长及其在能源转型中的作用。
+    outcomes:
+    - 识别常见的家庭发电技术
+    - 理解并网系统与离网系统的区别
+    - 解释分布式发电的优势与挑战
+    concepts:
+    - ref: solar-pv-systems
+    - ref: battery-energy-storage
+    - ref: grid-tied-vs-off-grid
+    - ref: feed-in-tariffs
+    resources:
+    - label: 维基百科 - 分布式发电
+      url: https://en.wikipedia.org/wiki/Distributed_generation
+  - id: lv-systems
+    title: 低压系统
+    description: 理解标准定义的低压（LV）电气系统。单相与三相供电、电压等级，以及住宅如何接入配电网。
+    prerequisites:
+    - fundamentals/ac-circuits/AC Circuits
+    outcomes:
+    - 按 IEC/BS 标准定义低压范围
+    - 解释单相与三相供电的区别
+    - 描述公共连接点（PCC）
+    concepts:
+    - ref: lv-definitions
+    - ref: single-phase-supply
+    - ref: three-phase-supply
+    - ref: point-of-common-coupling
+    resources:
+    - label: IEC 60038 - 标准电压
+      url: https://en.wikipedia.org/wiki/IEC_60038
+- id: grid-connection
+  title: 并网与电能质量
+  items:
+  - id: grid-tied-inverters
+    title: 并网逆变器
+    description: 逆变器如何与电网同步以安全输出功率。涵盖跟网型与构网型逆变器、同步要求以及最大功率点跟踪（MPPT）。
+    prerequisites:
+    - advanced/inverters/Inverters & Rectifiers
+    outcomes:
+    - 解释并网逆变器如何与市电同步
+    - 区分跟网型与构网型逆变器
+    - 理解 MPPT 及其在太阳能系统中的作用
+    concepts:
+    - ref: grid-synchronization
+    - ref: grid-following-inverter
+    - ref: grid-forming-inverter
+    - ref: mppt
+    resources:
+    - label: 维基百科 - 太阳能逆变器
+      url: https://en.wikipedia.org/wiki/Solar_inverter
+  - id: dg-power-quality
+    title: 电能质量
+    description: 确保家庭发电不会使电网性能劣化。涵盖谐波、电压升高、闪变和功率因数。说明电力公司为何关注电能质量以及逆变器必须如何符合要求。
+    prerequisites:
+    - fundamentals/ac-circuits/AC Circuits
+    outcomes:
+    - 定义关键电能质量指标（THD、电压偏差、闪变）
+    - 解释逆变器如何注入谐波
+    - 理解向电网输出功率引起的电压升高
+    concepts:
+    - ref: harmonics-and-thd
+    - ref: voltage-rise
+    - ref: power-factor
+    - ref: flicker
+    resources:
+    - label: 维基百科 - 电能质量
+      url: https://en.wikipedia.org/wiki/Electric_power_quality
+  - id: export-limiting
+    title: 输出限制与零输出
+    description: 限制或防止向电网输出功率的技术。当电网容量受限或不允许上网时需要。涵盖输出限制、零输出和动态限功率。
+    prerequisites:
+    - distributed-generation/grid-tied-inverters/Grid-Tied Inverters
+    outcomes:
+    - 解释为何可能需要限制输出功率
+    - 描述零馈网系统配置
+    - 了解动态馈网限制
+    concepts:
+    - ref: export-limiting
+    - ref: zero-export
+    - ref: ct-clamp-monitoring
+    - ref: dynamic-curtailment
+    resources:
+    - label: 维基百科 - 上网电价
+      url: https://en.wikipedia.org/wiki/Feed-in_tariff
+- id: protection-compliance
+  title: 保护与合规
+  items:
+  - id: anti-islanding
+    title: 防孤岛保护
+    description: 防止电网断电时出现危险情况。如果停电期间发电持续运行，会形成“孤岛”，危及电力工作人员。涵盖检测方法和保护要求。
+    prerequisites:
+    - distributed-generation/grid-tied-inverters/Grid-Tied Inverters
+    outcomes:
+    - 解释孤岛效应危害
+    - 描述被动式和主动式防孤岛方法
+    - 了解主网失电保护要求
+    concepts:
+    - ref: islanding
+    - ref: loss-of-mains-lom
+    - ref: passive-detection
+    - ref: active-detection
+    resources:
+    - label: 维基百科 - 孤岛效应
+      url: https://en.wikipedia.org/wiki/Islanding
+  - id: standards-regulations
+    title: 标准与法规
+    description: 英国及国际发电并网标准。G98 适用于小型装置，G99 适用于较大装置。DNO 通知与审批流程。
+    prerequisites:
+    - distributed-generation/anti-islanding/Anti-Islanding Protection
+    outcomes:
+    - 区分 G98 与 G99 要求
+    - 了解 DNO 通知流程
+    - 识别关键合规要求
+    concepts:
+    - ref: g98-formerly-g83
+    - ref: g99-formerly-g59
+    - ref: dno-notification
+    - ref: type-testing
+    resources:
+    - label: RENEW-ABLE SOLUTIONS - 什么是 G98、G99 与 G100？全部在此解释
+      url: https://www.renew-able.co.uk/what-is-g98-g99-g100-all-explained-here/
+  - id: earthing-safety
+    title: 接地与安全
+    description: 家用发电系统的正确接地。涵盖 TN-C-S、TN-S 和 TT 接地布置、RCD 保护以及太阳能光伏系统的直流安全。
+    prerequisites:
+    - fundamentals/dc-circuits/DC Circuits
+    outcomes:
+    - 识别英国接地布置
+    - 解释 RCD 和 RCBO 保护
+    - 了解光伏系统的直流隔离要求
+    optional: true
+    concepts:
+    - ref: earthing-arrangements
+    - ref: rcd-protection
+    - ref: dc-isolation
+    - ref: arc-fault-detection
+    resources:
+    - label: IET - 接地布置
+      url: https://electrical.theiet.org/
+- id: system-design
+  title: 系统设计
+  items:
+  - id: system-sizing
+    title: 系统容量设计
+    description: 设计满足能源需求的家用发电系统。涵盖负载分析、发电量估算和储能容量设计。在自用电、馈网和成本之间取得平衡。
+    prerequisites:
+    - distributed-generation/domestic-generation-overview/Domestic Generation Overview
+    - distributed-generation/lv-systems/Low Voltage Systems
+    outcomes:
+    - 执行基本负载分析
+    - 为住宅配置光伏系统容量
+    - 确定合适的电池储能容量
+    concepts:
+    - ref: sizing-methodology
+    - ref: load-analysis
+    - ref: generation-estimation
+    - ref: storage-sizing
+    resources:
+    - label: Energy Saving Trust - 太阳能光伏
+      url: https://energysavingtrust.org.uk/advice/solar-panels/
+  - id: metering-monitoring
+    title: 计量与监测
+    description: 测量和监测系统性能。智能电表、发电量计量表和监测平台。理解性能指标并识别问题。
+    prerequisites:
+    - distributed-generation/system-sizing/System Sizing
+    outcomes:
+    - 了解并网系统的计量配置
+    - 选择合适的监测解决方案
+    - 计算并解释性能指标
+    concepts:
+    - ref: smart-meters
+    - ref: monitoring-systems
+    - ref: data-logging
+    - ref: performance-metrics
+    resources:
+    - label: PVOutput - 实时光伏数据
+      url: https://pvoutput.org/

@@ -1,0 +1,415 @@
+_meta:
+  domain: semiconductor-physics
+  description: 半导体物理、载流子输运、PN 结与 MOS 器件
+concepts:
+  intrinsic-semiconductor:
+    name: 本征半导体
+    tags:
+    - semiconductor
+    - band-theory
+    - materials
+    notes: |
+      **本征半导体**是不含刻意掺杂的纯净半导体。
+      在 0 K 时它表现为绝缘体；在室温下，热能促使电子跨越带隙，
+      产生等量的电子–空穴对。
+
+      **本征载流子浓度**（Sze 模型，硅）：
+
+      $$n_i = \sqrt{N_C N_V}\, e^{-E_g / 2kT}$$
+
+      硅在 300 K 时：$n_i \approx 1.5 \times 10^{10}\ \text{cm}^{-3}$
+
+      与硅的原子密度（$5 \times 10^{22}\ \text{cm}^{-3}$）相比，这一数值极小，
+      因此纯硅在室温下是非常差的导体。
+
+      | 材料 | $E_g$ (eV) | 300 K 时的 $n_i$ |
+      |---------|-----------|----------------|
+      | 硅 | 1.12 | $1.5 \times 10^{10}$ cm⁻³ |
+      | 锗 | 0.66 | $2.4 \times 10^{13}$ cm⁻³ |
+      | GaAs | 1.42 | $2 \times 10^6$ cm⁻³ |
+  semiconductor-doping:
+    name: 半导体掺杂
+    tags:
+    - semiconductor
+    - doping
+    - materials
+    prerequisites:
+    - intrinsic-semiconductor
+    notes: |
+      掺杂通过引入可控杂质来大幅提高电导率，
+      并确定多数载流子类型。
+
+      **N 型掺杂**（施主，例如 Si 中的磷）：
+      磷有 5 个价电子——其中 4 个与相邻 Si 原子成键，第 5 个
+      束缚较弱，在室温下容易电离，贡献一个自由电子。
+      $$n \approx N_D,\quad p = n_i^2 / N_D$$
+
+      **P 型掺杂**（受主，例如 Si 中的硼）：
+      硼有 3 个价电子——在晶格中留下一个空穴。
+      $$p \approx N_A,\quad n = n_i^2 / N_A$$
+
+      **质量作用定律**（在热平衡下始终成立）：
+      $$n \cdot p = n_i^2$$
+
+      典型掺杂浓度：$10^{15}$ – $10^{18}$ cm⁻³（相比之下 $n_i = 1.5 \times 10^{10}$），
+      因此掺杂半导体的载流子浓度比本征半导体高 5–8 个数量级。
+  band-theory:
+    name: 能带理论
+    tags:
+    - semiconductor
+    - band-theory
+    - quantum-mechanics
+    notes: |
+      能带理论用量子力学解释固体的电学性质。
+      晶体中的电子只能占据特定的能带。
+
+      **能带：**
+      - **价带**（$E_v$）：0 K 时完全占据的最高能带
+      - **导带**（$E_c$）：0 K 时最低空能带
+      - **带隙**（$E_g = E_c - E_v$）：禁带能量范围
+      - **费米能级**（$E_F$）：电子占据概率为 0.5 的能量
+
+      **导体、绝缘体与半导体：**
+
+      | 材料 | $E_g$ |
+      |---------|-------|
+      | 金属（导体） | 0（能带重叠） |
+      | 半导体 | 0.1–2.5 eV |
+      | 绝缘体 | > 5 eV（SiO₂：9 eV） |
+
+      **费米能级位置：**
+      - 本征：$E_F \approx E_i \approx (E_c + E_v)/2$
+      - N 型：$E_F$ 向 $E_c$ 移动
+      - P 型：$E_F$ 向 $E_v$ 移动
+  fermi-level:
+    name: 费米能级与费米–狄拉克分布
+    tags:
+    - semiconductor
+    - band-theory
+    - statistics
+    prerequisites:
+    - band-theory
+    notes: |
+      **费米–狄拉克分布**给出热平衡时能量态 $E$
+      被电子占据的概率：
+
+      $$f(E) = \frac{1}{1 + e^{(E - E_F)/kT}}$$
+
+      其中 $E_F$ 是费米能，$k = 1.381 \times 10^{-23}$ J/K，$T$ 是温度。
+
+      **关键性质：**
+      - 在 $E = E_F$ 处：$f(E_F) = 0.5$（占据概率为 50%）
+      - 当 $E \gg E_F$ 时：$f \rightarrow 0$（空态）
+      - 当 $E \ll E_F$ 时：$f \rightarrow 1$（占据态）
+      - 当 $T \rightarrow 0$ 时：在 $E_F$ 处变为阶跃函数
+
+      **准费米能级**（在偏置或光照下）：
+      当器件处于非平衡状态时，电子和空穴各自具有
+      准费米能级 $E_{Fn}$ 和 $E_{Fp}$，二者之差给出外加
+      偏置：$E_{Fn} - E_{Fp} = qV$。
+  carrier-concentration:
+    name: 载流子浓度
+    tags:
+    - semiconductor
+    - carriers
+    - doping
+    prerequisites:
+    - fermi-level
+    - semiconductor-doping
+    notes: |
+      电子和空穴浓度决定半导体的电导率。
+
+      **一般表达式：**
+      $$n = N_C\, e^{-(E_c - E_F)/kT}$$
+      $$p = N_V\, e^{-(E_F - E_v)/kT}$$
+
+      其中 $N_C$、$N_V$ 分别为 $E_c$ 与 $E_v$ 处的有效态密度。
+      对于 300 K 下的硅：$N_C = 2.8 \times 10^{19}\ \text{cm}^{-3}$，
+      $N_V = 1.04 \times 10^{19}\ \text{cm}^{-3}$。
+
+      **温度依赖性：**
+      温度每升高约 10°C，$n_i$ 大约翻倍——在功率半导体中，热失控是实实在在的隐患。
+
+      **电中性：**
+      在非本征半导体中：$N_D^+ + p = N_A^- + n$
+  drift-diffusion:
+    name: 漂移与扩散
+    tags:
+    - semiconductor
+    - carriers
+    - transport
+    prerequisites:
+    - carrier-concentration
+    notes: |
+      半导体中的载流子输运由两种机制支配：
+
+      **漂移**——载流子在电场 $\mathcal{E}$ 作用下的运动：
+      $$J_n^\text{drift} = qn\mu_n \mathcal{E}$$
+      $$J_p^\text{drift} = qp\mu_p \mathcal{E}$$
+
+      **扩散**——载流子由高浓度向低浓度运动：
+      $$J_n^\text{diff} = qD_n \frac{dn}{dx}$$
+      $$J_p^\text{diff} = -qD_p \frac{dp}{dx}$$
+
+      **爱因斯坦关系**（将迁移率与扩散系数联系起来）：
+      $$D = \mu \frac{kT}{q} = \mu V_T$$
+
+      其中 $V_T = kT/q \approx 26\ \text{mV}$（300 K 下的热电压）。
+
+      **总电流密度：**
+      $$J = J_n^\text{drift} + J_n^\text{diff} + J_p^\text{drift} + J_p^\text{diff}$$
+  carrier-mobility:
+    name: 载流子迁移率
+    tags:
+    - semiconductor
+    - transport
+    - materials
+    prerequisites:
+    - drift-diffusion
+    notes: |
+      迁移率 $\mu$ 表征在施加电场下载流子在半导体中迁移的难易程度，其受晶格振动和杂质散射的限制。
+
+      **300 K 下的硅（未掺杂）：**
+
+      | 载流子 | 符号 | 迁移率 |
+      |---------|--------|---------|
+      | 电子 | $\mu_n$ | 1400 cm²/V·s |
+      | 空穴 | $\mu_p$ | 450 cm²/V·s |
+
+      电子迁移率更高，因为其有效质量更低。
+
+      **掺杂依赖性**（Sze 模型）：
+      由于电离杂质散射，迁移率随掺杂浓度增加而降低：
+      $$\mu(N) = \mu_\text{min} + \frac{\mu_\text{max} - \mu_\text{min}}{1 + (N/N_\text{ref})^\alpha}$$
+
+      **温度依赖性：**
+      高温下（晶格散射主导）$\mu \propto T^{-3/2}$
+
+      **漂移速度饱和**：在高电场下（$> 10^4$ V/cm），速度饱和于
+      $v_\text{sat} \approx 10^7$ cm/s，并与电场无关。
+  si-pn-junction:
+    name: PN 结（半导体）
+    tags:
+    - semiconductor
+    - devices
+    - diodes
+    prerequisites:
+    - semiconductor-doping
+    - drift-diffusion
+    notes: |
+      PN 结在 p 型与 n 型半导体相遇处形成。在平衡态下，载流子扩散形成具有内建电场的**耗尽区**。
+
+      **内建电势：**
+      $$V_{bi} = \frac{kT}{q} \ln\!\left(\frac{N_A N_D}{n_i^2}\right)$$
+
+      对于 $N_A = N_D = 10^{16}$ cm⁻³ 的硅：$V_{bi} \approx 0.7\ \text{V}$
+
+      **耗尽区宽度**（突变结）：
+      $$W = x_p + x_n = \sqrt{\frac{2\varepsilon_s}{q}\left(\frac{N_A + N_D}{N_A N_D}\right)(V_{bi} - V_A)}$$
+
+      $W$ 在正向偏置（$V_A > 0$）下减小，在反向偏置下增大。
+
+      **Shockley 二极管方程：**
+      $$I = I_S\left(e^{V_A/nV_T} - 1\right)$$
+
+      其中 $I_S$ 是饱和电流（$\propto n_i^2 e^{-E_g/kT}$），$n$ 是
+      理想因子（理想情况下为 1，复合主导电流时为 2）。
+  depletion-region:
+    name: 耗尽区
+    tags:
+    - semiconductor
+    - pn-junction
+    - devices
+    prerequisites:
+    - si-pn-junction
+    notes: |
+      耗尽区（空间电荷区）是 PN 结附近可动载流子被耗尽的区域。它包含固定的电离施主和受主原子。
+
+      **电场：**
+      耗尽区中的电荷密度产生电场，该电场阻碍进一步的扩散——由此建立平衡。
+
+      $$\mathcal{E}(x) = -\frac{dV}{dx}$$
+
+      结处峰值电场：$\mathcal{E}_\text{max} = \frac{qN_D x_n}{\varepsilon_s} = \frac{qN_A x_p}{\varepsilon_s}$
+
+      **电荷平衡：**
+      $$N_A x_p = N_D x_n$$
+
+      （p 侧总负电荷 = n 侧总正电荷）
+
+      **电容：**
+      耗尽区相当于一个平行板电容器：
+      $$C_j = \varepsilon_s A / W \propto (V_{bi} - V_A)^{-1/2}$$
+
+      这种**结电容**被变容二极管利用，实现电压控制调谐。
+  built-in-potential:
+    name: 内建电势
+    tags:
+    - semiconductor
+    - pn-junction
+    - band-theory
+    prerequisites:
+    - si-pn-junction
+    - fermi-level
+    notes: |
+      内建电势 $V_{bi}$（或称接触电势）是零偏置时耗尽区两端的静电势差。
+
+      **物理成因：**
+      电子从 n 侧（$E_F$ 高）扩散到 p 侧（$E_F$ 低），直到由暴露电荷建立的电场阻止进一步的净扩散。平衡时，费米能级在结两侧保持水平。
+
+      **平衡时的能带图：**
+      $$qV_{bi} = E_{F,n} - E_{F,p} = kT\ln\!\left(\frac{N_A N_D}{n_i^2}\right)$$
+
+      能带弯曲图显示 $E_c$、$E_v$、$E_i$ 在耗尽区上弯曲 $qV_{bi}$，而 $E_F$ 保持水平（平衡时恒定）。
+
+      **外加偏压的影响：**
+      - 正偏减小能带弯曲 → $V_{bi} - V_A$
+      - 反偏增大能带弯曲 → $V_{bi} + |V_R|$
+  mosfet-structure:
+    name: MOSFET 结构
+    tags:
+    - semiconductor
+    - mosfet
+    - devices
+    prerequisites:
+    - si-pn-junction
+    - band-theory
+    notes: |
+      金属-氧化物-半导体场效应晶体管（MOSFET）由以下部分组成：
+
+      **物理结构（n 沟道 NMOS）：**
+      - **P 型衬底**：体硅
+      - **源极和漏极**：重掺杂 n+ 区扩散进入 p 型衬底
+      - **栅氧化层（SiO₂）**：薄介电层（现代器件中为 2–10 nm）
+      - **栅电极**：早期为多晶硅（现代 FinFET 中为金属）
+
+      **端子：**
+
+      | 端子 | 符号 | 功能 |
+      |---------|--------|---------|
+      | 栅极 | G | 控制沟道（场效应） |
+      | 漏极 | D | 电流流出处（较高 V） |
+      | 源极 | S | 电流流入处（较低 V） |
+      | 体/衬底 | B | 衬底连接（通常接源极或 gnd） |
+
+      **阈值电压：**
+      $$V_{th} = V_{FB} + 2\phi_F + \frac{Q_{dep}}{C_{ox}}$$
+
+      其中 $\phi_F = (kT/q)\ln(N_A/n_i)$ 是费米势，
+      $C_{ox} = \varepsilon_{ox}/t_{ox}$ 是单位面积栅氧化层电容。
+  mosfet-iv-characteristics:
+    name: MOSFET 工作原理（I-V 特性）
+    tags:
+    - semiconductor
+    - mosfet
+    - devices
+    prerequisites:
+    - mosfet-structure
+    - channel-formation
+    notes: |
+      NMOS 根据 $V_{GS}$ 和 $V_{DS}$ 在三个区域工作：
+
+      **1. 截止区**（$V_{GS} < V_{th}$）：
+      不形成沟道。$I_D \approx 0$（仅有漏电流流过）。
+
+      **2. 线性区（三极管区）**（$V_{GS} > V_{th}$，$V_{DS} < V_{GS} - V_{th}$）：
+      沟道从源极延伸到漏极。
+      $$I_D = \mu_n C_{ox} \frac{W}{L}\!\left[(V_{GS}-V_{th})V_{DS} - \frac{V_{DS}^2}{2}\right]$$
+
+      在较小 $V_{DS}$ 下：MOSFET 作为压控电阻
+      $$R_{on} \approx \frac{1}{\mu_n C_{ox}(W/L)(V_{GS}-V_{th})}$$
+
+      **3. 饱和区**（$V_{GS} > V_{th}$，$V_{DS} \geq V_{GS} - V_{th}$）：
+      沟道在漏极端夹断。$I_D$ 几乎恒定（忽略沟道长度调制）：
+      $$I_D = \frac{\mu_n C_{ox}}{2}\frac{W}{L}(V_{GS}-V_{th})^2$$
+
+      **跨导：**
+      $$g_m = \frac{\partial I_D}{\partial V_{GS}}\bigg|_{V_{DS}=\text{const}} = \mu_n C_{ox}\frac{W}{L}(V_{GS}-V_{th})$$
+  channel-formation:
+    name: 沟道形成（反型层）
+    tags:
+    - semiconductor
+    - mosfet
+    - band-theory
+    prerequisites:
+    - mosfet-structure
+    - depletion-region
+    notes: |
+      对 NMOS 施加正栅压 $V_{GS}$ 会将电子吸引到栅氧化层正下方的硅表面。
+
+      **$V_{GS}$ 增大过程中的三个阶段：**
+
+      1. **积累**（$V_{GS} < 0$）：空穴被吸引到表面——表面呈更强的 p 型。
+      2. **耗尽**（$0 < V_{GS} < V_{th}$）：空穴被推开；形成耗尽区。
+         表面能带向下弯曲。
+      3. **反型**（$V_{GS} > V_{th}$）：表面电子浓度超过空穴
+         浓度——形成导电的**反型层**（沟道）。
+
+      **反型层电荷：**
+      $$Q_{inv} = -C_{ox}(V_{GS} - V_{th})\ \ [\text{C/cm}^2]$$
+
+      反型层极薄（1–5 nm），本质上是一种二维电子气。
+      在现代器件中，它被量子力学限制在最初的几 nm 内。
+
+      **夹断（在饱和区）：**
+      当 $V_{DS} = V_{DS,sat} = V_{GS} - V_{th}$ 时，漏端的沟道电荷
+      降为零。$V_{DS}$ 继续增大将使沟道发生“夹断”——
+      载流子被扫过漏端附近的高场区。
+  pinch-off:
+    name: 夹断与饱和
+    tags:
+    - semiconductor
+    - mosfet
+    - devices
+    prerequisites:
+    - channel-formation
+    - mosfet-iv-characteristics
+    notes: |
+      **夹断**发生在漏端沟道的反型电荷被耗尽时。
+      这发生于 $V_{DS} = V_{GS} - V_{th}$ 时。
+
+      超过夹断点（饱和区）后，漏极电流变得几乎与
+      $V_{DS}$ 无关，原因在于：
+      1. 高场区的沟道长度随 $V_{DS}$ 略微增长
+         （沟道长度调制，$\lambda$）
+      2. 载流子以饱和速度被扫过耗尽区
+
+      **沟道长度调制：**
+      $$I_{D,\text{sat}} = \frac{\mu_n C_{ox}}{2}\frac{W}{L}(V_{GS}-V_{th})^2 (1 + \lambda V_{DS})$$
+
+      $\lambda \approx 0.01$–$0.1\ \text{V}^{-1}$（$L$ 越小 → $\lambda$ 越大）
+
+      这使 MOSFET 在饱和区具有**有限的输出阻抗**：
+      $$r_o = \frac{1}{\lambda I_D}$$
+  hall-effect:
+    name: 霍尔效应
+    tags:
+    - semiconductor
+    - transport
+    - measurement
+    prerequisites:
+    - drift-diffusion
+    - carrier-mobility
+    notes: |
+      霍尔效应是当载流导体置于磁场中时产生横向电压的现象。
+
+      **机制：**
+      以速度 $v$ 在磁场 $B$ 中运动的载流子会受到洛伦兹力：
+      $$F = qv \times B$$
+
+      这会使载流子向一侧边缘偏转，直到由此产生的电场 $\mathcal{E}_H$ 与磁力平衡。
+
+      **霍尔电压：**
+      $$V_H = \frac{I B}{q n t}$$
+
+      其中 $n$ = 载流子浓度，$t$ = 样品厚度。
+
+      **霍尔系数：**
+      $$R_H = \frac{1}{qn}\ (\text{n-type}),\quad R_H = \frac{1}{qp}\ (\text{p-type})$$
+
+      $V_H$ 的**符号**可揭示载流子类型（空穴为正，电子为负）。
+
+      **应用：**
+      - 用于非接触式电流测量的霍尔传感器
+      - 半导体表征（迁移率、载流子类型、浓度）
+      - 功率变换器中的电气隔离

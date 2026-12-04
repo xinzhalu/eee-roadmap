@@ -1,0 +1,716 @@
+{
+  "meta": {
+    "title": "Fundamentals",
+    "description": "Build the foundation. Circuits, math, physics, components.",
+    "icon": "bolt",
+    "featured": true,
+    "category": "core",
+    "order": 1
+  },
+  "sections": [
+    {
+      "id": "math-foundations",
+      "title": "Math Foundations",
+      "items": [
+        {
+          "id": "algebra-trig",
+          "title": "Algebra & Trigonometry",
+          "description": "The mathematical language of circuits. Complex numbers are essential for AC analysis, trig for waveforms and phasors. Revisit if your fundamentals are shaky — everything builds on this.",
+          "prerequisites": [
+            "High school math"
+          ],
+          "outcomes": [
+            "Manipulate complex numbers in rectangular and polar form",
+            "Apply trig identities to simplify expressions",
+            "Perform vector operations"
+          ],
+          "concepts": [
+            {
+              "name": "Complex numbers",
+              "notes": "Complex numbers are essential for AC circuit analysis, letting us represent both magnitude and phase in a single quantity.\n\n**Rectangular Form**\n\n$$z = a + jb$$\n\nwhere $a$ = real part (Re{z}), $b$ = imaginary part (Im{z}), and $j = \\sqrt{-1}$.\n\n**Why EE uses 'j' instead of 'i'**: In electrical engineering, $i$ is reserved for current. Using $j$ prevents confusion in circuit equations.\n\n**Polar Form**\n\n$$z = r\\angle\\theta = r(\\cos\\theta + j\\sin\\theta)$$\n\nwhere $r = |z| = \\sqrt{a^2 + b^2}$ (magnitude) and $\\theta = \\arctan(b/a)$ (angle).\n\n![Complex number on Argand plane](https://commons.wikimedia.org/wiki/Special:FilePath/Complex_number_illustration.svg)\n\n**Euler's Formula** — the key connection:\n\n$$e^{j\\theta} = \\cos\\theta + j\\sin\\theta$$\n\nThis leads to the exponential form: $z = re^{j\\theta}$\n\n**Form Conversions**\n\n*Rectangular → Polar:*\n$$r = \\sqrt{a^2 + b^2}, \\quad \\theta = \\arctan\\left(\\frac{b}{a}\\right)$$\n\n*Polar → Rectangular:*\n$$a = r\\cos\\theta, \\quad b = r\\sin\\theta$$\n\n**Complex Conjugate**\n\nThe conjugate of $z = a + jb$ is $z^* = a - jb$. Key uses:\n- Power calculation: Complex power $S = VI^*$\n- Finding magnitude: $|z|^2 = z \\cdot z^*$\n\n**Why crucial for AC analysis?**\n\nSinusoidal signals like $v(t) = V_m\\cos(\\omega t + \\phi)$ can be represented as phasors: $\\mathbf{V} = V_m\\angle\\phi$. This turns calculus into algebra — differentiation becomes multiplication by $j\\omega$.\n\nFor deeper study, see [Khan Academy: Complex Numbers](https://www.khanacademy.org/math/algebra-home/alg-complex-numbers).\n"
+            },
+            {
+              "name": "Trig identities",
+              "notes": "Trigonometric identities are tools for simplifying signal analysis and power calculations.\n\n![Unit circle with angles](https://commons.wikimedia.org/wiki/Special:FilePath/Unit_circle_angles_color.svg)\n\n**Pythagorean Identity**\n\n$$\\sin^2\\theta + \\cos^2\\theta = 1$$\n\n**Double Angle Formulas**\n\n$$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$$\n\n$$\\cos(2\\theta) = \\cos^2\\theta - \\sin^2\\theta = 2\\cos^2\\theta - 1$$\n\n**Sum/Difference Formulas**\n\n$$\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta$$\n\n$$\\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$$\n\n**Product-to-Sum (signal mixing)**\n\n$$\\cos\\alpha\\cos\\beta = \\frac{1}{2}[\\cos(\\alpha-\\beta) + \\cos(\\alpha+\\beta)]$$\n\n**EE Applications**\n\n- **Power calculations**: For $v(t) = V_m\\cos(\\omega t)$ and $i(t) = I_m\\cos(\\omega t - \\phi)$:\n\n$$p(t) = \\frac{V_m I_m}{2}[\\cos\\phi + \\cos(2\\omega t - \\phi)]$$\n\nThe DC term $\\frac{V_m I_m}{2}\\cos\\phi$ is the average power.\n\n- **RMS values**: The identity $\\cos^2\\theta = \\frac{1}{2}(1 + \\cos 2\\theta)$ explains why $V_{rms} = V_m/\\sqrt{2}$.\n\n- **Phase shifts**: $\\cos\\theta = \\sin(\\theta + 90°)$ — capacitor current leads voltage by 90°.\n"
+            },
+            {
+              "name": "Unit conversions",
+              "notes": "**SI Prefixes for EE**\n\n| Prefix | Symbol | Factor | Example |\n|--------|--------|--------|---------|\n| giga | G | $10^{9}$ | GHz |\n| mega | M | $10^{6}$ | MHz, MΩ |\n| kilo | k | $10^{3}$ | kHz, kΩ |\n| milli | m | $10^{-3}$ | mA, mV |\n| micro | μ | $10^{-6}$ | μF, μH |\n| nano | n | $10^{-9}$ | nF, ns |\n| pico | p | $10^{-12}$ | pF |\n\n**Decibel (dB) Calculations**\n\n*Power ratio:*\n$$dB = 10\\log_{10}\\left(\\frac{P_2}{P_1}\\right)$$\n\n*Voltage ratio (equal impedances):*\n$$dB = 20\\log_{10}\\left(\\frac{V_2}{V_1}\\right)$$\n\n**Critical values to memorize:**\n\n| dB | Power | Voltage |\n|----|-------|---------|\n| **3 dB** | **2×** | 1.414× |\n| **6 dB** | 4× | **2×** |\n| 10 dB | 10× | 3.16× |\n| 20 dB | 100× | 10× |\n| -3 dB | 0.5× | 0.707× |\n\n**Key insight**: +3 dB = double power; +6 dB = double voltage\n\n![Logarithmic scale](https://commons.wikimedia.org/wiki/Special:FilePath/Logarithmic_scale.svg)\n\n**Reference levels:**\n- **dBm**: 0 dBm = 1 mW (used in RF)\n- **dBV**: 0 dBV = 1 V\n\n**Frequency conversions:**\n\n$$f = \\frac{1}{T}, \\quad \\omega = 2\\pi f \\text{ (rad/s)}$$\n\nQuick ref: 60 Hz → $\\omega$ = 377 rad/s (mains frequency)\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "Khan Academy Algebra",
+              "url": "https://www.khanacademy.org/math/algebra"
+            },
+            {
+              "label": "Khan Academy Trig",
+              "url": "https://www.khanacademy.org/math/trigonometry"
+            }
+          ]
+        },
+        {
+          "id": "calculus",
+          "title": "Calculus",
+          "description": "How circuits change over time. Derivatives describe capacitor/inductor behavior, integrals calculate energy and charge. Differential equations model real circuit dynamics.",
+          "prerequisites": [
+            "fundamentals/algebra-trig/Algebra & Trigonometry"
+          ],
+          "outcomes": [
+            "Differentiate and integrate common functions",
+            "Solve first-order differential equations",
+            "Apply calculus to analyze changing quantities"
+          ],
+          "concepts": [
+            {
+              "name": "Differentiation",
+              "notes": "Differentiation describes how quantities change — essential for understanding capacitor and inductor behavior.\n\n![Tangent line showing derivative as slope](https://commons.wikimedia.org/wiki/Special:FilePath/Tangent_to_a_curve.svg)\n\n**Key Rules**\n\n*Power Rule:* $\\frac{d}{dx}[x^n] = nx^{n-1}$\n\n*Chain Rule:* $\\frac{d}{dx}[f(g(x))] = f'(g(x)) \\cdot g'(x)$\n\n*Product Rule:* $\\frac{d}{dx}[uv] = u\\frac{dv}{dx} + v\\frac{du}{dx}$\n\n*Exponential:* $\\frac{d}{dx}[e^{ax}] = ae^{ax}$\n\n*Trigonometric:*\n$$\\frac{d}{dt}[\\sin(\\omega t)] = \\omega\\cos(\\omega t)$$\n$$\\frac{d}{dt}[\\cos(\\omega t)] = -\\omega\\sin(\\omega t)$$\n\n**Capacitor Behavior**\n\n$$\\boxed{i = C\\frac{dv}{dt}}$$\n\nCurrent through a capacitor is proportional to the *rate of change* of voltage.\n- If voltage is constant (DC steady state): $i = 0$ — capacitor acts as **open circuit**\n- Voltage cannot change instantaneously (would require infinite current)\n\n**Inductor Behavior**\n\n$$\\boxed{v = L\\frac{di}{dt}}$$\n\nVoltage across an inductor is proportional to the *rate of change* of current.\n- If current is constant (DC steady state): $v = 0$ — inductor acts as **short circuit**\n- Current cannot change instantaneously (would require infinite voltage)\n\n**Practical insight**: These relationships explain why capacitors block DC but pass AC, and why inductors do the opposite.\n"
+            },
+            {
+              "name": "Integration",
+              "notes": "Integration calculates accumulated quantities — charge, energy, and average values.\n\n![Integral as area under curve](https://commons.wikimedia.org/wiki/Special:FilePath/Integral_as_region_under_curve.svg)\n\n**Key Rules**\n\n*Power Rule:* $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$ (for $n \\neq -1$)\n\n*Exponential:* $\\int e^{ax}\\,dx = \\frac{1}{a}e^{ax} + C$\n\n*Trigonometric:*\n$$\\int \\sin(\\omega t)\\,dt = -\\frac{1}{\\omega}\\cos(\\omega t) + C$$\n$$\\int \\cos(\\omega t)\\,dt = \\frac{1}{\\omega}\\sin(\\omega t) + C$$\n\n**Energy Stored in a Capacitor**\n\nStarting from $p = vi$ and $i = C\\frac{dv}{dt}$:\n\n$$\\boxed{E = \\frac{1}{2}CV^2}$$\n\nEnergy is stored in the electric field between the plates.\n\n**Energy Stored in an Inductor**\n\n$$\\boxed{E = \\frac{1}{2}LI^2}$$\n\nEnergy is stored in the magnetic field around the coil.\n\n**Charge from Current**\n\nSince $i = \\frac{dq}{dt}$:\n\n$$\\boxed{Q = \\int i\\,dt}$$\n\n**Average Value of a Periodic Signal**\n\n$$f_{avg} = \\frac{1}{T}\\int_0^T f(t)\\,dt$$\n\nFor a sinusoid: average is zero (symmetric about x-axis).\nFor $\\sin^2$: average is $\\frac{1}{2}$ — this is why $V_{rms} = V_m/\\sqrt{2}$.\n"
+            },
+            {
+              "name": "ODEs",
+              "notes": "First-order ordinary differential equations model RC and RL circuit transients.\n\n**RC Circuit (Capacitor Charging)**\n\nApplying KVL: $V_s = RC\\frac{dv_C}{dt} + v_C$\n\n$$\\boxed{\\frac{dv_C}{dt} + \\frac{v_C}{RC} = \\frac{V_s}{RC}}$$\n\n*Solution (step input):*\n$$v_C(t) = V_s\\left(1 - e^{-t/RC}\\right)$$\n\n![RC capacitor voltage response](https://commons.wikimedia.org/wiki/Special:FilePath/Series_RC_capacitor_voltage.svg)\n\n*Time constant:* $\\boxed{\\tau = RC}$\n\n**RL Circuit (Inductor Current)**\n\n$$\\boxed{\\frac{di}{dt} + \\frac{R}{L}i = \\frac{V_s}{L}}$$\n\n*Solution (step input):*\n$$i(t) = \\frac{V_s}{R}\\left(1 - e^{-Rt/L}\\right)$$\n\n*Time constant:* $\\boxed{\\tau = \\frac{L}{R}}$\n\n**Universal Solution Pattern**\n\nFor any first-order system:\n$$x(t) = x_{final} + (x_{initial} - x_{final})e^{-t/\\tau}$$\n\n**The 5τ Rule**\n\n| Time | % of Final |\n|------|-----------|\n| 1τ | 63.2% |\n| 2τ | 86.5% |\n| 3τ | 95.0% |\n| **5τ** | **99.3%** |\n\nAfter **5 time constants**, the transient is essentially complete. This is a practical rule for estimating settling time.\n\n**Why this matters**: When you flip a switch in a circuit, nothing changes instantly. The time constant tells you how fast the circuit responds.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "MIT OCW 18.01",
+              "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+            },
+            {
+              "label": "3Blue1Brown Essence of Calculus",
+              "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr"
+            },
+            {
+              "label": "Paul's Online Notes",
+              "url": "https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx"
+            }
+          ]
+        },
+        {
+          "id": "linear-algebra",
+          "title": "Linear Algebra",
+          "description": "Enables systematic circuit analysis. Matrix methods solve complex multi-loop circuits, eigenvalues appear in stability analysis. Critical for signals, systems, and control theory later.",
+          "prerequisites": [
+            "fundamentals/algebra-trig/Algebra",
+            "fundamentals/calculus/Calculus basics"
+          ],
+          "outcomes": [
+            "Perform matrix operations and find inverses",
+            "Solve systems of linear equations",
+            "Calculate and interpret eigenvalues"
+          ],
+          "concepts": [
+            {
+              "name": "Matrix operations",
+              "notes": "Matrices provide systematic methods for solving multi-loop circuits.\n\n**Matrix Addition/Subtraction**\n\nAdd corresponding elements:\n$$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} + \\begin{bmatrix} e & f \\\\ g & h \\end{bmatrix} = \\begin{bmatrix} a+e & b+f \\\\ c+g & d+h \\end{bmatrix}$$\n\n**Matrix Multiplication**\n\nFor $\\mathbf{C} = \\mathbf{A}\\mathbf{B}$, element $c_{ij}$ is the dot product of row $i$ of A with column $j$ of B:\n$$c_{ij} = \\sum_{k} a_{ik}b_{kj}$$\n\n![Matrix multiplication diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram_2.svg)\n\n**Important**: Matrix multiplication is *not* commutative: $\\mathbf{AB} \\neq \\mathbf{BA}$ in general.\n\n**2×2 Matrix Inverse**\n\n$$\\mathbf{A}^{-1} = \\frac{1}{ad-bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$$\n\nThe inverse exists only if determinant $(ad-bc) \\neq 0$.\n\n**Circuit Analysis Application**\n\nNodal or mesh analysis produces systems like $\\mathbf{Y}\\mathbf{V} = \\mathbf{I}$\n\nSolution: $\\mathbf{V} = \\mathbf{Y}^{-1}\\mathbf{I}$\n\nFor larger circuits, use Gaussian elimination or computational tools.\n"
+            },
+            {
+              "name": "Determinants",
+              "notes": "Determinants tell us if a system has a unique solution and enable Cramer's Rule.\n\n**2×2 Determinant**\n\n$$\\det\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = ad - bc$$\n\n![Determinant as parallelogram area](https://commons.wikimedia.org/wiki/Special:FilePath/Area_parallellogram_as_determinant.svg)\n\n**3×3 Determinant** (expansion by first row)\n\n$$\\det\\begin{bmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{bmatrix} = a(ei-fh) - b(di-fg) + c(dh-eg)$$\n\n**Cramer's Rule**\n\nFor system $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$:\n$$x_i = \\frac{\\det(\\mathbf{A}_i)}{\\det(\\mathbf{A})}$$\n\nwhere $\\mathbf{A}_i$ is matrix $\\mathbf{A}$ with column $i$ replaced by $\\mathbf{b}$.\n\n**When to use**: Practical for 2×2 and 3×3 systems. For larger systems, use Gaussian elimination or software.\n\n**Circuit interpretation**: If $\\det(\\mathbf{A}) = 0$, the circuit equations are dependent — usually indicates a modeling error.\n"
+            },
+            {
+              "name": "Eigenvalues",
+              "notes": "Eigenvalues predict system stability and natural response behavior.\n\n**Definition**\n\nFor matrix $\\mathbf{A}$, eigenvalue $\\lambda$ and eigenvector $\\mathbf{v}$ satisfy:\n$$\\mathbf{A}\\mathbf{v} = \\lambda\\mathbf{v}$$\n\nEigenvalues are roots of the *characteristic equation*:\n$$\\det(\\mathbf{A} - \\lambda\\mathbf{I}) = 0$$\n\n![Eigenvalue equation visualization](https://commons.wikimedia.org/wiki/Special:FilePath/Eigenvalue_equation.svg)\n\n**Stability Analysis**\n\nFor a system described by $\\frac{d\\mathbf{x}}{dt} = \\mathbf{A}\\mathbf{x}$:\n\n| Eigenvalue Type | System Behavior |\n|-----------------|-----------------|\n| All Re{λ} < 0 | **Stable** (decays to zero) |\n| Any Re{λ} > 0 | **Unstable** (grows unbounded) |\n| Pure imaginary | Oscillates (marginally stable) |\n\n**RLC Circuit Connection**\n\nFor a series RLC circuit, the characteristic equation is:\n$$s^2 + \\frac{R}{L}s + \\frac{1}{LC} = 0$$\n\nThe roots (eigenvalues) determine:\n- **Overdamped**: Two real negative roots\n- **Critically damped**: One repeated real root\n- **Underdamped**: Complex conjugate pair (oscillation)\n\nThis is why eigenvalues matter — they tell you how your circuit will naturally respond.\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "MIT OCW 18.06",
+              "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+            },
+            {
+              "label": "3Blue1Brown Essence of Linear Algebra",
+              "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuit-fundamentals",
+      "title": "Circuit Fundamentals",
+      "items": [
+        {
+          "id": "dc-circuits",
+          "title": "DC Circuit Analysis",
+          "description": "Your first real circuits. Master voltage, current, and resistance relationships. Kirchhoff's laws let you analyze any circuit; Thevenin/Norton simplify complex networks into simple equivalents.",
+          "prerequisites": [
+            "fundamentals/algebra-trig/Algebra",
+            "Basic physics (voltage, current concepts)"
+          ],
+          "outcomes": [
+            "Apply Ohm's law to calculate V, I, R",
+            "Use KVL and KCL to analyze multi-loop circuits",
+            "Find Thevenin and Norton equivalents",
+            "Calculate power dissipation"
+          ],
+          "concepts": [
+            {
+              "name": "Ohm's Law",
+              "notes": "The fundamental relationship between voltage, current, and resistance.\n\n$$\\boxed{V = IR}$$\n\n![Ohm's Law triangle](https://commons.wikimedia.org/wiki/Special:FilePath/Ohm's_law_triangle.svg)\n\n**The Variables**\n\n- **V** = Voltage in Volts (V) — the \"push\" driving current\n- **I** = Current in Amperes (A) — the flow of charge\n- **R** = Resistance in Ohms (Ω) — opposition to current flow\n\n**Rearranged Forms**\n\n$$I = \\frac{V}{R} \\qquad R = \\frac{V}{I}$$\n\n**Power Relations**\n\nPower can be calculated three ways:\n$$P = IV = I^2R = \\frac{V^2}{R}$$\n\n**Practical Example**\n\nA 12V battery connected to a 4Ω resistor:\n- Current: $I = 12/4 = 3$ A\n- Power: $P = 12 \\times 3 = 36$ W (dissipated as heat)\n\n**Limitations**\n\nOhm's Law assumes:\n- Linear (constant) resistance\n- Temperature doesn't change significantly\n- DC or instantaneous AC values\n\nNon-ohmic devices (diodes, transistors) don't follow this linear relationship.\n\nFor more examples, see [SparkFun: Voltage, Current, Resistance](https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law).\n"
+            },
+            {
+              "name": "KVL & KCL",
+              "notes": "Kirchhoff's Laws are the foundation for analyzing any circuit.\n\n**Kirchhoff's Voltage Law (KVL)**\n\n*The sum of voltages around any closed loop equals zero.*\n\n$$\\sum V_{loop} = 0$$\n\nThink of it as conservation of energy: a charge gains and loses energy around a loop, returning to its starting potential.\n\n![Kirchhoff's Voltage Law](https://commons.wikimedia.org/wiki/Special:FilePath/Kirchhoff_voltage_law.svg)\n\n**Sign convention**: \n- Voltage *rise* (− to +): positive\n- Voltage *drop* (+ to −): negative\n\n**Kirchhoff's Current Law (KCL)**\n\n*The sum of currents entering any node equals zero.*\n\n$$\\sum I_{node} = 0$$\n\nThink of it as conservation of charge: current in = current out.\n\n![Kirchhoff's Current Law](https://commons.wikimedia.org/wiki/Special:FilePath/KCL_-_Kirchhoff's_circuit_laws.svg)\n\n**Sign convention**:\n- Current *entering* node: positive\n- Current *leaving* node: negative\n\n**Example: Simple Loop**\n\nFor a battery ($V_s$) with two resistors ($R_1$, $R_2$) in series:\n\nKVL: $-V_s + V_1 + V_2 = 0$\n\nTherefore: $V_s = IR_1 + IR_2 = I(R_1 + R_2)$\n\nThis gives us the series resistance formula: $R_{total} = R_1 + R_2$\n\n**Practical tip**: Label all currents and voltages with assumed directions first. If you get a negative answer, the actual direction is opposite to your assumption.\n"
+            },
+            {
+              "name": "Thevenin & Norton",
+              "notes": "These theorems let you simplify complex networks into simple equivalents.\n\n**Thevenin's Theorem**\n\nAny linear circuit with two terminals can be replaced by:\n- A voltage source $V_{th}$ in series with\n- A resistance $R_{th}$\n\n![Thevenin equivalent circuit](https://commons.wikimedia.org/wiki/Special:FilePath/Thevenin_equivalent_circuit.svg)\n\n**Norton's Theorem**\n\nSame circuit can also be replaced by:\n- A current source $I_N$ in parallel with\n- A resistance $R_N$\n\n**The Equivalence**\n\n$$V_{th} = I_N \\cdot R_N \\qquad I_N = \\frac{V_{th}}{R_{th}} \\qquad R_{th} = R_N$$\n\n**Finding Thevenin Equivalent — Step by Step**\n\n1. **Remove the load** from terminals A-B\n2. **Find $V_{th}$**: Calculate open-circuit voltage between A-B\n3. **Find $R_{th}$**: Either:\n   - Deactivate sources (V→short, I→open) and find equivalent R, or\n   - Use $R_{th} = V_{OC}/I_{SC}$\n4. **Draw equivalent**: $V_{th}$ in series with $R_{th}$\n\n**Maximum Power Transfer**\n\nPower to load is maximized when:\n$$R_{load} = R_{th}$$\n\nMaximum power delivered:\n$$P_{max} = \\frac{V_{th}^2}{4R_{th}}$$\n\n**Why this matters**: Thevenin equivalents simplify analysis when you need to test different loads on the same circuit — you only solve the complex part once.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "MIT OCW 6.002",
+              "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"
+            },
+            {
+              "label": "All About Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/direct-current/"
+            }
+          ],
+          "interactive": [
+            {
+              "type": "circuit-sim",
+              "lesson": "circuits/fundamentals/ohms-law",
+              "label": "Explore Ohm's law →"
+            },
+            {
+              "type": "circuit-sim",
+              "lesson": "circuits/fundamentals/kvl-kcl",
+              "label": "Try Kirchhoff's laws →"
+            },
+            {
+              "type": "circuit-sim",
+              "lesson": "circuits/fundamentals/voltage-divider",
+              "label": "Try the voltage divider →"
+            }
+          ]
+        },
+        {
+          "id": "ac-circuits",
+          "title": "AC Circuit Analysis",
+          "description": "Real-world power is AC. Phasors turn differential equations into algebra, impedance extends Ohm's law to capacitors and inductors. Foundation for power systems and signal processing.",
+          "prerequisites": [
+            "fundamentals/dc-circuits/DC Circuits",
+            "fundamentals/calculus/Calculus",
+            "Complex numbers"
+          ],
+          "outcomes": [
+            "Convert time-domain signals to phasors",
+            "Calculate impedance of RLC combinations",
+            "Analyze resonant circuits",
+            "Calculate real, reactive, and apparent power"
+          ],
+          "concepts": [
+            {
+              "name": "Phasors",
+              "notes": "Phasors transform sinusoidal time-domain signals into complex numbers, turning calculus into algebra.\n\n**The Core Idea**\n\nAny sinusoid $v(t) = V_m\\cos(\\omega t + \\phi)$ can be represented as:\n\n$$\\mathbf{V} = V_m\\angle\\phi = V_m e^{j\\phi}$$\n\nThe phasor captures amplitude ($V_m$) and phase ($\\phi$) — frequency ($\\omega$) is implicit and must be the same for all phasors in the analysis.\n\n![Phasor as rotating vector](https://commons.wikimedia.org/wiki/Special:FilePath/Phasor.svg)\n\n**Why Phasors Work**\n\nEuler's formula: $e^{j\\omega t} = \\cos(\\omega t) + j\\sin(\\omega t)$\n\nSo: $v(t) = \\text{Re}\\{V_m e^{j\\phi} e^{j\\omega t}\\} = \\text{Re}\\{\\mathbf{V} e^{j\\omega t}\\}$\n\n**The Killer Advantage**\n\nDifferentiation becomes multiplication:\n$$\\frac{d}{dt} \\rightarrow j\\omega$$\n\nIntegration becomes division:\n$$\\int dt \\rightarrow \\frac{1}{j\\omega}$$\n\n**Phasor Arithmetic**\n\n- Addition: Convert to rectangular, add real and imaginary parts\n- Multiplication: Multiply magnitudes, add angles\n- Division: Divide magnitudes, subtract angles\n\n**Converting Back to Time Domain**\n\nFrom phasor $\\mathbf{V} = V_m\\angle\\phi$:\n$$v(t) = V_m\\cos(\\omega t + \\phi)$$\n\nRemember to include $\\omega$ which was \"hidden\" during phasor analysis.\n"
+            },
+            {
+              "name": "Impedance",
+              "notes": "Impedance extends Ohm's Law to AC circuits, relating phasor voltage to phasor current.\n\n$$\\boxed{\\mathbf{Z} = \\frac{\\mathbf{V}}{\\mathbf{I}}}$$\n\n**Component Impedances**\n\n| Component | Impedance | Phase |\n|-----------|-----------|-------|\n| Resistor | $Z_R = R$ | 0° (V and I in phase) |\n| Capacitor | $Z_C = \\frac{1}{j\\omega C} = -\\frac{j}{\\omega C}$ | −90° (I leads V) |\n| Inductor | $Z_L = j\\omega L$ | +90° (V leads I) |\n\n![General AC circuit](https://commons.wikimedia.org/wiki/Special:FilePath/General_AC_circuit.svg)\n\n**Impedance in Rectangular Form**\n\n$$Z = R + jX$$\n\nwhere $R$ = resistance (real part) and $X$ = reactance (imaginary part).\n\n- $X > 0$: Inductive (current lags)\n- $X < 0$: Capacitive (current leads)\n\n**Impedance in Polar Form**\n\n$$Z = |Z|\\angle\\theta$$\n\nwhere $|Z| = \\sqrt{R^2 + X^2}$ and $\\theta = \\arctan(X/R)$\n\n**Series and Parallel Combinations**\n\n*Series:* $Z_{total} = Z_1 + Z_2 + Z_3 + ...$\n\n*Parallel:* $\\frac{1}{Z_{total}} = \\frac{1}{Z_1} + \\frac{1}{Z_2} + ...$\n\nSame rules as resistors, but with complex arithmetic!\n"
+            },
+            {
+              "name": "Resonance",
+              "notes": "Resonance occurs when inductive and capacitive reactances cancel — circuits exhibit maximum or minimum impedance.\n\n**Series RLC Resonance**\n\nAt resonance: $X_L = X_C$\n\n$$\\omega_0 L = \\frac{1}{\\omega_0 C}$$\n\nSolving: $\\boxed{f_0 = \\frac{1}{2\\pi\\sqrt{LC}}}$\n\nAt resonance:\n- Impedance is minimum ($Z = R$)\n- Current is maximum\n- Voltage across L and C can exceed source voltage!\n\n**Parallel RLC Resonance**\n\nAt resonance:\n- Impedance is maximum\n- Current from source is minimum\n- Current circulates between L and C\n\n![Resonant frequency amplitude](https://commons.wikimedia.org/wiki/Special:FilePath/Resonant_frequency_amplitude.svg)\n\n**Quality Factor (Q)**\n\n$$Q = \\frac{f_0}{\\Delta f} = \\frac{\\omega_0 L}{R} = \\frac{1}{\\omega_0 CR}$$\n\nHigher Q means:\n- Sharper resonance peak\n- Narrower bandwidth\n- More frequency selective\n\n**Bandwidth**\n\n$$BW = \\frac{f_0}{Q}$$\n\nThe range of frequencies where response is within 3dB of peak.\n\n**Applications**\n\n- Radio tuning circuits (select one station)\n- Filters (bandpass, notch)\n- Oscillators\n"
+            },
+            {
+              "name": "Power factor",
+              "notes": "Power factor measures how effectively a load converts current into useful work.\n\n**AC Power Types**\n\n| Power | Symbol | Unit | Formula |\n|-------|--------|------|---------|\n| Real (Active) | P | Watts (W) | $P = VI\\cos\\phi$ |\n| Reactive | Q | VAR | $Q = VI\\sin\\phi$ |\n| Apparent | S | VA | $S = VI$ |\n\n**The Power Triangle**\n\n![Power triangle](https://commons.wikimedia.org/wiki/Special:FilePath/Power_Triangle_01.svg)\n\n$$S^2 = P^2 + Q^2$$\n\n$$\\boxed{S = P + jQ}$$\n\n**Power Factor**\n\n$$\\boxed{PF = \\cos\\phi = \\frac{P}{S}}$$\n\nwhere $\\phi$ is the angle between voltage and current.\n\n- $PF = 1$: Purely resistive (ideal)\n- $PF < 1$ lagging: Inductive load (most motors)\n- $PF < 1$ leading: Capacitive load\n\n**Why Power Factor Matters**\n\nLow PF means:\n- Higher current for same real power\n- Larger wires needed\n- More losses ($I^2R$)\n- Utility penalties for industrial customers\n\n**Power Factor Correction**\n\nAdd capacitors in parallel with inductive loads to cancel reactive power:\n\n$$C = \\frac{Q_{correction}}{\\omega V^2}$$\n\nTarget: $PF \\geq 0.95$ for most industrial applications.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "MIT OCW 6.002",
+              "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"
+            },
+            {
+              "label": "All About Circuits AC",
+              "url": "https://www.allaboutcircuits.com/textbook/alternating-current/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electromagnetism",
+      "title": "Electromagnetism",
+      "items": [
+        {
+          "id": "electric-fields",
+          "title": "Electric Fields & Potential",
+          "description": "Understand how charges create fields and how fields create forces. Coulomb's law, electric potential, and capacitance all stem from this. Essential for understanding how capacitors store energy.",
+          "prerequisites": [
+            "fundamentals/calculus/Calculus basics",
+            "Basic physics"
+          ],
+          "outcomes": [
+            "Calculate electric field from charge distributions",
+            "Relate electric potential to field",
+            "Apply Gauss's law to symmetric geometries",
+            "Calculate capacitance of simple structures"
+          ],
+          "concepts": [
+            {
+              "name": "Coulomb's law",
+              "notes": "Coulomb's Law describes the force between electric charges — the foundation of electrostatics.\n\n**The Law**\n\n$$\\boxed{F = k\\frac{q_1 q_2}{r^2}}$$\n\nwhere:\n- $F$ = force in Newtons (N)\n- $k = 8.99 \\times 10^9$ N·m²/C² (Coulomb's constant)\n- $q_1, q_2$ = charges in Coulombs (C)\n- $r$ = distance between charges in meters (m)\n\n**Alternative form** using permittivity:\n\n$$F = \\frac{q_1 q_2}{4\\pi\\varepsilon_0 r^2}$$\n\nwhere $\\varepsilon_0 = 8.854 \\times 10^{-12}$ F/m (permittivity of free space)\n\n**Key Properties**\n\n- Like charges repel, opposite charges attract\n- Force is along the line connecting the charges\n- Inverse-square relationship: double distance → quarter force\n- Superposition: Total force = vector sum of individual forces\n\n**Electric Field**\n\nForce per unit charge:\n\n$$\\mathbf{E} = \\frac{\\mathbf{F}}{q} = k\\frac{Q}{r^2}\\hat{r}$$\n\nUnits: Volts per meter (V/m) or Newtons per Coulomb (N/C)\n\n![Electric field from positive and negative charges](https://commons.wikimedia.org/wiki/Special:FilePath/VFPt_charges_plus_minus.svg)\n\n**Point Charge Field**\n\n$$E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$$\n\nField points radially outward from positive charges, inward toward negative.\n\n**Why this matters for EE**: Electric fields exist between capacitor plates, in semiconductors, and around any charged conductor. Understanding fields helps you understand how components actually work.\n"
+            },
+            {
+              "name": "Electric potential",
+              "notes": "Electric potential is the \"voltage landscape\" — energy per unit charge at a point.\n\n**Definition**\n\n$$V = \\frac{U}{q} = -\\int \\mathbf{E} \\cdot d\\mathbf{l}$$\n\nUnits: Volts (V) = Joules per Coulomb (J/C)\n\n**Potential from Point Charge**\n\n$$V = \\frac{kQ}{r} = \\frac{Q}{4\\pi\\varepsilon_0 r}$$\n\nNote: Falls off as $1/r$, not $1/r^2$ like the field.\n\n**Potential Difference (Voltage)**\n\n$$V_{ab} = V_a - V_b = -\\int_b^a \\mathbf{E} \\cdot d\\mathbf{l}$$\n\nThis is what voltmeters measure!\n\n**Relationship to Electric Field**\n\n$$\\mathbf{E} = -\\nabla V = -\\frac{dV}{dx}\\hat{x} - \\frac{dV}{dy}\\hat{y} - \\frac{dV}{dz}\\hat{z}$$\n\nIn 1D: $E = -\\frac{dV}{dx}$\n\nField points from high to low potential (downhill on the voltage landscape).\n\n**Equipotential Surfaces**\n\n![Equipotential lines around charges](https://commons.wikimedia.org/wiki/Special:FilePath/Equipotential_by_Zureks.png)\n\n- Lines/surfaces of constant voltage\n- Always perpendicular to electric field lines\n- No work done moving charge along an equipotential\n\n**Energy Stored**\n\nWork to move charge $q$ through potential difference $V$:\n$$W = qV$$\n\nThis is why $1 \\text{ eV} = 1.6 \\times 10^{-19}$ J (energy gained by electron through 1V).\n"
+            },
+            {
+              "name": "Gauss's law",
+              "notes": "Gauss's Law relates electric flux through a surface to the enclosed charge — powerful for symmetric geometries.\n\n**The Law**\n\n$$\\boxed{\\oint \\mathbf{E} \\cdot d\\mathbf{A} = \\frac{Q_{enc}}{\\varepsilon_0}}$$\n\nThe total electric flux through any closed surface equals the enclosed charge divided by $\\varepsilon_0$.\n\n**Electric Flux**\n\n$$\\Phi_E = \\int \\mathbf{E} \\cdot d\\mathbf{A} = EA\\cos\\theta$$\n\nFor uniform field perpendicular to surface: $\\Phi_E = EA$\n\nUnits: V·m or N·m²/C\n\n![Electric flux through a surface](https://commons.wikimedia.org/wiki/Special:FilePath/Electric-flux-surface-example.svg)\n\n**Using Gauss's Law**\n\n1. Identify symmetry (spherical, cylindrical, planar)\n2. Choose Gaussian surface matching the symmetry\n3. On this surface, $E$ is constant and parallel (or perpendicular) to $d\\mathbf{A}$\n4. Solve for $E$\n\n**Common Results**\n\n*Infinite line charge (λ C/m):*\n$$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$$\n\n*Infinite plane (σ C/m²):*\n$$E = \\frac{\\sigma}{2\\varepsilon_0}$$\n\n*Spherical shell (outside):*\n$$E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$$ (same as point charge!)\n\n**Key Insight**\n\nInside a conductor at equilibrium:\n- $E = 0$ (no field inside)\n- All excess charge resides on the surface\n- Surface is an equipotential\n\nThis is why coaxial cables shield signals and Faraday cages work!\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "Khan Academy Electrostatics",
+              "url": "https://www.khanacademy.org/science/physics/electric-charge-electric-force-and-voltage"
+            },
+            {
+              "label": "HyperPhysics E&M",
+              "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/emcon.html"
+            }
+          ]
+        },
+        {
+          "id": "magnetic-fields",
+          "title": "Magnetic Fields & Induction",
+          "description": "Magnetic forces drive motors, Faraday's law explains transformers and generators. Inductance is just stored magnetic energy.",
+          "prerequisites": [
+            "fundamentals/electric-fields/Electric Fields",
+            "fundamentals/calculus/Calculus"
+          ],
+          "outcomes": [
+            "Calculate magnetic force on moving charges and currents",
+            "Apply Faraday's law to find induced EMF",
+            "Use Lenz's law to determine induced current direction",
+            "Calculate inductance of simple geometries"
+          ],
+          "concepts": [
+            {
+              "name": "Magnetic force",
+              "notes": "Moving charges experience forces in magnetic fields — the basis for motors and deflection.\n\n**Force on Moving Charge**\n\n$$\\boxed{\\mathbf{F} = q\\mathbf{v} \\times \\mathbf{B}}$$\n\nMagnitude: $F = qvB\\sin\\theta$\n\nwhere:\n- $q$ = charge (C)\n- $v$ = velocity (m/s)\n- $B$ = magnetic field (Tesla, T)\n- $\\theta$ = angle between $\\mathbf{v}$ and $\\mathbf{B}$\n\n**Key Properties**\n\n- Force is perpendicular to both velocity and field\n- Stationary charges feel no magnetic force\n- Magnetic force does no work (changes direction, not speed)\n\n**Right-Hand Rule**\n\n![Right-hand rule for magnetic force](https://commons.wikimedia.org/wiki/Special:FilePath/Regla_mano_derecha_Laplace.svg)\n\nPoint fingers in direction of $\\mathbf{v}$, curl toward $\\mathbf{B}$, thumb points in direction of $\\mathbf{F}$ (for positive charge).\n\n**Force on Current-Carrying Wire**\n\n$$\\mathbf{F} = I\\mathbf{L} \\times \\mathbf{B}$$\n\nMagnitude: $F = BIL\\sin\\theta$\n\nThis is how motors work — current in a magnetic field produces force.\n\n**Magnetic Field Sources**\n\n*Long straight wire:*\n$$B = \\frac{\\mu_0 I}{2\\pi r}$$\n\n*Center of circular loop:*\n$$B = \\frac{\\mu_0 I}{2R}$$\n\n*Inside solenoid:*\n$$B = \\mu_0 n I$$\n\nwhere $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m and $n$ = turns per meter.\n"
+            },
+            {
+              "name": "Faraday's law",
+              "notes": "Changing magnetic flux induces voltage — the principle behind transformers, generators, and inductors.\n\n**Faraday's Law**\n\n$$\\boxed{\\mathcal{E} = -\\frac{d\\Phi_B}{dt}}$$\n\nInduced EMF equals the negative rate of change of magnetic flux.\n\n![Faraday's EMF experiment](https://commons.wikimedia.org/wiki/Special:FilePath/Faraday_emf_experiment.svg)\n\n**Magnetic Flux**\n\n$$\\Phi_B = \\int \\mathbf{B} \\cdot d\\mathbf{A} = BA\\cos\\theta$$\n\nUnits: Weber (Wb) = T·m²\n\n**For N-turn Coil**\n\n$$\\mathcal{E} = -N\\frac{d\\Phi_B}{dt}$$\n\nMore turns = more voltage!\n\n**Ways to Change Flux**\n\nFlux can change by varying:\n1. Magnetic field strength $B$\n2. Area of the loop $A$\n3. Angle between $\\mathbf{B}$ and $\\mathbf{A}$\n\n**Generator Principle**\n\nRotating coil in magnetic field:\n$$\\Phi_B = BA\\cos(\\omega t)$$\n$$\\mathcal{E} = NBA\\omega\\sin(\\omega t)$$\n\nThis produces AC voltage!\n\n**Transformer Principle**\n\nChanging current in primary creates changing flux:\n$$\\frac{V_2}{V_1} = \\frac{N_2}{N_1}$$\n\nStep-up: $N_2 > N_1$, Step-down: $N_2 < N_1$\n"
+            },
+            {
+              "name": "Lenz's law",
+              "notes": "Lenz's Law determines the direction of induced current — nature opposes change.\n\n**The Law**\n\n*The induced current flows in a direction that opposes the change in flux that produced it.*\n\nThis is why there's a negative sign in Faraday's law!\n\n![Lenz's law illustration](https://commons.wikimedia.org/wiki/Special:FilePath/Loi_de_Lenz.svg)\n\n**Applying Lenz's Law**\n\n1. Determine if flux through loop is increasing or decreasing\n2. Induced current creates a magnetic field to oppose this change\n3. Use right-hand rule to find current direction\n\n**Examples**\n\n*Magnet approaching coil (N pole first):*\n- Flux into coil increasing\n- Induced field opposes (points away from magnet)\n- Induced current flows counterclockwise (viewed from magnet)\n\n*Magnet leaving coil:*\n- Flux decreasing\n- Induced field tries to maintain flux\n- Current reverses direction\n\n**Energy Conservation**\n\nLenz's law is really conservation of energy:\n- If induced current aided the change, you'd get energy from nothing\n- Work must be done against the opposing force\n\n**Eddy Currents**\n\nInduced currents in bulk conductors:\n- Cause energy loss (heating)\n- Used for braking (magnetic brakes)\n- Reduced by laminating transformer cores\n"
+            },
+            {
+              "name": "Inductance",
+              "notes": "Inductance quantifies a circuit's opposition to current change — energy stored in magnetic fields.\n\n**Self-Inductance**\n\n$$\\boxed{v = L\\frac{di}{dt}}$$\n\nwhere $L$ = inductance in Henrys (H)\n\nAn inductor opposes changes in current by inducing a back-EMF.\n\n![Solenoid magnetic field](https://commons.wikimedia.org/wiki/Special:FilePath/VFPt_Solenoid_correct2.svg)\n\n**Energy Stored**\n\n$$\\boxed{E = \\frac{1}{2}LI^2}$$\n\nEnergy is stored in the magnetic field, not the wire itself.\n\n**Inductance of a Solenoid**\n\n$$L = \\frac{\\mu_0 N^2 A}{l}$$\n\nwhere:\n- $N$ = number of turns\n- $A$ = cross-sectional area\n- $l$ = length\n\nMore turns, larger area = more inductance.\n\n**Mutual Inductance**\n\nWhen flux from one coil links another:\n$$v_2 = M\\frac{di_1}{dt}$$\n\nCoupling coefficient: $k = \\frac{M}{\\sqrt{L_1 L_2}}$ (0 ≤ k ≤ 1)\n\n**Inductor Behavior Summary**\n\n| Condition | Inductor Acts Like |\n|-----------|-------------------|\n| DC steady state | Short circuit ($v = 0$) |\n| High frequency | Open circuit ($Z_L = j\\omega L$ large) |\n| Current change | Voltage source opposing change |\n\n**Practical Note**\n\nReal inductors have:\n- Wire resistance (series R)\n- Parasitic capacitance (parallel C)\n- Core losses (if magnetic core used)\n\nThese become significant at high frequencies.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "Khan Academy Magnetism",
+              "url": "https://www.khanacademy.org/science/physics/magnetic-forces-and-magnetic-fields"
+            },
+            {
+              "label": "HyperPhysics EM",
+              "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/emcon.html"
+            }
+          ]
+        },
+        {
+          "id": "maxwell-equations",
+          "title": "Maxwell's Equations",
+          "description": "The complete picture — four equations that unify all electromagnetic phenomena. Essential for RF, antennas, and understanding why circuits behave differently at high frequencies.",
+          "prerequisites": [
+            "Vector calculus",
+            "fundamentals/electric-fields/Electric Fields",
+            "fundamentals/magnetic-fields/Magnetic Fields"
+          ],
+          "outcomes": [
+            "State Maxwell's equations in differential and integral form",
+            "Derive the electromagnetic wave equation",
+            "Explain how changing E-fields create B-fields and vice versa"
+          ],
+          "concepts": [
+            {
+              "name": "Differential form",
+              "notes": "Maxwell's equations in differential form describe fields at a point — useful for deriving wave equations.\n\n**The Four Equations**\n\n*Gauss's Law (Electric):*\n$$\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}$$\nCharges are sources of electric field.\n\n*Gauss's Law (Magnetic):*\n$$\\nabla \\cdot \\mathbf{B} = 0$$\nNo magnetic monopoles exist.\n\n*Faraday's Law:*\n$$\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$$\nChanging magnetic field creates electric field.\n\n*Ampère-Maxwell Law:*\n$$\\nabla \\times \\mathbf{B} = \\mu_0\\mathbf{J} + \\mu_0\\varepsilon_0\\frac{\\partial \\mathbf{E}}{\\partial t}$$\nCurrent and changing electric field create magnetic field.\n\n**The Operators**\n\n*Divergence* ($\\nabla \\cdot$): Measures \"outflow\" from a point\n$$\\nabla \\cdot \\mathbf{F} = \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y} + \\frac{\\partial F_z}{\\partial z}$$\n\n*Curl* ($\\nabla \\times$): Measures \"rotation\" around a point\n\n**Maxwell's Key Contribution**\n\nThe displacement current term $\\varepsilon_0\\frac{\\partial \\mathbf{E}}{\\partial t}$ was Maxwell's addition. Without it, the equations wouldn't predict electromagnetic waves!\n"
+            },
+            {
+              "name": "Integral form",
+              "notes": "Maxwell's equations in integral form relate fields to charges and currents over regions — often easier to apply.\n\n**The Four Equations**\n\n*Gauss's Law (Electric):*\n$$\\oint \\mathbf{E} \\cdot d\\mathbf{A} = \\frac{Q_{enc}}{\\varepsilon_0}$$\nElectric flux through closed surface = enclosed charge / ε₀\n\n*Gauss's Law (Magnetic):*\n$$\\oint \\mathbf{B} \\cdot d\\mathbf{A} = 0$$\nMagnetic flux through any closed surface = 0\n\n*Faraday's Law:*\n$$\\oint \\mathbf{E} \\cdot d\\mathbf{l} = -\\frac{d\\Phi_B}{dt}$$\nEMF around loop = negative rate of change of magnetic flux\n\n*Ampère-Maxwell Law:*\n$$\\oint \\mathbf{B} \\cdot d\\mathbf{l} = \\mu_0 I_{enc} + \\mu_0\\varepsilon_0\\frac{d\\Phi_E}{dt}$$\nMagnetic circulation = μ₀ × (conduction + displacement current)\n\n**Physical Meaning**\n\n| Equation | What It Says |\n|----------|--------------|\n| Gauss (E) | Charges create diverging E fields |\n| Gauss (B) | B field lines always close on themselves |\n| Faraday | Changing B creates circulating E |\n| Ampère-Maxwell | Current and changing E create circulating B |\n\n**Connection Between Forms**\n\nIntegral and differential forms are related by:\n- Divergence theorem: $\\oint \\mathbf{F} \\cdot d\\mathbf{A} = \\int (\\nabla \\cdot \\mathbf{F}) dV$\n- Stokes' theorem: $\\oint \\mathbf{F} \\cdot d\\mathbf{l} = \\int (\\nabla \\times \\mathbf{F}) \\cdot d\\mathbf{A}$\n"
+            },
+            {
+              "name": "Wave equation",
+              "notes": "Maxwell's equations predict electromagnetic waves — light, radio, WiFi are all the same phenomenon.\n\n**Derivation Sketch**\n\nIn free space ($\\rho = 0$, $\\mathbf{J} = 0$):\n\nTake curl of Faraday's law, substitute Ampère-Maxwell:\n\n$$\\nabla^2 \\mathbf{E} = \\mu_0\\varepsilon_0\\frac{\\partial^2 \\mathbf{E}}{\\partial t^2}$$\n\nThis is the **wave equation**!\n\n**Speed of Light**\n\nComparing to standard wave equation $\\nabla^2 f = \\frac{1}{v^2}\\frac{\\partial^2 f}{\\partial t^2}$:\n\n$$\\boxed{c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3 \\times 10^8 \\text{ m/s}}$$\n\nMaxwell calculated this in 1864 — it matched the measured speed of light, proving light is an EM wave!\n\n![Electromagnetic wave](https://commons.wikimedia.org/wiki/Special:FilePath/Electromagnetic_wave.svg)\n\n**Plane Wave Solution**\n\n$$\\mathbf{E} = E_0\\cos(kz - \\omega t)\\hat{x}$$\n$$\\mathbf{B} = B_0\\cos(kz - \\omega t)\\hat{y}$$\n\nwhere $k = \\omega/c = 2\\pi/\\lambda$\n\n**Key Properties**\n\n- E and B are perpendicular to each other\n- Both perpendicular to direction of propagation (transverse wave)\n- $E_0 = cB_0$\n- In phase, oscillating together\n\n**The Electromagnetic Spectrum**\n\n| Type | Frequency | Wavelength |\n|------|-----------|------------|\n| Radio | kHz–GHz | km–cm |\n| Microwave | GHz | cm–mm |\n| Infrared | THz | μm |\n| Visible | ~500 THz | 400–700 nm |\n| X-rays | ~10¹⁸ Hz | nm |\n\nAll travel at $c$ in vacuum — only frequency/wavelength differs!\n\n**Why This Matters for EE**\n\nAt \"low\" frequencies, circuits work. At high frequencies (RF, microwave), you must think in terms of waves, transmission lines, and antennas. Maxwell's equations are the bridge.\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "MIT OCW 8.03",
+              "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/"
+            },
+            {
+              "label": "3Blue1Brown Maxwell",
+              "url": "https://www.youtube.com/watch?v=ly4S0oi3Yz8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passive-components",
+      "title": "Passive Components",
+      "items": [
+        {
+          "id": "resistors",
+          "title": "Resistors",
+          "description": "The simplest component, but details matter. Learn to read color codes, choose appropriate power ratings, and understand tolerance. Know when to use precision vs. general-purpose.",
+          "prerequisites": [
+            "fundamentals/dc-circuits/DC Circuits"
+          ],
+          "outcomes": [
+            "Read resistor values from color codes",
+            "Calculate power dissipation and select appropriate wattage",
+            "Choose resistors based on tolerance requirements",
+            "Understand SMD package sizes"
+          ],
+          "concepts": [
+            {
+              "name": "Color codes",
+              "notes": "Resistor color bands encode resistance value and tolerance — essential for identifying components.\n\n![Resistor color code chart](https://commons.wikimedia.org/wiki/Special:FilePath/Resistor_Color_Code.svg)\n\n**4-Band Resistors**\n\n![4-band resistor example](https://commons.wikimedia.org/wiki/Special:FilePath/4-Band_Resistor.svg)\n\n| Band | Meaning |\n|------|---------|\n| 1st | First digit |\n| 2nd | Second digit |\n| 3rd | Multiplier (×10ⁿ) |\n| 4th | Tolerance |\n\n**5-Band Resistors** (precision)\n\n| Band | Meaning |\n|------|---------|\n| 1st | First digit |\n| 2nd | Second digit |\n| 3rd | Third digit |\n| 4th | Multiplier |\n| 5th | Tolerance |\n\n**Color Values**\n\n| Color | Digit | Multiplier | Tolerance |\n|-------|-------|------------|-----------|\n| Black | 0 | ×1 | — |\n| Brown | 1 | ×10 | ±1% |\n| Red | 2 | ×100 | ±2% |\n| Orange | 3 | ×1k | — |\n| Yellow | 4 | ×10k | — |\n| Green | 5 | ×100k | ±0.5% |\n| Blue | 6 | ×1M | ±0.25% |\n| Violet | 7 | ×10M | ±0.1% |\n| Gray | 8 | — | ±0.05% |\n| White | 9 | — | — |\n| Gold | — | ×0.1 | ±5% |\n| Silver | — | ×0.01 | ±10% |\n\n**Mnemonic**: \"**B**etter **B**e **R**ight **O**r **Y**our **G**reat **B**ig **V**enture **G**oes **W**rong\"\n\n**Example**\n\nBrown-Black-Red-Gold = 1, 0, ×100, ±5% = **1 kΩ ±5%**\n\n**SMD Resistor Codes**\n\n3-digit: First two = digits, third = multiplier\n- \"103\" = 10 × 10³ = 10 kΩ\n- \"4R7\" = 4.7 Ω (R marks decimal)\n"
+            },
+            {
+              "name": "Power ratings",
+              "notes": "Power rating determines how much heat a resistor can safely dissipate.\n\n**Power Dissipation**\n\n$$P = I^2R = \\frac{V^2}{R} = IV$$\n\nThis power becomes heat — exceed the rating and the resistor burns.\n\n**Common Through-Hole Ratings**\n\n| Size | Power Rating |\n|------|--------------|\n| 1/8 W | Small signal, low current |\n| 1/4 W | Most common, general purpose |\n| 1/2 W | Moderate power |\n| 1 W+ | Power applications |\n\n**Common SMD Ratings**\n\n| Package | Power Rating |\n|---------|--------------|\n| 0402 | 1/16 W |\n| 0603 | 1/10 W |\n| 0805 | 1/8 W |\n| 1206 | 1/4 W |\n| 2512 | 1 W |\n\n**Temperature Derating**\n\nRatings assume 25°C ambient. At higher temperatures, derate:\n- Typical: 50% at 70°C, 0% at 125°C\n- Always check datasheet curves\n\n**Design Rule of Thumb**\n\nUse a resistor rated for **at least 2× the expected power** dissipation. This provides margin for:\n- Component tolerances\n- Temperature rise\n- Transient conditions\n"
+            },
+            {
+              "name": "Resistor types",
+              "notes": "Different resistor technologies suit different applications.\n\n**Carbon Composition**\n\n- Oldest type, rarely used now\n- High noise, poor stability\n- Good for high-energy pulse absorption\n\n**Carbon Film**\n\n- Thin carbon layer on ceramic\n- Inexpensive, general purpose\n- Tolerance: ±5%\n- Temperature coefficient: ~−200 to −500 ppm/°C\n\n**Metal Film**\n\n- Thin metal alloy layer\n- Low noise, stable\n- Tolerance: ±1% or better\n- Temp coefficient: ±50 to ±100 ppm/°C\n- **Best choice for precision analog circuits**\n\n**Wirewound**\n\n- Wire wrapped on ceramic core\n- High power capability (5W to 100W+)\n- Very low noise\n- **Problem**: Significant inductance — avoid in high-frequency circuits\n\n**Thick Film (SMD)**\n\n- Most common SMD type\n- Good for general purpose\n- Tolerance: ±1% to ±5%\n\n**Thin Film (SMD)**\n\n- Higher precision than thick film\n- Lower noise\n- Tolerance: ±0.1% available\n- **Use for precision applications**\n\n**Selection Guidelines**\n\n| Application | Best Type |\n|-------------|-----------|\n| General digital | Carbon/thick film |\n| Precision analog | Metal/thin film |\n| High power | Wirewound |\n| High frequency | Metal film (non-inductive) |\n| Current sensing | Low-value wirewound or metal strip |\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "SparkFun Resistors",
+              "url": "https://learn.sparkfun.com/tutorials/resistors"
+            },
+            {
+              "label": "Electronics Tutorials",
+              "url": "https://www.electronics-tutorials.ws/resistor/res_1.html"
+            }
+          ]
+        },
+        {
+          "id": "capacitors",
+          "title": "Capacitors",
+          "description": "Store energy in electric fields. Different types (ceramic, electrolytic, film) have different behaviors — ESR affects filtering, voltage ratings prevent explosions. Decoupling is an art.",
+          "prerequisites": [
+            "fundamentals/dc-circuits/DC Circuits",
+            "fundamentals/electric-fields/Electric Fields basics"
+          ],
+          "outcomes": [
+            "Select appropriate capacitor type for application",
+            "Understand ESR and its effect on performance",
+            "Design basic decoupling and filtering circuits",
+            "Read capacitor markings and datasheets"
+          ],
+          "concepts": [
+            {
+              "name": "Capacitance",
+              "notes": "Capacitance measures the ability to store charge — fundamental to filtering, timing, and energy storage.\n\n**Definition**\n\n$$\\boxed{C = \\frac{Q}{V}}$$\n\nUnits: Farads (F) — typically μF, nF, or pF in practice\n\n**Parallel Plate Capacitor**\n\n![Parallel plate capacitor](https://commons.wikimedia.org/wiki/Special:FilePath/Parallel_plate_capacitor.svg)\n\n$$C = \\varepsilon_0\\varepsilon_r\\frac{A}{d}$$\n\nwhere:\n- $\\varepsilon_0 = 8.854 \\times 10^{-12}$ F/m\n- $\\varepsilon_r$ = relative permittivity (dielectric constant)\n- $A$ = plate area\n- $d$ = plate separation\n\n**Increasing Capacitance**\n\n- Larger plates (more area)\n- Plates closer together (smaller $d$)\n- Higher dielectric constant material\n\n**Current-Voltage Relationship**\n\n$$i = C\\frac{dv}{dt}$$\n\n- Capacitor opposes voltage changes\n- DC steady state: $i = 0$ (open circuit)\n- Voltage cannot change instantaneously\n\n**Energy Stored**\n\n$$E = \\frac{1}{2}CV^2$$\n\n**Impedance**\n\n$$Z_C = \\frac{1}{j\\omega C} = \\frac{-j}{\\omega C}$$\n\n- Low frequency: High impedance (blocks DC)\n- High frequency: Low impedance (passes AC)\n\n**Combining Capacitors**\n\n*Parallel* (like adding plate area):\n$$C_{total} = C_1 + C_2 + C_3 + ...$$\n\n*Series* (like increasing plate separation):\n$$\\frac{1}{C_{total}} = \\frac{1}{C_1} + \\frac{1}{C_2} + ...$$\n\nNote: Opposite of resistors!\n"
+            },
+            {
+              "name": "Dielectrics",
+              "notes": "The dielectric material between plates determines capacitor properties and limitations.\n\n![Capacitor with dielectric](https://commons.wikimedia.org/wiki/Special:FilePath/Capacitor_schematic_with_dielectric.svg)\n\n**Dielectric Constant (εᵣ)**\n\n| Material | εᵣ | Notes |\n|----------|-----|-------|\n| Vacuum | 1.0 | Reference |\n| Air | 1.0006 | ~Same as vacuum |\n| Teflon | 2.1 | Low loss |\n| Polyester | 3.3 | Film capacitors |\n| Paper | 3.5 | Older capacitors |\n| Glass | 5–10 | Stable |\n| Mica | 6–8 | Very stable, RF |\n| Ceramic (C0G) | 6–200 | Temperature stable |\n| Ceramic (X7R) | 2000–4000 | High capacitance |\n| Ceramic (Y5V) | 4000–14000 | Highest capacitance, worst stability |\n\n**Dielectric Strength**\n\nMaximum voltage before breakdown — why voltage ratings matter!\n\n**Breakdown = permanent damage** (often a short circuit)\n\n**Temperature Effects**\n\n- Some dielectrics (X7R, Y5V) lose capacitance at temperature extremes\n- C0G/NP0 ceramics are stable but lower capacitance density\n- Electrolytic capacitors dry out at high temperatures (shorter life)\n\n**Voltage Derating**\n\nRule of thumb: Operate at ≤50–80% of rated voltage for reliability\n\n**Frequency Effects**\n\nReal capacitors have:\n- **ESR** (Equivalent Series Resistance): Causes losses, heating\n- **ESL** (Equivalent Series Inductance): Limits high-frequency performance\n- **Leakage current**: Especially in electrolytics\n"
+            },
+            {
+              "name": "Capacitor types",
+              "notes": "Different capacitor types are optimized for different applications.\n\n**Ceramic (MLCC)**\n\n- Range: 1 pF to 100 μF\n- Voltage: 6.3V to several kV\n- Non-polarized\n- Small size, low ESR\n- **Class 1 (C0G/NP0)**: Stable, low capacitance, precision\n- **Class 2 (X7R, X5R)**: Higher capacitance, moderate stability\n- **Class 3 (Y5V, Z5U)**: Highest capacitance, worst stability\n- Use for: Decoupling, filtering, timing (C0G only)\n\n**Electrolytic (Aluminum)**\n\n- Range: 0.1 μF to 1 F\n- Voltage: 6.3V to 450V\n- **Polarized** — observe polarity or explosion risk!\n- High ESR (equivalent series resistance)\n- Limited life (~2000–10000 hours at rated temp)\n- Use for: Bulk power supply filtering\n\n**Tantalum**\n\n- Range: 0.1 μF to 1000 μF\n- Voltage: 4V to 50V typical\n- **Polarized**\n- Lower ESR than aluminum electrolytic\n- Can fail short (fire risk!) — derate voltage heavily\n- Use for: Space-constrained power filtering\n\n**Film Capacitors**\n\n- Range: 100 pF to 100 μF\n- Voltage: 50V to 2000V+\n- Non-polarized\n- Low ESR, excellent stability\n- Types: Polypropylene (best), Polyester (cheaper)\n- Use for: Audio, precision timing, AC applications\n\n**Selection Summary**\n\n| Application | Recommended Type |\n|-------------|------------------|\n| RF/precision | C0G ceramic, mica |\n| IC decoupling | X7R ceramic |\n| Power supply bulk | Aluminum electrolytic |\n| Audio coupling | Film (polypropylene) |\n| Timing circuits | Film or C0G ceramic |\n| High voltage | Film |\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "SparkFun Capacitors",
+              "url": "https://learn.sparkfun.com/tutorials/capacitors"
+            },
+            {
+              "label": "All About Circuits - Capacitors",
+              "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-13/electric-fields-capacitance/"
+            }
+          ]
+        },
+        {
+          "id": "inductors",
+          "title": "Inductors & Transformers",
+          "description": "Store energy in magnetic fields. Saturation limits current handling, mutual inductance enables transformers. Turns ratio determines voltage transformation in power supplies.",
+          "prerequisites": [
+            "fundamentals/magnetic-fields/Magnetic Fields basics"
+          ],
+          "outcomes": [
+            "Calculate inductance and stored energy",
+            "Understand core saturation and its limits",
+            "Apply transformer turns ratio for voltage conversion",
+            "Select inductors for filtering applications"
+          ],
+          "concepts": [
+            {
+              "name": "Inductance basics",
+              "notes": "Inductors store energy in magnetic fields — essential for filters, power supplies, and RF circuits.\n\n**Definition**\n\n$$\\boxed{v = L\\frac{di}{dt}}$$\n\nUnits: Henrys (H) — typically μH, mH, or nH in practice\n\n**Physical Basis**\n\nChanging current creates changing magnetic flux, which induces back-EMF opposing the change. More turns or better magnetic coupling = more inductance.\n\n**Solenoid Inductance**\n\n$$L = \\frac{\\mu_0 \\mu_r N^2 A}{l}$$\n\nwhere:\n- $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m\n- $\\mu_r$ = relative permeability of core\n- $N$ = number of turns\n- $A$ = cross-sectional area\n- $l$ = length\n\n**Energy Stored**\n\n$$E = \\frac{1}{2}LI^2$$\n\n**Impedance**\n\n$$Z_L = j\\omega L$$\n\n- Low frequency: Low impedance (passes DC)\n- High frequency: High impedance (blocks AC)\n\nOpposite behavior to capacitors!\n\n**Current-Voltage Behavior**\n\n- Inductor opposes current changes\n- DC steady state: $v = 0$ (short circuit)\n- Current cannot change instantaneously (would require infinite voltage)\n\n**Combining Inductors** (no mutual coupling)\n\n*Series*:\n$$L_{total} = L_1 + L_2 + L_3 + ...$$\n\n*Parallel*:\n$$\\frac{1}{L_{total}} = \\frac{1}{L_1} + \\frac{1}{L_2} + ...$$\n\nSame rules as resistors!\n"
+            },
+            {
+              "name": "Core materials",
+              "notes": "Core material dramatically affects inductor performance — choose based on frequency and power.\n\n**Air Core**\n\n- No saturation (linear to any current)\n- Low inductance per turn\n- No core losses\n- Use for: RF circuits, high-frequency applications\n\n**Iron/Steel (Laminated)**\n\n- Very high permeability (~1000–5000)\n- Saturates at moderate flux density\n- High core losses at high frequency\n- Use for: 50/60 Hz transformers, chokes\n\n**Ferrite**\n\n- Moderate permeability (~100–3000)\n- High resistivity (low eddy current losses)\n- Use for: Switching power supplies (100 kHz – 1 MHz)\n- Types: Manganese-zinc (MnZn) for lower freq, Nickel-zinc (NiZn) for higher\n\n**Powdered Iron**\n\n- Distributed air gap (soft saturation)\n- Lower permeability than ferrite\n- Good for DC bias applications\n- Use for: Output inductors in buck converters\n\n**Saturation**\n\nWhen the core saturates:\n- Permeability drops dramatically\n- Inductance collapses\n- Current spikes!\n\n$$B = \\mu_0 \\mu_r \\frac{N \\cdot I}{l_e}$$\n\nAlways check: $B_{max} < B_{sat}$ at peak current.\n\n**Core Loss**\n\nTwo mechanisms:\n- **Hysteresis**: Energy lost cycling B-H curve\n- **Eddy currents**: Circulating currents in core\n\nBoth increase with frequency — why different cores suit different frequencies.\n"
+            },
+            {
+              "name": "Inductor types",
+              "notes": "Different inductor constructions suit different applications.\n\n**Through-Hole Axial/Radial**\n\n- Range: 1 μH to 10 mH\n- Current: Up to several amps\n- Inexpensive, easy to use\n- Use for: General filtering, hobby projects\n\n**Toroidal**\n\n- Doughnut-shaped core\n- Excellent magnetic shielding (field contained)\n- High inductance in small size\n- Use for: EMI-sensitive applications, power supplies\n\n**SMD Chip Inductors**\n\n- Range: 1 nH to 100 μH typical\n- Very small (0402 to 1210 packages)\n- Types:\n  - **Multilayer ceramic**: Lowest cost, moderate Q\n  - **Wire wound**: Higher Q, higher current\n  - **Thin film**: Tight tolerance, RF applications\n\n**SMD Power Inductors**\n\n- Range: 1 μH to 1 mH\n- Current: 0.5 A to 30 A+\n- Shielded or unshielded\n- Use for: DC-DC converter energy storage\n\n**RF Inductors**\n\n- Optimized for high Q at specific frequencies\n- Air core or low-loss ferrite\n- Tight inductance tolerance\n- Use for: Tuned circuits, impedance matching\n\n**Key Specifications**\n\n| Parameter | What It Means |\n|-----------|---------------|\n| L | Inductance at specified frequency |\n| DCR | DC resistance (wire loss) |\n| Isat | Current where L drops 20–30% |\n| Irms | Max continuous current (thermal) |\n| SRF | Self-resonant frequency (parasitic capacitance) |\n| Q | Quality factor at specified frequency |\n\n**Self-Resonant Frequency**\n\nEvery inductor has parasitic capacitance. Above SRF, it behaves like a capacitor! Always operate below SRF.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "Electronics Tutorials - Inductors",
+              "url": "https://www.electronics-tutorials.ws/inductor/inductor.html"
+            },
+            {
+              "label": "Electronics Tutorials - Transformers",
+              "url": "https://www.electronics-tutorials.ws/transformer/transformer-basics.html"
+            }
+          ]
+        },
+        {
+          "id": "diodes",
+          "title": "Diodes",
+          "description": "First step into semiconductors. One-way current flow enables rectification (AC→DC). Zener diodes regulate voltage, LEDs convert current to light. The PN junction concept underlies all semiconductors.",
+          "prerequisites": [
+            "fundamentals/dc-circuits/DC Circuits",
+            "Basic semiconductor concepts"
+          ],
+          "outcomes": [
+            "Analyze circuits with forward/reverse biased diodes",
+            "Design basic rectifier circuits",
+            "Use Zener diodes for voltage regulation",
+            "Calculate LED current limiting resistors"
+          ],
+          "concepts": [
+            {
+              "name": "PN junction",
+              "notes": "The PN junction is the fundamental building block of diodes — where semiconductor physics meets circuit behavior.\n\n**What Is a PN Junction?**\n\n- **P-type**: Silicon doped with acceptors (e.g., boron) — excess holes\n- **N-type**: Silicon doped with donors (e.g., phosphorus) — excess electrons\n\nWhen joined, electrons and holes diffuse across the junction, creating a **depletion region** with no mobile carriers.\n\n![PN junction at equilibrium](https://commons.wikimedia.org/wiki/Special:FilePath/Pn-junction-equilibrium.svg)\n\n**Built-In Potential**\n\nThe diffusion creates an electric field and potential barrier:\n$$V_{bi} \\approx 0.6–0.7\\text{ V}$$ for silicon\n\nThis is why silicon diodes have ~0.7V forward voltage drop.\n\n**Forward Bias**\n\n- Positive voltage on P, negative on N\n- Reduces depletion width\n- Current flows easily above threshold (~0.7V for Si)\n\n**Reverse Bias**\n\n- Positive voltage on N, negative on P\n- Widens depletion region\n- Very small leakage current (nA to μA)\n- Breakdown at high voltage (Zener effect)\n\n**Diode Equation**\n\n$$I = I_S\\left(e^{V_D/nV_T} - 1\\right)$$\n\nwhere:\n- $I_S$ = saturation current (~10⁻¹² A for small signal diodes)\n- $V_T = kT/q \\approx 26$ mV at room temperature\n- $n$ = ideality factor (1 to 2)\n\nFor $V_D >> V_T$: Current roughly doubles every 60 mV increase.\n"
+            },
+            {
+              "name": "Diode characteristics",
+              "notes": "Understanding the I-V curve lets you model and use diodes correctly.\n\n![Diode I-V characteristic curve](https://commons.wikimedia.org/wiki/Special:FilePath/Diode-IV-Curve.svg)\n\n**Forward Characteristics**\n\n- Below ~0.5V: Negligible current\n- Above ~0.7V (Si): Current increases exponentially\n- **Knee voltage**: Where conduction really begins\n\n**Simplified Models**\n\n| Model | Description | Use When |\n|-------|-------------|----------|\n| Ideal | Short when forward, open when reverse | Quick analysis |\n| Constant drop | 0.7V drop when forward | Most hand calculations |\n| Piecewise linear | 0.7V + slope resistance | More accurate |\n| Full exponential | Uses diode equation | SPICE simulation |\n\n**Temperature Effects**\n\n- Forward voltage decreases ~2 mV/°C\n- Leakage current doubles every ~10°C\n- This is why diodes are used as temperature sensors\n\n**Reverse Characteristics**\n\n- Small leakage current (nA to μA)\n- Relatively constant until breakdown\n- **Breakdown voltage** (PIV, V_RRM): Must not be exceeded!\n\n**Dynamic Resistance**\n\nFor small signals around operating point:\n$$r_d = \\frac{nV_T}{I_D} \\approx \\frac{26\\text{ mV}}{I_D}$$\n\nAt 1 mA: $r_d \\approx 26$ Ω\n"
+            },
+            {
+              "name": "Diode types",
+              "notes": "Different diode types are optimized for different applications.\n\n**Rectifier Diodes (1N400x series)**\n\n- General purpose AC-to-DC conversion\n- 1N4001: 50V, 1A\n- 1N4007: 1000V, 1A\n- Slow recovery — not for high-frequency switching\n\n**Schottky Diodes**\n\n- Metal-semiconductor junction (no PN junction)\n- Lower forward voltage (~0.2–0.4V)\n- Very fast switching (no minority carrier storage)\n- Higher leakage current\n- Use for: Power supplies, high-frequency rectification, clamping\n\n**Zener Diodes**\n\n- Designed to operate in reverse breakdown\n- Stable, controlled breakdown voltage (2.4V to 200V)\n- Use for: Voltage regulation, voltage reference, overvoltage protection\n- Specified by Zener voltage (Vz) at test current\n\n**Signal Diodes (1N4148, 1N914)**\n\n- Small, fast, low capacitance\n- Lower current ratings (~200 mA)\n- Use for: Signal clamping, switching, logic circuits\n\n**LEDs (Light Emitting Diodes)**\n\n- Forward voltage depends on color:\n  - Red: ~1.8V\n  - Green: ~2.2V\n  - Blue/White: ~3.0–3.5V\n- Current sets brightness (typically 10–20 mA)\n- Always use current-limiting resistor!\n\n$$R = \\frac{V_{supply} - V_{LED}}{I_{LED}}$$\n\n**Photodiodes**\n\n- Generate current when exposed to light\n- Photovoltaic mode: No bias, generates voltage\n- Photoconductive mode: Reverse biased, faster response\n- Use for: Light sensors, optical communication\n\n**TVS (Transient Voltage Suppressor)**\n\n- Fast-acting overvoltage protection\n- Clamps voltage spikes\n- Use for: ESD protection, surge suppression\n\n**Selection Summary**\n\n| Application | Best Choice |\n|-------------|-------------|\n| AC rectification | Standard rectifier |\n| High-efficiency power | Schottky |\n| Voltage regulation | Zener |\n| Fast switching | Schottky or signal diode |\n| Overvoltage protection | TVS or Zener |\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "SparkFun Diodes",
+              "url": "https://learn.sparkfun.com/tutorials/diodes"
+            },
+            {
+              "label": "All About Circuits - Diodes",
+              "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/introduction-to-diodes-and-rectifiers/"
+            }
+          ],
+          "interactive": [
+            {
+              "type": "semiconductor-sim",
+              "lesson": "semiconductor/pn-junction",
+              "label": "Visualise PN junction →"
+            },
+            {
+              "type": "semiconductor-sim",
+              "lesson": "semiconductor/band-diagrams",
+              "label": "Explore band diagrams →"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "measurements-lab",
+      "title": "Measurements & Lab",
+      "items": [
+        {
+          "id": "multimeter",
+          "title": "Multimeter",
+          "description": "Your most-used tool. Measures voltage, current, resistance — but technique matters. Learn proper probe placement, when to use AC vs DC ranges, and how to safely measure current in-circuit.",
+          "prerequisites": [
+            "fundamentals/dc-circuits/DC Circuits",
+            "fundamentals/ac-circuits/AC Circuits basics"
+          ],
+          "outcomes": [
+            "Measure DC and AC voltage accurately",
+            "Measure current without blowing fuses",
+            "Test resistance and continuity",
+            "Identify common measurement errors"
+          ],
+          "concepts": [
+            {
+              "name": "Voltage measurement",
+              "notes": "Measuring voltage is the most common multimeter function — always measured **in parallel**.\n\n**DC Voltage (V⎓ or VDC)**\n\n1. Set meter to DC voltage range (or auto-range)\n2. Connect **in parallel** with component or across two points\n3. Red lead to higher potential, black to lower\n4. Read value — negative means polarity is reversed\n\n**AC Voltage (V~ or VAC)**\n\n1. Set meter to AC voltage range\n2. Connect in parallel (polarity doesn't matter)\n3. Most meters show **RMS** value\n4. Only accurate for sinusoidal signals!\n\n**Important Notes**\n\n- **Never exceed rated voltage** — can damage meter or cause injury\n- High input impedance (~10 MΩ) means minimal circuit loading\n- For high-impedance circuits, even 10 MΩ can affect readings\n\n**True RMS vs Average-Responding**\n\n- **Average-responding**: Cheap meters, accurate only for sine waves\n- **True RMS**: Accurate for any waveform (square, triangle, distorted)\n- For switching power supplies and non-sinusoidal signals, use True RMS\n\n**Common Voltage Checks**\n\n| Source | Expected Value |\n|--------|----------------|\n| AA/AAA battery | 1.5V (fresh), <1.2V (dead) |\n| 9V battery | 9V (fresh), <7V (dead) |\n| USB port | 4.75–5.25V |\n| Car battery | 12.6V (charged), <12V (low) |\n| Wall outlet (US) | 120V RMS |\n| Wall outlet (UK/EU) | 230V RMS |\n"
+            },
+            {
+              "name": "Current measurement",
+              "notes": "Measuring current requires breaking the circuit — meter goes **in series**.\n\n**Procedure**\n\n1. **Turn off power** to the circuit\n2. Set meter to appropriate current range (A, mA, or μA)\n3. Move red lead to current jack (often separate from voltage jack!)\n4. Break the circuit at measurement point\n5. Insert meter **in series** — current flows through the meter\n6. Turn on power and read value\n7. Restore circuit when done\n\n**DC vs AC Current**\n\n- DC (A⎓): For batteries, DC power supplies\n- AC (A~): For mains-powered circuits (shows RMS)\n\n**Current Ranges**\n\n| Range | Typical Jack | Fuse |\n|-------|--------------|------|\n| μA | mA/μA | Small fuse |\n| mA | mA/μA | Small fuse (200–500 mA) |\n| A | 10A or 20A | Large fuse (10–20A) |\n\n**Critical Safety Notes**\n\n- **Never connect in parallel** — creates short circuit, blows fuse (or worse)\n- Always start with highest range, then decrease\n- 10A jack often **unfused** — be careful!\n- Check fuse if meter shows 0 when current should flow\n\n**The Fuse Problem**\n\nMost common multimeter issue: blown current fuse from accidental parallel connection or over-range measurement. Keep spare fuses!\n\n**Alternative: Clamp Meter**\n\n- Measures current without breaking circuit\n- Clamps around wire, senses magnetic field\n- Works for AC; DC clamp meters available but pricier\n- Great for high currents and installed wiring\n"
+            },
+            {
+              "name": "Resistance measurement",
+              "notes": "Resistance measurement uses internal voltage source — **circuit must be unpowered**.\n\n**Procedure**\n\n1. **Disconnect power** from circuit (critical!)\n2. **Isolate component** if possible (discharge capacitors first)\n3. Set meter to resistance (Ω) range\n4. Touch probes to component leads\n5. Read value\n\n**Why Power Must Be Off**\n\n- Meter applies small test voltage (~0.5V)\n- External voltage gives false readings\n- Can damage meter\n\n**Reading Interpretation**\n\n| Display | Meaning |\n|---------|---------|\n| Number (e.g., 4.7k) | Measured resistance |\n| OL or ∞ | Open circuit (infinite resistance) |\n| 0.00 | Short circuit or very low resistance |\n\n**In-Circuit Measurement Challenges**\n\n- Parallel paths give lower readings than actual component value\n- Semiconductors conduct in one direction — readings vary with polarity\n- Best practice: Lift one lead of component being measured\n\n**Continuity Mode**\n\n- Beeps when resistance is low (typically <50Ω)\n- Fast way to check:\n  - Fuses (should beep)\n  - Wire connections (should beep)\n  - Shorts between traces (should NOT beep)\n\n**Common Reference Values**\n\n| Item | Expected Resistance |\n|------|---------------------|\n| Short wire | <1 Ω |\n| Good fuse | <1 Ω |\n| Blown fuse | OL (open) |\n| Human body | 1 kΩ – 100 kΩ |\n| Open switch | OL |\n| Closed switch | <1 Ω |\n"
+            },
+            {
+              "name": "Diode and continuity",
+              "notes": "Special modes for testing semiconductors and checking connections.\n\n**Diode Test Mode**\n\nMeter applies small current and measures forward voltage drop.\n\n**Testing a Diode**\n\n1. Set meter to diode mode (⏄ symbol)\n2. Red lead to anode, black to cathode\n3. Read forward voltage:\n   - Silicon: 0.5–0.7V ✓\n   - Schottky: 0.15–0.4V ✓\n   - LED: 1.5–3.5V (depends on color) ✓\n4. Reverse leads — should read OL (open)\n\n**Interpreting Results**\n\n| Forward | Reverse | Diagnosis |\n|---------|---------|-----------|\n| 0.5–0.7V | OL | Good silicon diode |\n| 0.15–0.4V | OL | Good Schottky diode |\n| 0V or very low | 0V or very low | Shorted diode |\n| OL | OL | Open diode |\n| Same both ways | Same both ways | Not a diode (resistor?) |\n\n**Testing LEDs**\n\n- LED may light dimly during test (enough current)\n- Higher voltage reading than standard diodes\n- Great way to identify LED polarity\n\n**Testing Transistors (BJT)**\n\n- Treat as two back-to-back diodes\n- NPN: Base-Emitter and Base-Collector both show ~0.6V with red on base\n- PNP: Same but with black on base\n- Check E-C both ways — should be open\n\n**Continuity Mode**\n\n- Beeps when low resistance detected\n- Threshold typically 20–50Ω\n- Response faster than resistance mode\n- Perfect for tracing wires and checking solder joints\n\n**Pro Tips**\n\n- Continuity beep should be instant — delayed beep suggests high resistance or capacitance\n- Test your probes first (touch tips together)\n- In-circuit tests can give false results due to parallel paths\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "SparkFun Multimeter",
+              "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter"
+            },
+            {
+              "label": "EEVblog Multimeter Basics",
+              "url": "https://www.youtube.com/watch?v=gh1n_ELmpFI"
+            }
+          ]
+        },
+        {
+          "id": "oscilloscope",
+          "title": "Oscilloscope",
+          "description": "See what's actually happening. Voltage vs. time reveals signal integrity, noise, and timing issues invisible to multimeters. Master triggering to capture the waveform you need.",
+          "prerequisites": [
+            "fundamentals/ac-circuits/AC Circuits",
+            "Waveform concepts"
+          ],
+          "outcomes": [
+            "Set up timebase and vertical scale appropriately",
+            "Use triggering to capture stable waveforms",
+            "Measure frequency, amplitude, and rise time",
+            "Identify signal integrity issues"
+          ],
+          "concepts": [
+            {
+              "name": "Time domain basics",
+              "notes": "The oscilloscope displays voltage versus time — essential for seeing signal behavior.\n\n**Basic Controls**\n\n| Control | Function |\n|---------|----------|\n| **Vertical (V/div)** | Voltage scale — volts per grid division |\n| **Horizontal (s/div)** | Time scale — seconds per grid division |\n| **Position** | Move trace up/down or left/right |\n| **Coupling** | AC (blocks DC), DC (shows all), GND (baseline) |\n\n**Reading the Display**\n\n- Grid is typically 8×10 divisions\n- Amplitude = (peak-to-peak divisions) × (V/div)\n- Period = (one cycle divisions) × (s/div)\n- Frequency = 1/Period\n\n**Example**\n\nIf V/div = 2V and signal spans 3 divisions peak-to-peak:\n$$V_{pp} = 3 \\times 2V = 6V$$\n\nIf s/div = 1ms and one cycle spans 4 divisions:\n$$T = 4 \\times 1ms = 4ms$$\n$$f = 1/4ms = 250Hz$$\n\n**Triggering**\n\nTriggering synchronizes the display to a repeating signal.\n\n- **Level**: Voltage threshold to start sweep\n- **Slope**: Rising edge (↗) or falling edge (↘)\n- **Source**: Which channel to trigger from\n- **Mode**: Auto (always sweeps), Normal (waits for trigger), Single (one shot)\n\n**Why Triggering Matters**\n\nWithout stable triggering, waveform appears to drift or jump. Adjust level until display is stable.\n\n**AC vs DC Coupling**\n\n- **DC coupling**: Shows signal including DC offset\n- **AC coupling**: Blocks DC, shows only AC component (centers around 0V)\n- Use AC coupling when DC offset would push signal off screen\n"
+            },
+            {
+              "name": "Probes",
+              "notes": "Probes are the interface between circuit and scope — their characteristics affect measurement accuracy.\n\n**1× vs 10× Probes**\n\n| Feature | 1× Probe | 10× Probe |\n|---------|----------|-----------|\n| Attenuation | None | ÷10 |\n| Bandwidth | Lower (~20 MHz) | Higher (~200+ MHz) |\n| Input capacitance | ~100 pF | ~10–15 pF |\n| Input impedance | 1 MΩ | 10 MΩ |\n| Best for | Low frequency, small signals | General purpose |\n\n**Why 10× Is Usually Better**\n\n- Lower capacitive loading (less circuit disturbance)\n- Higher bandwidth (faster edges)\n- Trade-off: 10× less sensitive\n\n**Probe Loading Effect**\n\nEvery probe adds capacitance and resistance to circuit:\n- Can change high-impedance circuits\n- Can slow fast edges\n- Can cause oscillations\n\nRule of thumb: If circuit impedance >10 kΩ and frequency >1 MHz, be cautious.\n\n**Proper Grounding**\n\n- Use **shortest possible ground lead**\n- Long ground leads act as inductors\n- Creates ringing on fast edges\n- For high-speed signals, use probe tip adapter with ground ring\n\n**Active Probes**\n\n- Built-in amplifier at probe tip\n- Very low capacitance (<1 pF)\n- Much higher bandwidth (GHz)\n- Expensive, fragile\n- Required for high-speed digital\n\n**Current Probes**\n\n- Clamp around wire\n- Measures current via magnetic field\n- Outputs proportional voltage to scope\n- Available for AC only or AC+DC\n\n**Differential Probes**\n\n- Measures voltage between two non-ground points\n- Required for floating measurements\n- Essential for power electronics (half-bridge, motor drives)\n"
+            },
+            {
+              "name": "Measurements",
+              "notes": "Modern scopes automate measurements, but understanding the underlying principles is essential.\n\n**Automatic Measurements**\n\nMost digital scopes calculate:\n\n| Measurement | Meaning |\n|-------------|---------|\n| **Frequency** | 1/Period |\n| **Period** | Time for one cycle |\n| **Vpp** | Peak-to-peak voltage |\n| **Vmax/Vmin** | Absolute max/min |\n| **Vamp** | Amplitude (top − bottom) |\n| **Vmean** | DC average |\n| **Vrms** | RMS value |\n| **Rise time** | 10% to 90% transition |\n| **Fall time** | 90% to 10% transition |\n| **Duty cycle** | High time / Period |\n| **Phase** | Timing between channels |\n\n**Manual Measurements with Cursors**\n\nTwo types:\n- **Time cursors**: Vertical lines, measure Δt and frequency\n- **Voltage cursors**: Horizontal lines, measure ΔV\n\n**Measuring Rise Time**\n\n$$t_r = t_{90\\%} - t_{10\\%}$$\n\nRelated to bandwidth: $BW \\approx 0.35/t_r$\n\n**Measuring Phase**\n\nBetween two sinusoids:\n$$\\phi = \\frac{\\Delta t}{T} \\times 360°$$\n\nwhere Δt is time difference between same points on each wave.\n\n**RMS Measurement**\n\nFor accurate RMS of non-sinusoidal signals:\n- Use scope's RMS function (calculates from samples)\n- Set to at least several complete cycles\n- DC coupling to include DC component if needed\n\n**Measurement Accuracy**\n\nRule of thumb for amplitude:\n- Use at least 3–4 divisions of waveform height\n- Keep signal on screen (avoid clipping)\n\nRule of thumb for timing:\n- Scope bandwidth should be 5× signal frequency\n- Probe bandwidth must exceed scope bandwidth\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "EEVblog Oscilloscope Tutorial",
+              "url": "https://www.youtube.com/watch?v=xaELqAo4kkQ"
+            },
+            {
+              "label": "SparkFun Oscilloscope Tutorial",
+              "url": "https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope"
+            }
+          ]
+        },
+        {
+          "id": "breadboarding",
+          "title": "Breadboarding & Prototyping",
+          "description": "Rapid prototyping without soldering. Understand the internal connections, keep wires short and organized. Most debugging is just finding the loose connection or wrong row.",
+          "prerequisites": [
+            "Basic circuit knowledge"
+          ],
+          "outcomes": [
+            "Understand breadboard internal connections",
+            "Build organized, debuggable circuits",
+            "Identify and fix common breadboard issues",
+            "Know breadboard limitations (current, frequency)"
+          ],
+          "concepts": [
+            {
+              "name": "Breadboard layout",
+              "notes": "Understanding breadboard internal connections is essential for building circuits correctly.\n\n![Breadboard internal connections](https://commons.wikimedia.org/wiki/Special:FilePath/Breadboard_scheme.svg)\n\n**Standard Breadboard Structure**\n```\nPower rails (horizontal)\n+ + + + + + + + + + + + + + +\n− − − − − − − − − − − − − − −\n\nTerminal strips (vertical groups of 5)\na b c d e │ gap │ f g h i j\n· · · · · │     │ · · · · ·\n· · · · · │     │ · · · · ·\n(rows 1-30 or more)\n\n− − − − − − − − − − − − − − −\n+ + + + + + + + + + + + + + +\nPower rails (horizontal)\n```\n\n**Connection Rules**\n\n- **Power rails**: All holes in a row connected horizontally (entire length)\n- **Terminal strips**: 5 holes connected vertically (a-b-c-d-e or f-g-h-i-j)\n- **Center gap**: Separates left and right sides — no connection across\n\n**The Center Gap Purpose**\n\n- Width matches DIP IC packages\n- IC straddles gap — each pin on separate vertical strip\n- Prevents pins from shorting together\n\n**Power Rail Breaks**\n\nSome breadboards have breaks in power rails halfway:\n- Check continuity before assuming full-length connection\n- Add jumper wire to connect both halves if needed\n\n**Row Numbering**\n\n- Rows typically numbered 1, 2, 3... (check your board)\n- Helps communicate circuit layout\n- \"Row 15, columns a-e\" = one 5-hole strip\n"
+            },
+            {
+              "name": "Wiring techniques",
+              "notes": "Good wiring practices prevent errors and make debugging easier.\n\n**Wire Selection**\n\n- **22 AWG solid core**: Standard for breadboarding\n- Pre-cut jumper wire kits available in various lengths\n- Color code by function:\n  - Red: Positive supply\n  - Black: Ground\n  - Other colors: Signals\n\n**Wiring Best Practices**\n\n1. **Keep wires flat** against the board when possible\n2. **Use appropriate lengths** — not too long, not too tight\n3. **Route neatly** — parallel runs, right angles\n4. **Don't cross wires** unnecessarily\n5. **Leave space** for probing with multimeter/scope\n\n**Component Placement**\n\n- Orient ICs consistently (pin 1 always same corner)\n- Leave room around ICs for connections\n- Group related components together\n- Keep analog and digital sections separate if possible\n\n**Power Distribution**\n\n- Connect power rails to supply first\n- Add 0.1 μF decoupling capacitor near each IC\n- Use short, direct ground connections\n- Consider separate analog and digital grounds\n"
+            },
+            {
+              "name": "Common problems",
+              "notes": "Most breadboard failures come from a few common issues.\n\n**Connection Problems**\n\n*Loose connections:*\n- Breadboard contacts wear out over time\n- Thin wires or oxidized leads don't grip\n- Solution: Use fresh breadboard area, clean leads\n\n*Intermittent contacts:*\n- Wire moves slightly, circuit fails\n- Common with heavy components\n- Solution: Support heavy parts, minimize wire movement\n\n*Oxidized contacts:*\n- Old breadboards develop resistance\n- Solution: Clean holes with contact cleaner, or replace board\n\n**Component Issues**\n\n*Wrong component:*\n- Resistor colors misread\n- Capacitor values hard to read\n- Solution: Verify with multimeter before installing\n\n*Damaged components:*\n- LEDs inserted backward and burned\n- ICs inserted backward\n- Solution: Check polarity/orientation before power\n\n*Component leads too short:*\n- Cut leads don't reach or grip well\n- Solution: Leave 5-10mm lead length\n\n**Electrical Issues**\n\n*Ground loops:*\n- Multiple ground paths cause noise\n- Solution: Star grounding from single point\n\n*Crosstalk:*\n- Signals couple between adjacent wires\n- Solution: Separate sensitive signals, use shorter wires\n\n*High-frequency limitations:*\n- Breadboard has ~2 pF between adjacent strips\n- Limits bandwidth to <10-20 MHz typically\n- Solution: Use PCB for high-frequency circuits\n\n*Power supply noise:*\n- Long wires to power rails act as antennas\n- Solution: Add 0.1 μF bypass capacitor at each IC power pin\n"
+            },
+            {
+              "name": "Prototyping workflow",
+              "notes": "A systematic approach reduces frustration and catches errors early.\n\n**Before Building**\n\n1. **Draw schematic** — even for simple circuits\n2. **Identify all components** and verify values\n3. **Plan layout** — where each component goes\n4. **Check component datasheets** — pinouts, polarity, ratings\n\n**Building the Circuit**\n\n1. **Start with power rails** — connect supply wires\n2. **Add ICs first** — establishes structure\n3. **Connect power to ICs** — Vcc and GND pins\n4. **Add bypass capacitors** — 0.1 μF at each IC\n5. **Build from input to output** — follow signal flow\n6. **Double-check as you go** — easier than debugging complete circuit\n\n**Testing Strategy**\n\n1. **Visual inspection** before applying power\n2. **Check power supply** voltage with no circuit connected\n3. **Apply power** and check for:\n   - Smoke or heat (immediate power off!)\n   - Expected LED behavior\n   - Correct voltage at IC power pins\n4. **Test stage by stage** — inject test signal, verify output\n5. **Compare to expected behavior** from simulation or theory\n\n**Debugging Checklist**\n\nWhen circuit doesn't work:\n\n- [ ] Power supply correct voltage?\n- [ ] All ICs receiving power?\n- [ ] All grounds connected?\n- [ ] Correct component values?\n- [ ] Correct component polarity?\n- [ ] All connections where expected?\n- [ ] Any accidental shorts?\n- [ ] Components damaged during handling?\n\n**Documentation**\n\n- Photograph working circuits\n- Note any changes from original schematic\n- Record test results and observations\n- Makes future rebuilds and troubleshooting easier\n\n**When to Move to PCB**\n\nBreadboard is great for:\n- Learning and experimentation\n- One-off projects\n- Circuits <10 MHz\n\nMove to PCB when:\n- High frequency operation needed\n- Permanent installation required\n- Reliability is critical\n- Multiple copies needed\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "SparkFun Breadboards",
+              "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard"
+            },
+            {
+              "label": "Adafruit Breadboard Guide",
+              "url": "https://learn.adafruit.com/breadboards-for-beginners"
+            }
+          ]
+        },
+        {
+          "id": "soldering",
+          "title": "Soldering",
+          "description": "Permanent connections done right. Good joints are shiny and concave. Learn proper iron temperature, flux usage, and desoldering for mistakes. SMD opens up modern component access.",
+          "prerequisites": [
+            "fundamentals/breadboarding/Breadboarding experience"
+          ],
+          "outcomes": [
+            "Create reliable through-hole solder joints",
+            "Identify and fix cold joints",
+            "Desolder components without damage",
+            "Attempt basic SMD soldering"
+          ],
+          "concepts": [
+            {
+              "name": "Iron tips",
+              "notes": "The right tip makes soldering easier — match tip shape to the job.\n\n**Tip Types**\n\n| Shape | Best For |\n|-------|----------|\n| **Conical** | Fine work, small joints, SMD |\n| **Chisel** | General purpose, through-hole (most versatile) |\n| **Bevel** | Drag soldering SMD, larger joints |\n| **Knife** | Drag soldering, tight spaces |\n| **Hoof** | Drag soldering QFP/SOIC |\n\n**Tip Sizes**\n\n- Fine tips (0.5–1mm): SMD, small pitch ICs\n- Medium tips (1.5–2.5mm): General through-hole\n- Large tips (3–5mm): Heavy wires, large pads, ground planes\n\n**Temperature Settings**\n\n| Solder Type | Temperature Range |\n|-------------|-------------------|\n| Leaded (Sn63/Pb37) | 300–350°C (570–660°F) |\n| Lead-free (SAC305) | 350–400°C (660–750°F) |\n\nStart lower, increase if solder doesn't flow quickly.\n\n**Tip Maintenance**\n\n1. **Keep tinned**: Always have thin solder coating on tip\n2. **Clean frequently**: Use brass wool (preferred) or wet sponge\n3. **Don't file or sand**: Destroys plating\n4. **Re-tin before storage**: Prevents oxidation\n5. **Use tip tinner/activator**: Restores oxidized tips\n\n**Tip Death Signs**\n\n- Black, crusty appearance\n- Solder won't wet the tip\n- Heat transfer is poor\n\nPrevention: Don't leave iron on at high temp when not in use. Turn down or off during breaks.\n"
+            },
+            {
+              "name": "Flux",
+              "notes": "Flux removes oxides and enables solder to flow — the secret to good joints.\n\n**What Flux Does**\n\n- Chemically cleans metal surfaces\n- Removes oxides as they form during heating\n- Reduces surface tension of molten solder\n- Allows solder to wet and flow properly\n\n**Flux Types**\n\n| Type | Activity | Residue | Clean? | Use Case |\n|------|----------|---------|--------|----------|\n| **Rosin (R)** | Mild | Non-corrosive | Optional | General electronics |\n| **Rosin Mildly Activated (RMA)** | Medium | Non-corrosive | Optional | Most PCB work |\n| **Rosin Activated (RA)** | Strong | Slightly corrosive | Yes | Oxidized surfaces |\n| **No-Clean** | Mild | Minimal, safe | No | Production, most hobby |\n| **Water-Soluble** | Strong | Corrosive | **Required** | Industrial |\n\n**Flux Forms**\n\n- **In solder wire**: Flux core (most common for hand soldering)\n- **Paste/gel**: Apply to joints before soldering\n- **Liquid pen**: Touch-up, SMD rework\n- **Tacky flux**: SMD paste stenciling\n\n**When to Add Extra Flux**\n\n- Rework/desoldering (old flux burned off)\n- Lead-free solder (needs more help flowing)\n- Oxidized or tarnished surfaces\n- Drag soldering SMD ICs\n- Any time solder isn't flowing well\n\n**Cleaning Flux Residue**\n\n- No-clean: Leave it (designed to be safe)\n- Rosin: IPA (isopropyl alcohol) + brush\n- Water-soluble: Warm water, then dry thoroughly\n\n**Pro tip**: If solder balls up instead of flowing, add flux. If still not working, surface is too oxidized or contaminated.\n"
+            },
+            {
+              "name": "Desoldering",
+              "notes": "Mistakes happen — knowing how to remove solder cleanly is essential.\n\n**Solder Wick (Desoldering Braid)**\n\nBest for: Flat surfaces, SMD, cleaning pads\n\n*Technique:*\n1. Place wick on joint\n2. Press hot iron on top of wick\n3. Wick absorbs molten solder via capillary action\n4. Remove wick and iron together\n5. Use fresh section for next joint\n\n*Tips:*\n- Add flux to wick for better absorption\n- Don't drag hot wick across board (damages traces)\n- Different widths for different jobs\n\n**Solder Sucker (Desoldering Pump)**\n\nBest for: Through-hole components, lots of solder\n\n*Technique:*\n1. Melt solder with iron\n2. Position sucker tip near molten solder\n3. Press release button — sucks up solder\n4. Repeat if necessary\n5. May need wick to clean remaining solder\n\n**Hot Air (for SMD)**\n\nBest for: Multi-pin SMD, removing ICs\n\n*Technique:*\n1. Apply flux to all joints\n2. Heat evenly with hot air gun\n3. Lift component when all joints are molten\n4. Clean pads with wick\n\n**Component Removal Tips**\n\n*Through-hole:*\n- Heat joint, pull component gently\n- Don't force — damages board\n- Cut leads if component is sacrificial\n\n*SMD passives:*\n- Heat both ends simultaneously (two irons or hot air)\n- Tweezers to lift while molten\n\n*SMD ICs:*\n- Flood pins with solder (creates thermal bridge)\n- Drag iron across pins while lifting\n- Or use hot air\n\n**Don't**\n\n- Overheat the board (damages traces, lifts pads)\n- Pry on components (damages pads)\n- Reuse solder (contaminated)\n- Use excessive force\n"
+            },
+            {
+              "name": "SMD basics",
+              "notes": "Surface-mount soldering opens up modern components — it's easier than it looks.\n\n**SMD vs Through-Hole**\n\n| Aspect | SMD | Through-Hole |\n|--------|-----|--------------|\n| Size | Smaller | Larger |\n| Assembly | One side | Insert through holes |\n| Hand soldering | Different technique | Traditional |\n| Rework | Easier in some ways | Individual pins accessible |\n\n**Common SMD Packages**\n\n![SMD package sizes](https://commons.wikimedia.org/wiki/Special:FilePath/SMT_sizes,_based_on_original_by_Zureks.svg)\n\n*Passives (resistors, capacitors):*\n- 0201: Tiny (needs microscope)\n- 0402: Very small (challenging)\n- 0603: Small but hand-solderable\n- 0805: Easy hand soldering\n- 1206: Largest common size\n\n*ICs:*\n- SOT-23: Small transistors (3–6 pins)\n- SOIC: Larger pitch, easy (1.27mm pitch)\n- TSSOP: Tighter pitch (0.65mm)\n- QFP: Four-sided, various pitches\n- QFN/DFN: No leads, pads underneath\n- BGA: Ball grid array (requires reflow)\n\n**Hand Soldering SMD Technique**\n\n*Two-terminal components (0805, 0603):*\n1. Tin one pad with small amount of solder\n2. Hold component with tweezers\n3. Reflow tinned pad while positioning component\n4. Release — component is tacked\n5. Solder other end normally\n6. Touch up first joint if needed\n\n*SOIC/TSSOP ICs:*\n1. Apply flux to pads\n2. Tack one corner pin\n3. Align all other pins\n4. Tack opposite corner\n5. Drag solder across pins (flux helps prevent bridges)\n6. Remove bridges with wick\n\n**Essential SMD Tools**\n\n- Fine-tip tweezers (curved and straight)\n- Flux pen or syringe\n- Fine solder (0.5mm or thinner)\n- Magnification (loupe, microscope, or magnifying lamp)\n- Fine chisel or conical tip\n\n**Common SMD Problems**\n\n| Problem | Cause | Fix |\n|---------|-------|-----|\n| Bridges | Too much solder, no flux | Add flux, wick away excess |\n| Tombstoning | Uneven heating | Heat both pads evenly |\n| Cold joint | Insufficient heat | Reflow with more heat/time |\n| Component moved | Touched before solidified | Reflow and hold still |\n\n**When Hand Soldering Won't Work**\n\n- BGA packages (balls underneath)\n- QFN with large ground pad\n- Very fine pitch (<0.4mm)\n\nThese need reflow oven, hot air, or hot plate.\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "SparkFun Soldering",
+              "url": "https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering"
+            },
+            {
+              "label": "EEVblog Soldering Tutorial",
+              "url": "https://www.youtube.com/watch?v=J5Sb21qbpEQ"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

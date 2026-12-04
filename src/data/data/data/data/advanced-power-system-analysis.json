@@ -1,0 +1,649 @@
+{
+  "meta": {
+    "title": "Advanced Power System Analysis",
+    "description": "Eight critical power system analysis domains for engineers using  commercial software (IPSA, ETAP, PowerWorld, PSS/E). Covers fault  calculations, arc flash, protection coordination, stability, motor  starting, harmonics, contingency analysis, and scripting automation.",
+    "icon": "shield-alert",
+    "featured": false,
+    "category": "specialization",
+    "order": 25
+  },
+  "sections": [
+    {
+      "id": "fault-calculations",
+      "title": "SECTION 1: IEC 60909 Fault Calculations",
+      "items": [
+        {
+          "id": "iec-60909-methodology",
+          "title": "IEC 60909 Methodology",
+          "description": "The IEC 60909-0:2016 standard for calculating short-circuit  currents in three-phase AC systems. Covers voltage factors,  impedance corrections, and the distinct current quantities  needed for equipment rating and protection coordination.",
+          "prerequisites": [
+            "power-system-fundamentals/per-unit-system/Per-Unit System",
+            "power-system-fundamentals/why-fault-analysis/Why Fault Analysis Matters"
+          ],
+          "outcomes": [
+            "Apply IEC 60909 voltage factors for max/min fault calculations",
+            "Calculate initial symmetrical short-circuit current",
+            "Determine peak current using kappa factor",
+            "Distinguish between IEC and ANSI fault calculation approaches"
+          ],
+          "concepts": [
+            {
+              "name": "Voltage Factors (c factors)",
+              "notes": "Unlike ANSI/IEEE (prefault voltage = 1.0 pu), IEC 60909 uses **voltage factors** to account for voltage variations, tap positions, and subtransient behaviour.\n\n| Voltage Level | $c_{max}$ | $c_{min}$ |\n|---------------|-----------|-----------|\n| LV (≤1 kV) | 1.05 | 0.95 |\n| MV/HV (>1 kV) | 1.10 | 1.00 |\n\n- $c_{max}$: equipment rating (maximum fault current)\n- $c_{min}$: protection coordination (minimum fault current)\n\n![Three-phase short circuit diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Threephaseshortcircuit.svg)\n\n*Image: Three-phase short circuit — Wikimedia Commons, CC BY-SA 3.0*\n"
+            },
+            {
+              "name": "Initial Symmetrical Short-Circuit Current",
+              "notes": "The RMS value at fault inception:\n\n$$I''_k = \\frac{c \\times U_n}{\\sqrt{3} \\times Z_k}$$\n\nWhere:\n- $c$ = voltage factor\n- $U_n$ = nominal system voltage\n- $Z_k$ = positive-sequence impedance at fault location\n"
+            },
+            {
+              "name": "Peak Current (ip)",
+              "notes": "Accounts for DC offset (worst-case asymmetry):\n\n$$i_p = \\kappa \\times \\sqrt{2} \\times I''_k$$\n\nThe kappa factor:\n\n$$\\kappa = 1.02 + 0.98 \\times e^{-3R/X}$$\n\nRanges from **1.1** (high R/X) to **2.0** (low R/X, near generators).\n\n![Short-circuit current waveform showing DC offset](https://commons.wikimedia.org/wiki/Special:FilePath/Short_Circuit_Current.svg)\n\n*Image: Short-circuit current waveform with DC offset — Wikimedia Commons, Public Domain*\n"
+            },
+            {
+              "name": "Impedance Correction Factors",
+              "notes": "Key difference from ANSI: IEC applies correction factors to component impedances.\n\n**Transformer correction:**\n\n$$K_T = \\frac{0.95 \\times c_{max}}{1 + 0.6 \\times x_T}$$\n\n**Generator correction:**\n\n$$K_G = \\frac{U_n}{U_{rG}} \\times \\frac{c_{max}}{1 + x''_d \\times \\sin\\varphi_{rG}}$$\n\nThese corrections make IEC results **5–10% higher** than ANSI — critical when mixing equipment rated to different standards.\n"
+            },
+            {
+              "name": "Breaking and Thermal Currents",
+              "notes": "Beyond $I''_k$, IEC 60909 defines:\n\n- **Symmetrical breaking current** $I_b$: accounts for AC decay near generators (relevant for breaker interrupting rating)\n- **Thermal equivalent current** $I_{th}$: for equipment thermal withstand over fault duration\n\n$$I_{th} = I''_k \\times \\sqrt{m + n}$$\n\nWhere $m$ accounts for DC component decay and $n$ for AC component decay.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "IEC 60909 Overview — pandapower docs",
+              "url": "https://pandapower.readthedocs.io/en/latest/shortcircuit/currents.html"
+            },
+            {
+              "label": "MIT OCW 6.061 - Electric Power Systems",
+              "url": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/"
+            }
+          ],
+          "interactive": {
+            "type": "power-sim",
+            "lesson": "power-systems/fault-analysis",
+            "label": "Simulate a 3-phase fault →"
+          }
+        },
+        {
+          "id": "asymmetrical-faults",
+          "title": "Asymmetrical Fault Analysis",
+          "description": "Sequence network connections for unbalanced faults. How positive,  negative, and zero-sequence impedances combine to determine fault  currents for line-to-earth, line-to-line, and double line-to-earth faults.",
+          "prerequisites": [
+            "advanced-power-system-analysis/iec-60909-methodology/IEC 60909 Methodology"
+          ],
+          "outcomes": [
+            "Connect sequence networks for different fault types",
+            "Calculate asymmetrical fault currents",
+            "Explain the role of transformer winding connections in zero-sequence paths"
+          ],
+          "concepts": [
+            {
+              "name": "Sequence Network Connections",
+              "notes": "Unbalanced faults are solved using symmetrical components:\n\n**Line-to-earth fault** (most common, ~70% of faults):\n\n$$I''_{k1} = \\frac{\\sqrt{3} \\times c \\times U_n}{Z_1 + Z_2 + Z_0}$$\n\nSeries connection of all three sequence networks.\n\n**Line-to-line fault:**\n\n$$I''_{k2} = \\frac{c \\times U_n}{Z_1 + Z_2}$$\n\nNo zero-sequence involvement.\n\n![Symmetrical components diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Symmetrical_components_three_phase.svg)\n\n*Image: Symmetrical components — Wikimedia Commons, CC BY-SA 4.0*\n"
+            },
+            {
+              "name": "Zero-Sequence Impedance",
+              "notes": "Zero-sequence behaviour depends critically on **transformer winding connections**:\n\n| Winding | $Z_0$ Path |\n|---------|-----------|\n| Yg-Yg | Through both windings |\n| Yg-Delta | Blocked by delta (provides ground reference) |\n| Delta-Delta | No zero-sequence path |\n| Yg-Yg (with delta tertiary) | Stabilised, delta provides $Z_0$ circulation |\n\nDelta windings act as zero-sequence current traps — they circulate $I_0$ within the winding but don't pass it through.\n\n![Delta-Wye transformer connection](https://commons.wikimedia.org/wiki/Special:FilePath/Delta-Wye_Transformer.png)\n\n*Image: Wye-Delta transformer connection — Wikimedia Commons, Public Domain*\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "All About Circuits — Symmetrical Components",
+              "url": "https://www.allaboutcircuits.com/textbook/alternating-current/"
+            },
+            {
+              "label": "pandapower — Short Circuit Calculation",
+              "url": "https://pandapower.readthedocs.io/en/stable/shortcircuit/currents.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arc-flash",
+      "title": "SECTION 2: IEEE 1584 Arc Flash Assessment",
+      "items": [
+        {
+          "id": "arc-flash-fundamentals",
+          "title": "Arc Flash Hazard Fundamentals",
+          "description": "IEEE 1584-2018 methodology for calculating incident energy  exposure during electrical work. Covers electrode configurations,  arcing current calculations, and the critical relationship between  arc duration and incident energy.",
+          "prerequisites": [
+            "advanced-power-system-analysis/iec-60909-methodology/IEC 60909 Methodology",
+            "power-system-fundamentals/why-fault-analysis/Why Fault Analysis Matters"
+          ],
+          "outcomes": [
+            "Explain the five electrode configurations and their impact on incident energy",
+            "Calculate arcing current from bolted fault current",
+            "Describe the relationship between arc duration and incident energy",
+            "Apply IEEE 1584-2018 applicability limits"
+          ],
+          "concepts": [
+            {
+              "name": "Electrode Configurations",
+              "notes": "The 2018 revision introduced **five electrode configurations** based on over 1,800 arc flash tests (vs ~300 in 2002):\n\n| Config | Description | Relative Energy |\n|--------|-------------|-----------------|\n| VCB | Vertical conductors in box | Baseline |\n| VCBB | Vertical with insulating barrier | Lower |\n| HCB | Horizontal in box | **2–3× higher** |\n| VOA | Vertical open air | Lower |\n| HOA | Horizontal open air | Moderate |\n\n**HCB is worst-case** — arc plasma is directed toward the worker.\n\n![Electric arc welding diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Welding-electric-arc.svg)\n\n*Image: Electric arc diagram — Wikimedia Commons, CC BY-SA 3.0*\n"
+            },
+            {
+              "name": "Arcing Current Calculation",
+              "notes": "Arcing current is derived from bolted fault current using empirically fitted polynomials:\n\n$$\\lg(I_{arc}) = k_1 + k_2 \\lg(I_{bf}) + k_3 [\\lg(I_{bf})]^2 + \\cdots$$\n\nWhere coefficients vary by electrode configuration and voltage level.\n\nA critical improvement: the **variable arc current variation factor** replaces the fixed 15% reduction from the 2002 edition. Lower arcing currents at reduced voltage can cause:\n\n1. Longer protective device clearing times\n2. Potentially **higher** incident energy than full arcing current\n\nSoftware must calculate at both normal and minimum arcing current, reporting the **higher** value.\n"
+            },
+            {
+              "name": "Incident Energy and Arc Duration",
+              "notes": "The fundamental relationship:\n\n**Incident energy is directly proportional to arc duration.**\n\nArc duration = protective device clearing time at the calculated arcing current.\n\n$$E \\propto t_{arc}$$\n\nReducing clearing time from 500 ms to 50 ms reduces incident energy by **~90%**.\n\n**Worst-case scenario:** If arcing current falls on an inverse-time curve, reduced current → longer clearing time → potentially higher incident energy. This is why IEEE 1584 requires dual calculations.\n"
+            },
+            {
+              "name": "Applicability Limits",
+              "notes": "IEEE 1584-2018 is valid for:\n\n| Parameter | Low Voltage | Medium Voltage |\n|-----------|------------|----------------|\n| Voltage | 208 V – 600 V | 601 V – 15 kV |\n| Bolted fault current | 500 A – 106 kA | 200 A – 65 kA |\n| Gap between conductors | 6.35 – 76.2 mm | 19.05 – 254 mm |\n| Working distance | ≥ 305 mm | ≥ 305 mm |\n\nOutside these limits, alternative methods (e.g., Lee method for >15 kV) must be used.\n"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "id": "ppe-and-boundaries",
+          "title": "PPE Categories and Arc Flash Boundaries",
+          "description": "Translating incident energy calculations into practical safety  requirements. NFPA 70E PPE categories, arc flash boundary  determination, and NEC requirements for arc energy reduction.",
+          "prerequisites": [
+            "advanced-power-system-analysis/arc-flash-fundamentals/Arc Flash Hazard Fundamentals"
+          ],
+          "outcomes": [
+            "Determine PPE category from incident energy",
+            "Calculate arc flash boundary distance",
+            "Explain NEC 240.87 arc energy reduction requirements",
+            "Identify when engineering controls are required over PPE"
+          ],
+          "concepts": [
+            {
+              "name": "Arc Flash Boundary (AFB)",
+              "notes": "The distance at which incident energy equals **1.2 cal/cm²** — the threshold for onset of second-degree burns on unprotected skin.\n\nAFB is calculated using the same IEEE 1584 equations but solving for distance rather than energy at a fixed distance.\n\nTypical AFB values:\n- Low voltage switchgear: 0.5–3 m\n- Medium voltage switchgear: 3–10+ m\n- Depends heavily on clearing time and fault current\n\n![Arc flash hazard warning sign](https://commons.wikimedia.org/wiki/Special:FilePath/Warnzeichen_St%C3%B6rlichtbogen_-_Fehlerlichtbogen.svg)\n\n*Image: Arc flash hazard warning sign — Wikimedia Commons, Public Domain*\n"
+            },
+            {
+              "name": "NFPA 70E PPE Categories",
+              "notes": "NFPA 70E translates IEEE 1584 incident energy into PPE categories:\n\n| Category | Max Incident Energy | Typical PPE |\n|----------|-------------------|-------------|\n| 1 | 4 cal/cm² | Arc-rated shirt + pants, safety glasses |\n| 2 | 8 cal/cm² | Arc-rated coveralls, face shield |\n| 3 | 25 cal/cm² | Arc flash suit, hood |\n| 4 | 40 cal/cm² | Multi-layer arc flash suit |\n| **>40 cal/cm²** | — | **No standard PPE rated** |\n\nAbove 40 cal/cm², engineering controls are mandatory: de-energisation, remote operation, or arc energy reduction.\n\n![Electrical substation equipment](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)\n\n*Image: Electrical substation — Wikimedia Commons, CC BY 2.0*\n"
+            },
+            {
+              "name": "Arc Energy Reduction (NEC 240.87)",
+              "notes": "NEC 240.87 mandates arc energy reduction for circuit breakers **≥1200 A**. Approved methods:\n\n1. **Zone-selective interlocking (ZSI):** Upstream device reduces delay when downstream device detects fault\n2. **Differential relaying:** Compares current in/out of protected zone\n3. **Energy-reducing maintenance switch:** Temporarily reduces trip delay for maintenance\n4. **Arc flash relays:** Detect arc light + overcurrent, initiate rapid trip (<50 ms)\n\nArc flash relays are increasingly popular — they detect visible light from the arc and can reduce clearing time to **<35 ms**, dramatically cutting incident energy.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "NFPA 70E Overview — NFPA",
+              "url": "https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protection-coordination",
+      "title": "Section 3: Protection Coordination",
+      "items": [
+        {
+          "id": "tcc-and-grading",
+          "title": "Time-Current Curves and Grading Margins",
+          "description": "IEC 60255 and IEEE C37.112 inverse-time relay characteristics, coordination time intervals, and grading methodology for series-connected protective devices.",
+          "prerequisites": [
+            "power-system-fundamentals/protection-coordination/Protection Coordination",
+            "power-system-fundamentals/time-current-curves/Time-Current Curves"
+          ],
+          "outcomes": [
+            "Select appropriate IEC 60255 inverse curve type for an application",
+            "Calculate relay operating time from TMS and curve parameters",
+            "Determine grading margins for numerical and electromechanical relays",
+            "Identify coordination failures on TCC plots"
+          ],
+          "concepts": [
+            {
+              "name": "IEC 60255 Standard Inverse Curves",
+              "notes": "![Protective relay panel](https://commons.wikimedia.org/wiki/Special:FilePath/Protective_Relays_Hydroelectric_Station.JPG)\n\n*Image: Electromechanical protective relays — Wtshymanski, Wikimedia Commons, CC BY-SA 3.0*\n\nThe general IEC 60255 inverse-time equation:\n\n$$t = TMS \\times \\frac{k}{\\left(\\frac{I}{I_s}\\right)^\\alpha - 1}$$\n\nwhere $t$ is operating time, $TMS$ is the time multiplier setting,\n$I$ is fault current, $I_s$ is pickup current, and $k$, $\\alpha$ are\ncurve constants.\n\n**Standard curve types and their constants:**\n\n| Curve Type | k | α | Application |\n|---|---|---|---|\n| Standard Inverse (SI) | 0.14 | 0.02 | General purpose |\n| Very Inverse (VI) | 13.5 | 1.0 | Variable fault current with distance |\n| Extremely Inverse (EI) | 80.0 | 2.0 | Motor starting, fuse coordination |\n\nThe IEEE C37.112 formulation uses a slightly different structure:\n\n$$t = TD \\times \\left(\\frac{A}{\\left(\\frac{I}{I_s}\\right)^p - 1} + B\\right)$$\n\n**Curve selection guidance:**\n- **SI:** Fault current does not vary much across the network\n- **VI:** Significant impedance between relay locations changes fault magnitude\n- **EI:** Need to coordinate with fuse curves or ride through motor starting current\n"
+            },
+            {
+              "name": "Coordination Time Interval",
+              "notes": "The grading margin (CTI) between series devices must account for:\n\n1. **Relay timing error** — ±5% for numerical, ±7.5% for electromechanical (at 2–5× pickup)\n2. **Overshoot time** — negligible for numerical, 0.05–0.1s for electromechanical\n3. **Circuit breaker opening time** — 0.04–0.08s modern, 0.1–0.15s older\n4. **CT errors** — ±3% typical, affects apparent current seen by relay\n\n**Resulting CTI values:**\n\n| Relay Combination | Typical CTI |\n|---|---|\n| Numerical ↔ Numerical | 0.2–0.3 s |\n| Numerical ↔ Electromechanical | 0.3–0.4 s |\n| Electromechanical ↔ Electromechanical | 0.4–0.5 s |\n\n**Grading procedure (load → source):**\n\n1. Set downstream device below equipment damage curve\n2. Calculate downstream operating time at maximum through-fault\n3. Add CTI to get required upstream time\n4. Solve for upstream TMS:\n\n$$TMS_{upstream} = \\frac{(t_{downstream} + CTI) \\times \\left[\\left(\\frac{I}{I_s}\\right)^\\alpha - 1\\right]}{k}$$\n\n5. Verify coordination holds at all intermediate fault levels\n6. Check for **crossover points** where curves intersect (loss of coordination)\n"
+            },
+            {
+              "name": "Selectivity Mechanisms",
+              "notes": "Four mechanisms achieve selective fault isolation:\n\n**1. Current grading (instantaneous elements, ANSI 50)**\n- Downstream devices see higher fault current due to source impedance\n- Set pickup above maximum downstream fault: $I_{pickup} > I_{fault,downstream}$\n- Limitation: ineffective on short feeders where fault current varies little\n\n**2. Time grading (IDMT elements, ANSI 51)**\n- Upstream devices have progressively longer delays\n- Works universally but accumulates delay toward source\n\n**3. Energy-based selectivity (I²t)**\n- Compare let-through energy of downstream fuse/breaker\n- Upstream device must not operate before downstream clears\n\n**4. Zone-selective interlocking (ZSI)**\n- Direct communication between devices via control wiring\n- Downstream device signals upstream: \"I see the fault, wait\"\n- If no restraint signal → upstream trips instantaneously (close-in fault)\n- Dramatically reduces arc flash energy at upstream locations\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "IEC 60255-151: Measuring relays and protection equipment",
+              "url": "https://webstore.iec.ch/en/publication/1170"
+            },
+            {
+              "label": "IEEE C37.112: Standard Inverse-Time Characteristic Equations",
+              "url": "https://standards.ieee.org/ieee/C37.112/10688/"
+            },
+            {
+              "label": "GE Multilin - Relay Coordination Fundamentals",
+              "url": "https://www.gegridsolutions.com/multilin/"
+            }
+          ]
+        },
+        {
+          "id": "differential-and-distance",
+          "title": "Differential and Distance Protection",
+          "description": "Unit protection using Kirchhoff's Current Law for transformers, busbars, and generators. Impedance-based distance protection with multi-zone reach settings for transmission lines.",
+          "prerequisites": [
+            "power-system-fundamentals/protection-relays/Protection Relay Types",
+            "power-system-fundamentals/protection-zones/Protection Zones and Backup",
+            "advanced-power-system-analysis/tcc-and-grading/Time-Current Curves and Grading Margins"
+          ],
+          "outcomes": [
+            "Configure percentage restraint differential relay settings",
+            "Explain harmonic restraint for transformer inrush discrimination",
+            "Set distance relay zone reaches and timers",
+            "Design primary and backup protection using zones 1, 2, and 3"
+          ],
+          "concepts": [
+            {
+              "name": "Differential Protection Principles",
+              "notes": "![Relay symbols](https://commons.wikimedia.org/wiki/Special:FilePath/Relay_symbols.svg)\n\n*Image: Relay circuit symbols — Wikimedia Commons, Public Domain*\n\nDifferential protection applies Kirchhoff's Current Law: under\nhealthy conditions, current entering a protected zone equals\ncurrent leaving. Any difference indicates an internal fault.\n\n$$I_{operate} = |I_{in} - I_{out}|$$\n\n**Key property:** 100% selective — only operates for faults\nwithin the zone boundary defined by CT locations.\n\n**Applications by ANSI device number:**\n- **87T** — Transformer differential\n- **87B** — Busbar differential\n- **87G** — Generator differential\n- **87M** — Motor differential\n"
+            },
+            {
+              "name": "Transformer Differential Settings",
+              "notes": "Transformer differential relays use **percentage restraint**\ncharacteristics to remain stable during through-faults where\nCT errors produce false differential current.\n\nThe restraint current is typically:\n\n$$I_{restraint} = \\frac{|I_1| + |I_2|}{2}$$\n\n**Dual-slope characteristic:**\n\n| Parameter | Typical Setting | Purpose |\n|---|---|---|\n| Slope 1 | 15–25% | Normal CT mismatch errors |\n| Slope 2 | 50–80% | CT saturation during heavy through-faults |\n| Minimum pickup | 0.2–0.3 pu | Sensitivity floor |\n\n**Harmonic restraint** prevents false tripping during\ntransformer energisation (magnetising inrush):\n- Inrush produces characteristic **2nd harmonic content**\n- Typical restraint threshold: **15–20% second harmonic** relative to fundamental\n- Over-excitation produces 5th harmonic — separate restraint at ~25%\n\n**CT ratio mismatch compensation:**\nSoftware in numerical relays applies vector group correction\n(e.g., Dyn11 → 30° phase shift) and ratio compensation\nautomatically. For electromechanical relays, interposing CTs\nare required.\n"
+            },
+            {
+              "name": "Distance Protection Zones",
+              "notes": "![Electrical substation](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)\n\n*Image: Electrical substation — Wtshymanski, Wikimedia Commons, Public Domain*\n\nDistance relays measure impedance to determine fault location.\nThe apparent impedance during a fault:\n\n$$Z_{apparent} = \\frac{V_{relay}}{I_{relay}}$$\n\nIf $Z_{apparent}$ falls within the relay's operating characteristic\n(mho circle or quadrilateral), a trip is initiated.\n\n**Multi-zone reach settings:**\n\n| Zone | Reach | Timer | Purpose |\n|---|---|---|---|\n| Zone 1 | 80–85% of line $Z_L$ | Instantaneous | Primary protection, underreaches to avoid overtripping |\n| Zone 2 | 120–150% of line $Z_L$ | 0.3–0.5 s | Covers full line plus remote bus backup |\n| Zone 3 | Covers adjacent line | 1.0–1.5 s | Remote backup for adjacent line relays |\n\n**Why Zone 1 underreaches (80–85%):**\n- CT and VT measurement errors (±3% each)\n- Line impedance data uncertainty\n- Prevents unwanted instantaneous trip for faults beyond the remote bus\n\n**Zone 2 overlap coordination:**\nZone 2 of line A overlaps with Zone 1 of line B at the remote bus.\nThe time delay ensures the local Zone 1 relay trips first.\nIf Zone 1 fails, Zone 2 provides time-delayed backup.\n"
+            },
+            {
+              "name": "Distance Relay Characteristics",
+              "notes": "**Mho (circular) characteristic:**\n- Inherently directional\n- Good reach along resistive and reactive axes\n- Traditional choice for transmission lines\n- Reach affected by fault resistance and load encroachment\n\n**Quadrilateral characteristic:**\n- Independent resistive and reactive reach settings\n- Better coverage of resistive faults (e.g., arcing faults, tower footing resistance)\n- Preferred for shorter lines and cable circuits\n- Requires separate directional element\n\n**Practical considerations:**\n- **Load encroachment:** Heavy load produces low apparent impedance that may enter Zone 3 — use load blinders or shaped characteristics\n- **Infeed effect:** Intermediate source current makes fault appear further away — Zone 2 reach must account for this\n- **Mutual coupling:** Zero-sequence mutual impedance between parallel lines affects ground distance elements — requires compensation factor\n\n**Coordination study methodology (complete):**\n\n1. Start at load end, set downstream devices below equipment damage curves\n2. Add grading margins progressively toward source\n3. Set distance Zone 1 to 80–85% of each line\n4. Set Zone 2 to cover full line with time delay\n5. Verify Zone 2 does not overreach into Zone 1 operating time of adjacent lines\n6. Set Zone 3 for remote backup with adequate delay\n7. Verify all settings under maximum and minimum fault conditions\n8. Check performance with and without infeed sources\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "IEEE C37.113: Guide for Protective Relay Applications to Transmission Lines",
+              "url": "https://standards.ieee.org/ieee/C37.113/10691/"
+            },
+            {
+              "label": "PAC Basics - Distance Protection Tutorial",
+              "url": "https://pacbasics.org/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transient-stability",
+      "title": "Section 4: Transient Stability",
+      "items": [
+        {
+          "id": "swing-equation-and-eac",
+          "title": "Swing Equation and Equal Area Criterion",
+          "description": "Rotor dynamics of synchronous machines following large disturbances, the swing equation derivation, equal area criterion for SMIB systems, and critical clearing time determination.",
+          "prerequisites": [
+            "power-system-fundamentals/generators/Synchronous Machine Basics",
+            "power-system-fundamentals/generators/Generator Reactances"
+          ],
+          "outcomes": [
+            "Derive and apply the swing equation for a synchronous machine",
+            "Calculate critical clearing angle using the equal area criterion",
+            "Determine critical clearing time for protection coordination",
+            "Assess stability margins for different fault scenarios"
+          ],
+          "concepts": [
+            {
+              "name": "The Swing Equation",
+              "notes": "![Steam turbine rotor](https://commons.wikimedia.org/wiki/Special:FilePath/Dampfturbine_Laeufer01.jpg)\n\n*Image: Steam turbine rotor — Wikimedia Commons, CC BY-SA 3.0*\n\nThe **swing equation** governs rotor angle dynamics following\na disturbance. It balances mechanical input against electrical\noutput through the rotor's angular momentum:\n\n$$M \\frac{d^2\\delta}{dt^2} = P_m - P_e = P_a$$\n\nwhere $M$ is angular momentum, $\\delta$ is rotor angle relative\nto synchronous reference, $P_m$ is mechanical power input,\n$P_e$ is electrical power output, and $P_a$ is accelerating power.\n\nIn per-unit form using the **inertia constant** $H$ (MJ/MVA):\n\n$$\\frac{2H}{\\omega_s} \\frac{d^2\\delta}{dt^2} = P_m - P_e$$\n\n**Typical inertia constants:**\n\n| Machine Type | H (seconds) |\n|---|---|\n| Steam turbine generators | 4–9 |\n| Hydro units | 2–4 |\n| Wind (DFIG) | 2–6 |\n\nHigher $H$ means more stored kinetic energy and longer time\nto respond to disturbances. This explains concern about\n**reduced system inertia** as synchronous generation is\ndisplaced by converter-interfaced renewables.\n\n**Physical interpretation:**\n- When $P_m > P_e$: rotor accelerates, $\\delta$ increases\n- When $P_e > P_m$: rotor decelerates, $\\delta$ decreases\n- Steady state: $P_m = P_e$, $\\delta$ constant\n"
+            },
+            {
+              "name": "Equal Area Criterion",
+              "notes": "The **equal area criterion (EAC)** provides graphical stability\nassessment for single-machine-infinite-bus (SMIB) systems\nwithout solving differential equations.\n\nFor a lossless system, electrical power output follows the\npower-angle curve:\n\n$$P_e = P_{max} \\sin\\delta = \\frac{|V_G||V_\\infty|}{X} \\sin\\delta$$\n\n**When a fault occurs:**\n\n1. $P_e$ drops (possibly to zero for a bolted terminal fault)\n   while $P_m$ continues → creates **accelerating area** $A_1$\n2. Rotor angle $\\delta$ advances as rotor speeds up\n3. After fault clearing, $P_e > P_m$ → creates\n   **decelerating area** $A_2$\n4. Stability requires $A_2 \\geq A_1$ before $\\delta$ exceeds\n   $\\delta_{max}$ on the post-fault curve\n\n$$A_1 = \\int_{\\delta_0}^{\\delta_c} (P_m - P_{e,fault}) \\, d\\delta$$\n\n$$A_2 = \\int_{\\delta_c}^{\\delta_{max}} (P_{e,post} - P_m) \\, d\\delta$$\n\nThe **critical clearing angle** $\\delta_{cr}$ is the maximum\nangle at which the fault can be cleared and still maintain\n$A_2 = A_1$. Beyond $\\delta_{cr}$, synchronism is lost.\n\n**Key insight:** The system can remain stable even when\n$\\delta > 90°$ during the transient swing — the 90° limit\napplies only to steady-state stability, not transient stability.\n"
+            },
+            {
+              "name": "Critical Clearing Time",
+              "notes": "**Critical clearing time (CCT)** is the maximum fault duration\nthat maintains stability — protection must operate faster\nthan CCT.\n\n**Typical CCT values:**\n\n| Fault Type | CCT Range |\n|---|---|\n| Three-phase fault at generator terminals | 100–200 ms |\n| Remote line-to-ground fault | 300–500+ ms |\n\n**Factors that increase CCT (improve stability):**\n- Higher machine inertia ($H$)\n- Lower pre-fault loading (larger stability margin)\n- Greater electrical distance to fault\n- Faster excitation systems\n- Higher post-fault transmission capacity (redundant lines)\n\n**Relationship to protection coordination:**\nThe total fault clearing time comprises:\n- Relay operating time (20–40 ms for numerical relays)\n- Circuit breaker opening time (40–80 ms modern SF₆)\n- Total: typically 60–120 ms\n\nFor a CCT of 150 ms, the **stability margin** is only\n30–90 ms — demonstrating why fast protection is critical\nfor generator stability.\n\n**Study timeframe:**\n- First-swing stability: 3–5 seconds\n- Multi-swing (large interconnections): up to 20 seconds\n- Governor response (too slow for first swing): 0.5–2 seconds\n"
+            }
+          ]
+        },
+        {
+          "id": "excitation-and-pss",
+          "title": "Excitation Systems and Power System Stabilizers",
+          "description": "IEEE Std 421.5 excitation system models, automatic voltage regulator response, and power system stabilizer design for damping electromechanical oscillations.",
+          "prerequisites": [
+            "power-system-fundamentals/generators/Excitation",
+            "advanced-power-system-analysis/swing-equation-and-eac/The Swing Equation"
+          ],
+          "outcomes": [
+            "Identify IEEE 421.5 excitation system model types",
+            "Explain how AVR response affects transient stability",
+            "Describe PSS operating principle and tuning methodology",
+            "Distinguish first-swing stability from damping improvement"
+          ],
+          "concepts": [
+            {
+              "name": "IEEE 421.5 Excitation Models",
+              "notes": "![Electrical substation](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)\n\n*Image: Electrical substation — Wtshymanski, Wikimedia Commons, Public Domain*\n\n**IEEE Std 421.5-2016** defines standard models for\nexcitation systems used in stability studies. Key model types:\n\n| Model | Type | Description |\n|---|---|---|\n| ST1A | Static (thyristor) | Fast response, fed from generator terminals or auxiliary bus |\n| AC4A | Alternator-rectifier | Rotating AC exciter with controlled rectifier |\n| DC1A | DC commutator | Older rotating DC exciter, slower response |\n\n**Static excitation (ST1A) advantages:**\n- Very fast forcing capability (ceiling voltage in <0.1s)\n- High initial response ratio\n- Improves first-swing transient stability\n- Can provide both positive and negative field forcing\n\n**Limitation:** Static exciters depend on generator terminal\nvoltage — during close-in faults, terminal voltage collapses\nand exciter output is reduced precisely when it's needed most.\n\n**Automatic Voltage Regulator (AVR) impact on stability:**\n- Fast AVR improves **first-swing stability** by maintaining\n  field flux and thus electrical power output during faults\n- However, high-gain AVR can reduce **damping** of\n  subsequent oscillations — this is where PSS is essential\n"
+            },
+            {
+              "name": "Power System Stabilizer",
+              "notes": "A **Power System Stabilizer (PSS)** adds supplementary damping\nto electromechanical oscillations by modulating the excitation\nsystem output.\n\n**Operating principle:**\nThe PSS detects rotor speed deviations and applies a\ncompensating signal to the AVR voltage reference. When the\nrotor accelerates, PSS reduces excitation (reducing electrical\ntorque), and vice versa — providing a **damping torque**\ncomponent in phase with speed deviation.\n\n**PSS2B (dual-input stabilizer):**\nUses both electrical power and shaft speed as inputs:\n- Speed signal: direct measure of rotor oscillation\n- Power signal: provides better transient response\n- Combination gives robust performance across operating conditions\n\n**Tuning methodology:**\n1. Identify electromechanical oscillation modes (typically 0.2–2.0 Hz)\n   - **Local modes:** 1.0–2.0 Hz (single machine against system)\n   - **Inter-area modes:** 0.2–0.8 Hz (groups of machines oscillating)\n2. Set PSS phase compensation to provide damping torque at modal frequencies\n3. Adjust gain for adequate damping without excessive AVR interaction\n4. Verify with eigenvalue analysis (all modes positively damped)\n\n**Design trade-off:**\n- Too much PSS gain → excessive voltage variation during disturbances\n- Too little PSS gain → insufficient damping, sustained oscillations\n- Typical target: damping ratio $\\zeta > 5\\%$ for all electromechanical modes\n"
+            },
+            {
+              "name": "Stability Study Methodology",
+              "notes": "**Complete transient stability study workflow:**\n\n1. **Build network model** — generators with IEEE 421.5\n   excitation, governor models, load models (constant\n   impedance / constant current / constant power mix)\n\n2. **Establish base case power flow** — verify steady-state\n   operating point, generator MW/MVAr dispatch, voltage profile\n\n3. **Define contingencies** — N-1 and critical N-2 events:\n   three-phase faults, line trips, generator trips, load rejection\n\n4. **Run time-domain simulation** — typically 5–20 seconds,\n   monitoring rotor angles, bus voltages, line flows\n\n5. **Assess stability criteria:**\n   - Rotor angle separation < 180° (or returns toward equilibrium)\n   - Voltage recovery > 0.8 pu within 1 second of fault clearing\n   - Frequency within acceptable band (49.5–50.5 Hz for UK)\n   - Damping ratio of oscillations > 5%\n\n6. **Determine CCT** for each contingency — binary search\n   on fault duration until stability boundary found\n\n7. **Verify protection operates within CCT** — if not,\n   protection settings or system reinforcement required\n\n**Software tools:** PSS/E, PowerWorld, DIgSILENT PowerFactory,\nETAP, PSCAD (for electromagnetic transients)\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "IEEE Std 421.5-2016: Excitation System Models",
+              "url": "https://standards.ieee.org/ieee/421.5/5765/"
+            },
+            {
+              "label": "Kundur - Power System Stability and Control (reference textbook)",
+              "url": "https://www.mheducation.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motor-starting",
+      "title": "Section 5: Motor Starting Studies",
+      "items": [
+        {
+          "id": "voltage-dip-analysis",
+          "title": "Voltage Dip and Starting Current Analysis",
+          "description": "Locked-rotor current characteristics of induction motors, voltage dip prediction methods, and acceptance criteria for motor starting on utility and generator-supplied systems.",
+          "prerequisites": [
+            "power-system-fundamentals/generators/Generator Reactances",
+            "power-system-fundamentals/per-unit/Per-Unit System"
+          ],
+          "outcomes": [
+            "Calculate voltage dip from motor starting kVA and system short-circuit capacity",
+            "Apply NEMA code letter ratings to determine starting kVA",
+            "Assess voltage dip impact on contactors, controls, and lighting",
+            "Size generators for direct-on-line motor starting"
+          ],
+          "concepts": [
+            {
+              "name": "Locked-Rotor Current Characteristics",
+              "notes": "![Stator and rotor of an electric motor](https://commons.wikimedia.org/wiki/Special:FilePath/Stator_and_rotor_by_Zureks.JPG)\n\n*Image: Stator and rotor — Wikimedia Commons, CC BY-SA 3.0*\n\nAt standstill, an induction motor has no back-EMF, producing\n**locked-rotor currents of 5–8 times full-load amperes (FLA)**\nthat persist for 5–30 seconds during acceleration.\n\nThis current flows at a severely lagging power factor\n(10–25%), imposing both real and reactive power demands.\n\n**NEMA code letters** specify starting kVA per horsepower.\nCode G (most common) indicates 5.6–6.29 kVA/HP:\n\n$$kVA_{start} = \\text{Code Letter} \\times HP$$\n\nA 500 HP motor at Code G may draw **over 3000 kVA\nduring starting** — potentially exceeding the transformer\nor generator rating at the supply bus.\n\n**Torque-speed relationship during acceleration:**\n- At standstill: high current, low power factor, moderate torque\n- During acceleration: current decreases as back-EMF develops\n- Near full speed: current drops to normal FLA, slip typically 2–5%\n"
+            },
+            {
+              "name": "Voltage Dip Calculation",
+              "notes": "The percentage voltage dip at a motor bus:\n\n$$\\%V_{dip} \\approx \\frac{kVA_{start}}{kVA_{SC}} \\times 100\\%$$\n\nwhere $kVA_{start}$ is motor starting kVA and $kVA_{SC}$ is\nthe system short-circuit capacity at the motor bus.\n\n**Acceptance criteria for different equipment:**\n\n| Equipment | Minimum Voltage |\n|---|---|\n| Motor terminals (adequate torque) | 80% (torque ∝ V², so 64% torque) |\n| AC contactors (pickup) | 85% |\n| Solid-state controls | 90% |\n| Lighting flicker (objectionable) | 97% (3% dip limit) |\n\n**Generator-supplied systems are more severe:**\nGenerator transient reactance $X'_d$ (typically 15–25%)\nlimits fault contribution, making voltage dips deeper\ncompared to utility-supplied systems.\n\n**Generator sizing rules of thumb:**\n\n| Starting Method | Generator kVA : Motor HP |\n|---|---|\n| Direct-on-line (DOL) | 10–15× |\n| Reduced-voltage methods | 3–4× |\n\n**IEEE 1453** addresses voltage flicker using Pst\n(short-term) and Plt (long-term) indices, with planning\nlevel of $P_{st} \\leq 1.0$ for low-voltage systems.\n"
+            },
+            {
+              "name": "Sequential Starting Strategy",
+              "notes": "When multiple large motors must start on the same system,\n**sequential starting with 30–60 second delays** between\nstarts allows voltage recovery before each subsequent start.\n\n**Study approach:**\n\n1. **Static analysis (snapshot)** — calculates voltage at\n   the instant of starting, assumes worst-case locked-rotor\n   impedance. Quick screening tool.\n\n2. **Dynamic analysis (time-domain)** — simulates the\n   complete acceleration transient including:\n   - Motor torque-speed curve vs load torque curve\n   - Generator excitation response and voltage recovery\n   - Governor response for frequency dip\n   - Interaction between motors already running and the starting motor\n\n**Key checks in dynamic study:**\n- Motor accelerates to full speed (torque exceeds load at all speeds)\n- Voltage recovers above 90% within acceptable time\n- Running motors do not stall during the voltage dip\n- Frequency does not drop below 95% on island systems\n"
+            }
+          ]
+        },
+        {
+          "id": "reduced-voltage-starting",
+          "title": "Reduced-Voltage Starting Methods",
+          "description": "Star-delta, autotransformer, soft starter, and variable frequency drive starting methods with comparative analysis of current reduction, torque capability, and application suitability.",
+          "prerequisites": [
+            "advanced-power-system-analysis/voltage-dip-analysis/Locked-Rotor Current Characteristics"
+          ],
+          "outcomes": [
+            "Compare starting current and torque for each reduced-voltage method",
+            "Select appropriate starting method for a given application",
+            "Calculate line current reduction for autotransformer starting",
+            "Specify soft starter and VFD starting parameters"
+          ],
+          "concepts": [
+            {
+              "name": "Star-Delta and Autotransformer Starting",
+              "notes": "![Induction motor internals](https://commons.wikimedia.org/wiki/Special:FilePath/Motor_internals.JPG)\n\n*Image: Induction motor internals — Wikimedia Commons, Public Domain*\n\n**Star-delta starting (Y-Δ):**\n- Motor windings connected in star during start, then switched to delta\n- Both current and torque reduced to **33% of DOL values**\n- Suitable only for unloaded or light-load starts\n- Transition causes a current transient (momentary disconnection)\n- Motor must have both ends of all three phase windings accessible (6 terminals)\n\n**Autotransformer starting:**\nCommon taps at 50%, 65%, 80% of line voltage.\n\nAt the 65% tap:\n\n| Parameter | Value |\n|---|---|\n| Motor terminal voltage | 65% of line |\n| Motor current | 65% of DOL motor current |\n| **Line current** | **42% of DOL** ($0.65^2 = 0.42$) |\n| Motor torque | 42% of DOL ($\\propto V^2$) |\n\nThe autotransformer provides better **torque-per-line-ampere**\nratio than star-delta because the transformer action reduces\nline current by the square of the voltage ratio.\n\n**Key advantage:** Line current = motor current × tap²,\ngiving more starting torque for the same line current impact.\n"
+            },
+            {
+              "name": "Soft Starters and VFDs",
+              "notes": "**Soft starters (thyristor phase-angle control):**\n- Adjustable voltage ramp from reduced voltage to full voltage\n- Current limiting typically settable from 150–600% FLA\n- Provides smooth, controlled acceleration without current transients\n- Can include soft-stop (voltage ramp-down) for pump applications\n- Limitation: reduced voltage means reduced torque — not suitable for high-inertia loads requiring full torque from standstill\n\n**Variable Frequency Drives (VFDs):**\n- Starting current typically **only 100–150% FLA**\n- Maintains **full torque capability from zero speed**\n- Controlled V/Hz operation keeps flux constant during acceleration\n- Most sophisticated and expensive solution\n- Additional benefits: energy savings at partial load, precise speed control\n\n**Comparative summary:**\n\n| Method | Line Current | Torque | Cost | Best For |\n|---|---|---|---|---|\n| DOL | 100% (5–8× FLA) | 100% | Lowest | Small motors, stiff systems |\n| Star-delta | 33% | 33% | Low | Unloaded starts only |\n| Autotransformer | 42–64% | 42–64% | Medium | General industrial |\n| Soft starter | 150–600% FLA | Reduced | Medium | Pumps, fans, conveyors |\n| VFD | 100–150% FLA | 100% | Highest | High-inertia, variable speed |\n\n**Selection criteria:**\n- Required starting torque vs load torque curve\n- Acceptable voltage dip at the motor bus\n- Number of starts per hour (thermal duty)\n- Need for speed control during normal operation\n- Budget and maintenance capability\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "IEEE 3002.7-2018: Motor-Starting Studies",
+              "url": "https://standards.ieee.org/ieee/3002.7/6027/"
+            },
+            {
+              "label": "IEEE 1453-2022: Voltage Flicker",
+              "url": "https://standards.ieee.org/ieee/1453/10821/"
+            },
+            {
+              "label": "NEMA MG 1: Motors and Generators",
+              "url": "https://www.nema.org/standards/view/motors-and-generators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harmonic-analysis",
+      "title": "Section 6: Harmonic Analysis",
+      "items": [
+        {
+          "id": "harmonic-sources-and-effects",
+          "title": "Harmonic Sources and Distortion Metrics",
+          "description": "Characteristic harmonics from power electronic converters, THD calculation, IEEE 519 limits, and effects of harmonics on transformers, cables, and rotating machines.",
+          "prerequisites": [
+            "power-system-fundamentals/ac-theory/AC Fundamentals"
+          ],
+          "outcomes": [
+            "Identify characteristic harmonics of 6-pulse, 12-pulse, and 18-pulse converters",
+            "Calculate THD from individual harmonic magnitudes",
+            "Apply IEEE 519-2022 voltage and current distortion limits",
+            "Assess harmonic heating effects on transformers and cables"
+          ],
+          "concepts": [
+            {
+              "name": "Harmonic Sources and Spectra",
+              "notes": "![3-phase AC waveform](https://commons.wikimedia.org/wiki/Special:FilePath/3_phase_AC_waveform.svg)\n\n*Image: Three-phase AC waveform (fundamental) — Wikimedia Commons*\n\nHarmonics are sinusoidal components at integer multiples\nof the fundamental frequency (50/60 Hz), originating\nfrom **nonlinear loads** that draw non-sinusoidal current.\n\n**Six-pulse rectifier** characteristic harmonics at\norders $h = 6k \\pm 1$ (where $k = 1, 2, 3, \\ldots$):\n\n| Harmonic Order | Frequency (50 Hz) | Typical Magnitude |\n|---|---|---|\n| 5th | 250 Hz | 20% of fundamental |\n| 7th | 350 Hz | 14% |\n| 11th | 550 Hz | 9% |\n| 13th | 650 Hz | 8% |\n| 17th | 850 Hz | 5% |\n| 19th | 950 Hz | 4% |\n\nWithout mitigation, six-pulse drives produce\n**THDi of 80–100%**.\n\n**Higher pulse configurations:**\n\n| Configuration | Cancelled Harmonics | Typical THDi |\n|---|---|---|\n| 6-pulse + 3% reactor | — (reduced magnitudes) | 30–40% |\n| 12-pulse | 5th, 7th | 10–15% |\n| 18-pulse | 5th, 7th, 11th, 13th | 3–5% |\n| Active front end (AFE) | All significant | < 3% |\n"
+            },
+            {
+              "name": "THD Calculation and IEEE 519 Limits",
+              "notes": "**Total Harmonic Distortion:**\n\n$$THD = \\frac{\\sqrt{\\sum_{h=2}^{H} V_h^2}}{V_1} \\times 100\\%$$\n\nwhere $V_h$ is the RMS value of the $h$th harmonic\nand $V_1$ is the fundamental component.\n$H$ is typically taken as 50 (can be limited to 25\nin most practical cases).\n\n**IEEE 519-2022 voltage distortion limits at PCC:**\n\n| System Voltage | Individual Harmonic | THDv |\n|---|---|---|\n| ≤ 1 kV | 5.0% | 8.0% |\n| 1–69 kV | 3.0% | 5.0% |\n| 69–161 kV | 1.5% | 2.5% |\n| > 161 kV | 1.0% | 1.5% |\n\n**IEEE 519-2022 current distortion limits** depend on\nthe ratio $I_{SC}/I_L$ (short-circuit current to\nmaximum demand load current) at the PCC — higher\nratios (stiffer systems) allow more distortion.\n\nThe limits apply at the **point of common coupling\n(PCC)** between utility and customer, not at\nindividual equipment terminals.\n"
+            },
+            {
+              "name": "Harmonic Effects on Equipment",
+              "notes": "**Transformers:**\n- Increased eddy current losses: $P_{ec,h} = P_{ec,1} \\times h^2$\n- Increased stray losses in structural parts\n- K-factor rating quantifies harmonic heating:\n\n$$K = \\sum_{h=1}^{H} \\left(\\frac{I_h}{I_1}\\right)^2 \\times h^2$$\n\nK-factor rated transformers (K-4, K-13, K-20, K-30)\nare designed for harmonic-rich loads without derating.\n\n**Cables:**\n- Skin effect increases AC resistance at harmonic\n  frequencies: $R_{ac,h} \\approx R_{dc} \\times \\sqrt{h}$\n- Proximity effect further increases losses\n- Triplen harmonics (3rd, 9th, 15th) add in neutral\n  conductor — neutral may carry **up to 1.73× phase\n  current** with single-phase nonlinear loads\n\n**Rotating machines:**\n- Negative-sequence harmonics (5th, 11th) create\n  reverse-rotating fields causing torque pulsations\n- Rotor heating from induced harmonic currents\n- Audible noise and vibration\n\n**Capacitors:**\n- Current increases with frequency: $I_h = h \\times \\omega C \\times V_h$\n- Risk of thermal overload and dielectric failure\n- IEEE Std 18 limits: 135% of rated current,\n  110% of rated voltage, 135% of rated kvar\n"
+            }
+          ]
+        },
+        {
+          "id": "resonance-and-mitigation",
+          "title": "Resonance Analysis and Harmonic Mitigation",
+          "description": "Parallel and series resonance with power factor correction capacitors, frequency scanning analysis, and mitigation strategies including passive filters and active solutions.",
+          "prerequisites": [
+            "advanced-power-system-analysis/harmonic-sources-and-effects/Harmonic Sources and Spectra"
+          ],
+          "outcomes": [
+            "Calculate parallel resonant frequency for a given system and capacitor bank",
+            "Interpret frequency scan plots to identify resonance risks",
+            "Design single-tuned passive harmonic filters",
+            "Select appropriate mitigation strategy for a given harmonic problem"
+          ],
+          "concepts": [
+            {
+              "name": "Resonance with Capacitor Banks",
+              "notes": "![Electrical substation](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)\n\n*Image: Electrical substation with capacitor banks — Wikimedia Commons*\n\nThe critical concern is **resonance between system\ninductance and power factor correction capacitors**.\n\n**Parallel resonance** creates high impedance at the\nresonant frequency, amplifying even small harmonic\ncurrents into large voltage distortion.\n\nThe resonant harmonic order:\n\n$$h_r \\approx \\sqrt{\\frac{MVA_{SC}}{MVAr_{cap}}}$$\n\n**Example:** 20 MVA short-circuit system with 2 MVAr\ncapacitor bank: $h_r = \\sqrt{20/2} = 3.2$ — dangerously\nclose to the 3rd harmonic.\n\n**Series resonance** creates low impedance paths that\ncan sink excessive harmonic currents into filters or\ncapacitors, potentially causing thermal overload.\n\n**Frequency scanning analysis:**\n- Plots driving-point impedance vs frequency\n- Peaks indicate parallel resonance (high Z)\n- Valleys indicate series resonance (low Z)\n- Critical check: resonant peaks must not coincide\n  with characteristic harmonic frequencies\n"
+            },
+            {
+              "name": "Harmonic Penetration Study Method",
+              "notes": "Harmonic penetration uses **current injection** where\nnonlinear loads are modelled as ideal current sources\ninjecting their characteristic spectrum:\n\n$$[V]_h = [Z]_h \\times [I]_h$$\n\nHarmonic voltages from harmonic currents and network\nimpedance at each frequency $h$.\n\n**Frequency-dependent component modelling:**\n\n| Component | Impedance at Harmonic $h$ |\n|---|---|\n| Inductor | $X_{L,h} = h \\times X_{L,1}$ |\n| Capacitor | $X_{C,h} = X_{C,1} / h$ |\n| Resistor (skin effect) | $R_h \\approx R_1 \\times \\sqrt{h}$ |\n| Transformer | Leakage reactance × $h$, with frequency-dependent losses |\n\n**Transformer winding connections** affect harmonic\npropagation — **delta windings block triplen harmonics**\n(3rd, 9th, 15th) from passing between voltage levels.\n\nThis is why distribution transformers are commonly\nDyn11 — the delta primary traps triplen currents.\n"
+            },
+            {
+              "name": "Mitigation Strategies",
+              "notes": "**Passive single-tuned filter design:**\n- Tuned slightly below target harmonic (e.g., 4.7th for 5th)\n- Provides low impedance path to divert harmonic current\n- Also supplies reactive power at fundamental frequency\n- Risk: can attract harmonics from elsewhere in the system\n- Must be designed considering system impedance variations\n\n**Filter tuning calculation:**\n\n$$f_{tune} = \\frac{1}{2\\pi\\sqrt{LC}}$$\n\nQuality factor $Q = X_L / R$ determines sharpness\nof tuning (typical Q = 30–60 for power filters).\n\n**Other mitigation approaches:**\n\n| Strategy | Effectiveness | Cost |\n|---|---|---|\n| Line reactors (3–5%) | THDi: 80% → 35% | Low |\n| 12-pulse rectifier | THDi: 10–15% | Medium |\n| 18-pulse rectifier | THDi: 3–5% | Medium-High |\n| Passive tuned filter | Targets specific harmonics | Medium |\n| Active filter (STATCOM) | Broadband, adaptive | High |\n| Hybrid (passive + active) | Best overall performance | Highest |\n\n**Design sequence for harmonic study:**\n1. Model system with all nonlinear loads as current sources\n2. Perform frequency scan — identify resonance risks\n3. Check IEEE 519 compliance at PCC without mitigation\n4. If non-compliant: apply mitigation and re-check\n5. Verify capacitor duty (IEEE Std 18) and transformer K-factor\n6. Check sensitivity to system impedance variations (±10% typical)\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "IEEE 519-2022: Harmonic Control in Electric Power Systems",
+              "url": "https://standards.ieee.org/ieee/519/10677/"
+            },
+            {
+              "label": "IEEE 3002.8-2018: Harmonic Study Methodology",
+              "url": "https://standards.ieee.org/ieee/3002.8/6028/"
+            },
+            {
+              "label": "IEC 61000 Series: EMC Standards",
+              "url": "https://webstore.iec.ch/en/publication/4133"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contingency-analysis",
+      "title": "Section 7: Contingency Analysis",
+      "items": [
+        {
+          "id": "n1-security-criteria",
+          "title": "N-1 Security Criteria and Screening Methods",
+          "description": "The N-1 reliability principle, NERC TPL and ENTSO-E planning standards, DC power flow screening using sensitivity factors, and performance index ranking for contingency selection.",
+          "prerequisites": [
+            "power-system-fundamentals/load-flow-analysis/Interpreting Load Flow Results"
+          ],
+          "outcomes": [
+            "Explain the N-1, N-1-1, and N-2 security criteria",
+            "Calculate post-contingency flows using LODF and PTDF factors",
+            "Rank contingencies using performance index screening",
+            "Distinguish between planning and operational contingency assessment"
+          ],
+          "concepts": [
+            {
+              "name": "N-1 Criterion and Reliability Standards",
+              "notes": "![Transmission lines](https://commons.wikimedia.org/wiki/Special:FilePath/Transmission_Lines_at_Sunset.jpg)\n\n*Image: Transmission lines — Wikimedia Commons*\n\nThe **N-1 criterion** requires that power systems withstand\nloss of any single major component — transmission line,\ntransformer, or generator — without violating:\n- Thermal limits\n- Voltage limits\n- Stability constraints\n\n**Extended criteria:**\n\n| Criterion | Description | Application |\n|---|---|---|\n| N-1 | Loss of any single element | Standard planning/operations |\n| N-1-1 | Second contingency after system adjustment | Planning studies |\n| N-2 | Simultaneous loss of two elements | Common-mode failures (double-circuit towers) |\n\n**Regulatory frameworks:**\n- **NERC TPL-001-5.1** (North America): Transmission\n  planning requirements for Category B (N-1) and\n  Category C (N-1-1) events\n- **ENTSO-E System Operation Guideline** (EU 2017/1485):\n  European transmission security standards\n"
+            },
+            {
+              "name": "DC Power Flow Screening",
+              "notes": "DC screening enables rapid evaluation of thousands of\ncontingencies using linear sensitivity factors.\n\n**Power Transfer Distribution Factors (PTDF):**\nFraction of a transaction flowing on each line:\n\n$$PTDF_{l,i \\to j} = \\frac{\\Delta P_l}{\\Delta P_{transaction}}$$\n\n**Line Outage Distribution Factors (LODF):**\nFlow redistribution when line $k$ trips:\n\n$$LODF_{l,k} = \\frac{\\Delta P_l}{P_k^{pre}}$$\n\n**Post-contingency flow calculation:**\n\n$$P_l^{post} = P_l^{pre} + LODF_{l,k} \\times P_k^{pre}$$\n\nThis allows checking all N-1 cases without re-solving\npower flow for each contingency — extremely fast.\n\n**Performance index ranking:**\n\n$$PI = \\sum \\left(\\frac{P_l}{P_l^{max}}\\right)^{2n}$$\n\nRanks contingencies by severity. Only the top-ranked\n(most severe) cases proceed to full AC analysis.\n"
+            },
+            {
+              "name": "DC vs AC Contingency Analysis",
+              "notes": "**DC power flow screening** is fast but approximate:\n- Assumes flat voltage profile (all buses 1.0 pu)\n- Ignores reactive power and losses\n- Good for thermal screening\n- Cannot detect voltage violations\n\n**Full AC contingency analysis** captures:\n- Voltage depression at load buses\n- Reactive power redistribution\n- Generator reactive limits (Q limits)\n- Tap changer response\n- Voltage stability concerns\n\n**Practical workflow:**\n1. DC screening: rank all N-1 contingencies by PI\n2. Select top 50–100 most severe cases\n3. Run full AC power flow for selected cases\n4. Check thermal, voltage, and stability criteria\n5. Identify violations and corrective actions\n"
+            }
+          ]
+        },
+        {
+          "id": "limits-and-corrective-actions",
+          "title": "System Limits and Corrective Actions",
+          "description": "Thermal ratings for lines and transformers, voltage acceptance criteria, P-V curve analysis for voltage stability, and corrective action mechanisms including remedial action schemes (RAS) and SCOPF.",
+          "prerequisites": [
+            "advanced-power-system-analysis/n1-security-criteria/N-1 Criterion and Reliability Standards"
+          ],
+          "outcomes": [
+            "Apply normal and emergency thermal ratings for lines and transformers",
+            "Interpret P-V curves to assess voltage stability margins",
+            "Describe corrective actions for contingency violations",
+            "Explain security-constrained optimal power flow (SCOPF)"
+          ],
+          "concepts": [
+            {
+              "name": "Thermal and Voltage Limits",
+              "notes": "![Electrical substation](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)\n\n*Image: Electrical substation — Wikimedia Commons*\n\n**Transmission line thermal ratings:**\n\n| Rating Type | Description | Duration |\n|---|---|---|\n| Normal | Continuous operation | Indefinite |\n| Emergency (LTE) | 110–125% of normal | 2–4 hours |\n| Short-time (STE) | Higher than emergency | 15–30 minutes |\n\nLine ratings depend on conductor type, ambient\ntemperature, wind speed, and acceptable sag.\nIEEE 738 defines the calculation methodology.\n\n**Transformer loading (IEEE C57.91):**\n\n| Loading Level | Hot-spot Limit | Duration |\n|---|---|---|\n| Normal | 110°C | Continuous |\n| Emergency | 140°C | Hours (depends on prior loading) |\n| Short-time | 180°C | Minutes |\n\n**Voltage limits:**\n\n| Condition | Typical Range |\n|---|---|\n| Pre-contingency | 0.95–1.05 pu |\n| Post-contingency | 0.90–1.05 pu |\n| EHV systems | Tighter bands (±2.5%) |\n"
+            },
+            {
+              "name": "Voltage Stability and P-V Curves",
+              "notes": "**P-V (nose) curves** plot bus voltage against system\nloading — the fundamental tool for voltage stability\nassessment.\n\nKey features of the P-V curve:\n- **Operating point**: current voltage and loading\n- **Nose point**: maximum loadability (voltage collapse)\n- **Stability margin**: distance from operating point\n  to the nose point, typically expressed in MW\n\n$$\\text{Margin} = P_{nose} - P_{operating}$$\n\nA system is **voltage stable** if the operating point\nis on the upper portion of the curve (above the nose).\n\n**Factors reducing voltage stability margin:**\n- Loss of reactive power sources (generators at Q limit)\n- Long transmission distances\n- Heavy loading conditions\n- Loss of transmission lines (N-1 contingencies)\n\nPost-contingency P-V analysis determines whether\nvoltage collapse risk exists after credible outages.\n"
+            },
+            {
+              "name": "Corrective Actions and SCOPF",
+              "notes": "**Corrective actions for contingency violations:**\n\n1. **Generation redispatch** — shift power from\n   constrained path to relieve overloads\n2. **Topology switching** — open/close breakers to\n   redistribute flow\n3. **Reactive compensation** — switch capacitor banks,\n   adjust SVCs/STATCOMs\n4. **Load shedding** — last resort, shed non-critical\n   load to maintain system integrity\n\n**Remedial Action Schemes (RAS):**\nAutomatic corrective actions triggered by specific\ncontingencies:\n- Generator tripping\n- Controlled separation\n- HVDC power order changes\n- Automatic load shedding\n\nNERC defines RAS as \"automatic protection systems\ndesigned to detect abnormal conditions and take\ncorrective actions other than isolation of faulted\ncomponents.\"\n\n**Security-Constrained Optimal Power Flow (SCOPF):**\nOptimises dispatch while respecting **both** pre-contingency\nand post-contingency constraints simultaneously:\n\n$$\\min \\sum C_i(P_{G,i})$$\n\nSubject to:\n- Pre-contingency power flow equations\n- Post-contingency flow limits for all credible N-1 cases\n- Generator limits, voltage limits\n\nProvides the most economically efficient dispatch\nthat maintains N-1 security — the standard tool for\nreal-time market operations and planning studies.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "NERC TPL-001-5.1: Transmission System Planning",
+              "url": "https://www.nerc.com/pa/Stand/Reliability%20Standards/TPL-001-5.1.pdf"
+            },
+            {
+              "label": "IEEE 738: Line Thermal Ratings",
+              "url": "https://standards.ieee.org/ieee/738/11524/"
+            },
+            {
+              "label": "IEEE C57.91: Transformer Loading Guide",
+              "url": "https://standards.ieee.org/ieee/C57.91/10964/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-automation",
+      "title": "Section 8: Python Scripting and Automation",
+      "items": [
+        {
+          "id": "commercial-software-apis",
+          "title": "Commercial Software Python APIs",
+          "description": "Python integration with PSS/E, PowerWorld, DIgSILENT PowerFactory, and ETAP for automating power system studies including batch simulations and result extraction.",
+          "prerequisites": [
+            "advanced-power-system-analysis/n1-security-criteria/DC Power Flow Screening"
+          ],
+          "outcomes": [
+            "Initialise and run power flow via PSS/E psspy module",
+            "Access PowerWorld through SimAuto/ESA interface",
+            "Describe DIgSILENT PowerFactory Python API workflow",
+            "Implement the load-modify-solve-extract automation pattern"
+          ],
+          "concepts": [
+            {
+              "name": "PSS/E Python Integration",
+              "notes": "![Electrical substation model](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_substation_model_(side-view).PNG)\n\n*Image: Electrical substation model — Wikimedia Commons*\n\n**PSS/E (Siemens PTI)** provides the `psspy` module,\nthe industry-standard power system simulation API.\n\n**Initialisation:**\n```python\nimport psse35\nimport psspy\npsspy.psseinit(150000)  # max buses\n```\n\n**Core functions:**\n\n| Function | Purpose |\n|---|---|\n| `psspy.case('file.sav')` | Load saved case |\n| `psspy.fnsl()` | Newton-Raphson power flow |\n| `psspy.accc_parallel_2()` | Contingency analysis |\n| `psspy.abusreal()` | Get bus voltage data |\n| `psspy.aflowreal()` | Get branch flow data |\n\nAll functions return `ierr` (integer error code).\n**Always check:** `ierr == 0` means success.\n\nOne documented case achieved **2,544 power flow\nsimulations** using PSS/E automation — weeks of\nmanual effort completed in hours.\n"
+            },
+            {
+              "name": "PowerWorld and Other APIs",
+              "notes": "**PowerWorld SimAuto / ESA:**\n\nThe ESA (Easy SimAuto) library wraps the COM interface\nand returns results as pandas DataFrames:\n```python\nfrom esa import SAW\nsaw = SAW('case.pwb')\nbus_data = saw.GetParametersSingleElement(\n    'bus', ['BusNum', 'BusNomVolt', 'BusPUVolt'], [1])\n```\n\n**DIgSILENT PowerFactory:**\n```python\nimport powerfactory as pf\napp = pf.GetApplication()\nproject = app.ActivateProject('MyProject')\nldf = app.GetFromStudyCase('ComLdf')\nldf.Execute()  # run load flow\n```\n\nSupports both DPL (internal language) and\ncomprehensive Python API.\n\n**ETAP:**\nRESTful APIs through ETAP DataHub with `etapPy`\nclient, enabling local and distributed execution.\n\n**Open-source alternative — pandapower:**\n```python\nimport pandapower as pp\nimport pandapower.networks as pn\nnet = pn.case9()\npp.runpp(net)\nprint(net.res_bus)  # voltage results\n```\n\nComplete Python-native environment — excellent\nfor learning before moving to commercial tools.\n"
+            },
+            {
+              "name": "Core Automation Pattern",
+              "notes": "The fundamental pattern for batch studies:\n```\nLoad base case\nFOR each scenario:\n    Apply modifications\n    Solve power flow\n    IF converged:\n        Extract results\n    ELSE:\n        Log failure\n    Restore base case\nEND FOR\nGenerate report\n```\n\n**PSS/E example:**\n```python\nresults = {}\nfor scenario in scenarios:\n    psspy.case('base.sav')\n    apply_modifications(scenario)\n    ierr = psspy.fnsl()\n    if ierr == 0:\n        results[scenario] = extract_results()\n```\n\n**Critical best practices:**\n- Always reload base case between scenarios\n  (modifications are cumulative otherwise)\n- Check `ierr` return values — silent failures\n  produce meaningless results\n- Log all actions for troubleshooting\n- Validate against manual GUI calculations\n  before trusting batch results\n"
+            }
+          ]
+        },
+        {
+          "id": "automation-workflows",
+          "title": "Study Workflows and Report Generation",
+          "description": "Common automated workflows including batch contingency analysis, Monte Carlo studies, sensitivity sweeps, and automated report generation with pandas and matplotlib.",
+          "prerequisites": [
+            "advanced-power-system-analysis/commercial-software-apis/Core Automation Pattern"
+          ],
+          "outcomes": [
+            "Implement batch N-1 contingency screening in Python",
+            "Design a sensitivity analysis sweep over key parameters",
+            "Generate formatted Excel reports from simulation results",
+            "Apply error handling and logging to automation scripts"
+          ],
+          "concepts": [
+            {
+              "name": "Batch Contingency Analysis",
+              "notes": "**Automated N-1 screening workflow:**\n```\n1. Load base case, solve power flow\n2. Record pre-contingency state\n3. FOR each contingency (line/transformer/generator):\n       Remove element\n       Solve power flow\n       Check thermal limits, voltage limits\n       Record violations\n       Restore element\n4. Rank contingencies by severity\n5. Report violations and critical contingencies\n```\n\n**Typical result structure:**\n\n| Contingency | Worst Overload | Worst Voltage | Converged |\n|---|---|---|---|\n| Line A-B trip | Line C-D: 112% | Bus 7: 0.91 pu | Yes |\n| Transformer T1 | Line E-F: 105% | Bus 12: 0.88 pu | Yes |\n| Generator G3 | Line A-B: 98% | Bus 3: 0.93 pu | Yes |\n\nFor large systems (1000+ contingencies), use\nPSS/E's built-in `accc` functions or PowerWorld's\ncontingency analysis — far faster than Python loops.\n"
+            },
+            {
+              "name": "Sensitivity and Monte Carlo Studies",
+              "notes": "**Sensitivity analysis** — sweep one parameter\nwhile holding others constant:\n```\nFOR load_level in [80%, 90%, 100%, 110%, 120%]:\n    Scale all loads to load_level\n    Solve power flow\n    Record: voltages, line loadings, losses\n```\n\nProduces curves showing how outputs vary with\nthe swept parameter — essential for identifying\ncritical thresholds and operating margins.\n\n**Monte Carlo simulation** — sample from\nprobability distributions:\n```\nFOR trial in range(N_trials):\n    Sample: load (normal dist), generation\n            (availability), line status (outage rate)\n    Apply sampled values\n    Solve power flow\n    Record outcomes (violations, losses, etc.)\n```\n\nProduces probability distributions of outcomes:\n- P(voltage violation) at each bus\n- Expected annual overload hours per line\n- Loss distribution under uncertainty\n\nTypically requires **1,000–10,000 trials** for\nstable statistics — only practical with automation.\n"
+            },
+            {
+              "name": "Report Generation and Best Practices",
+              "notes": "**Automated reporting with Python ecosystem:**\n\n| Library | Purpose |\n|---|---|\n| pandas | Data manipulation, pivot tables |\n| matplotlib / plotly | Voltage profiles, loading charts |\n| openpyxl | Excel output with formatting |\n| fpdf / reportlab | PDF report generation |\n| Jinja2 | HTML report templates |\n\n**Typical report outputs:**\n- Voltage profile plots (pre/post-contingency)\n- Branch loading bar charts (sorted by severity)\n- Summary tables of all violations\n- Sensitivity curves (loading vs parameter)\n\n**Engineering best practices:**\n\n1. **Version control** — Git for all scripts,\n   track changes alongside model versions\n2. **Error handling** — wrap all API calls in\n   try/except, log failures with context\n3. **Validation** — compare automated results\n   against manual GUI runs for a subset of cases\n4. **Documentation** — docstrings explaining\n   study purpose, assumptions, and limitations\n5. **Reproducibility** — save input parameters,\n   random seeds, and software version with results\n6. **Modular design** — separate data input,\n   simulation engine, and reporting into distinct\n   modules for reuse across studies\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "pandapower (Open-Source)",
+              "url": "https://www.pandapower.org/"
+            },
+            {
+              "label": "ESA - Easy SimAuto for PowerWorld",
+              "url": "https://github.com/mzy2240/ESA"
+            },
+            {
+              "label": "PyPSSE from NREL",
+              "url": "https://github.com/NREL/PyPSSE"
+            },
+            {
+              "label": "PSS/E Python Community",
+              "url": "https://psspy.org/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ import { internalHref } from '../utils/url';
       <a href={internalHref('roadmaps/fundamentals')} class="btn btn--primary">
         Begin with Fundamentals
       </a>
-      <a href="/#roadmaps" class="btn">
+      <a href={import.meta.env.BASE_URL + '#roadmaps'} class="btn">
         Browse All Tracks
       </a>
     </div>

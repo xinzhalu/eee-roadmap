@@ -1,0 +1,209 @@
+_meta:
+  description: |
+    人工整理的目录中各条款之间的交叉引用。
+    供 RelatedClausesPanel 用来呈现“还应阅读什么？”
+
+    关系词表：
+      defined-in    - 源条款定义目标所引用的术语/参数
+      defines       - defined-in 的逆关系（自动推导；如有用则手动保留）
+      modified-by   - 源条款被目标修改或修订（例如 GC0155）
+      see-also      - 值得与源条款一起阅读的同级/配套条款
+      tested-by     - 源条款的合规性通过目标测试程序证明
+      evidenced-by  - 源条款由目标表单/报告作为证据
+      mirrors       - 源条款在目标中有直接对应条款（通常为 EU NC 与 GB）
+      commercial    - 源技术要求通过目标以商业方式交付
+
+    `from` 和 `to` 使用全局引用格式：<docId>/<clauseId>。
+xrefs:
+- from: grid-code/ECC.6.3.7
+  to: grid-code/BC3
+  relation: commercial
+  note: 频率响应交付的商业框架
+- from: grid-code/ECC.6.3.7
+  to: grid-code/ECP.A.5.6.3
+  relation: tested-by
+  note: 合规性测试程序
+- from: grid-code/ECC.6.3.7
+  to: grid-code/CC.A.3.2
+  relation: see-also
+  note: 英国既有频率响应（祖父条款）
+- from: grid-code/ECC.6.3.7
+  to: erec-g99/13.2
+  relation: mirrors
+  note: 配电侧镜像
+- from: grid-code/ECC.6.3.7
+  to: nc-rfg/Art.15
+  relation: defined-in
+  note: EU RfG Type D 来源
+- from: erec-g99/13.2
+  to: grid-code/ECC.6.3.7
+  relation: mirrors
+  note: 输电侧对应条款
+- from: erec-g99/13.2
+  to: gn-lfsm
+  relation: see-also
+  note: LFSM 实施指南
+- from: gn-storage/A.6
+  to: grid-code/ECC.6.3.7
+  relation: see-also
+  note: ECC.6.3.7 的储能例外规定
+- from: grid-code/ECC.6.3.15
+  to: grid-code/ECP.A.3.5
+  relation: tested-by
+  note: FRT 研究方法
+- from: grid-code/ECC.6.3.15
+  to: grid-code/ECC.6.3.16
+  relation: see-also
+  note: FFCI 与 FRT 配合使用
+- from: grid-code/ECC.6.3.15
+  to: grid-code/ECC.6.3.15.10
+  relation: see-also
+  note: HVRT 包络
+- from: grid-code/ECC.6.3.15
+  to: erec-g99/13.6
+  relation: mirrors
+  note: 配电侧镜像
+- from: grid-code/ECC.6.3.15
+  to: nc-rfg/Art.14
+  relation: defined-in
+  note: EU RfG Type C 来源
+- from: grid-code/ECC.6.3.15
+  to: nc-rfg/Art.15
+  relation: defined-in
+  note: EU RfG Type D 来源
+- from: grid-code/ECC.6.3.15.10
+  to: grid-code/CC.6.3.15.3
+  relation: see-also
+  note: 保护包络限制 HVRT
+- from: grid-code/ECC.6.3.16
+  to: grid-code/ECC.6.3.15
+  relation: see-also
+  note: FFCI 与 FRT 配合使用
+- from: grid-code/ECP.A.3.5
+  to: grid-code/PC.A.9
+  relation: see-also
+  note: FRT 研究的建模要求
+- from: erec-g99/13.6
+  to: grid-code/ECC.6.3.15
+  relation: mirrors
+  note: 输电侧对应条款
+- from: grid-code/ECC.6.3.2
+  to: grid-code/ECC.6.3.8
+  relation: see-also
+  note: 无功能力 + 电压控制
+- from: grid-code/ECC.6.3.2
+  to: grid-code/CC.6.3.2
+  relation: see-also
+  note: 既有同步机对应条款
+- from: grid-code/ECC.6.3.8
+  to: grid-code/ECC.A.6.1
+  relation: defined-in
+  note: AVR 性能规范
+- from: grid-code/ECC.A.6.1
+  to: grid-code/ECC.A.6.2
+  relation: see-also
+  note: PSS 性能规范
+- from: grid-code/ECC.A.6.2
+  to: grid-code/ECC.A.6.2.4
+  relation: tested-by
+  note: PSS 整定 + 见证测试
+- from: grid-code/ECC.A.6.2.4
+  to: grid-code/BC2.11
+  relation: see-also
+  note: NESO 到场见证
+- from: grid-code/ECC.6.1.5
+  to: erec-g55/9
+  relation: defined-in
+  note: 第 3 阶段方法
+- from: erec-g55/8
+  to: erec-g99/15.3
+  relation: evidenced-by
+  note: 第 2 阶段发射表单
+- from: erec-g55/9
+  to: cusc-bca
+  relation: see-also
+  note: BCA 附录 F 站点特定谐波限值
+- from: grid-code/ECC.6.1.7
+  to: erec-p28
+  relation: defined-in
+  note: P28 闪变规划水平
+- from: grid-code/ECC.6.1.6
+  to: erec-p29
+  relation: defined-in
+  note: P29 不平衡规划水平
+- from: erec-g99/15.3
+  to: erec-g55/8
+  relation: see-also
+  note: 配电 G5/5 第 2 阶段参考
+- from: erec-g99/13.3
+  to: grid-code/CC.6.3.15.3
+  relation: see-also
+  note: 输电保护边界
+- from: grid-code/CP.11
+  to: grid-code/PC.A.5
+  relation: defined-in
+  note: 稳态规划数据表单
+- from: grid-code/ECP.A.6
+  to: grid-code/CP.11
+  relation: see-also
+  note: Pre-ION 建立在数据提交之上
+- from: grid-code/ECP.A.6
+  to: cusc-bca
+  relation: evidenced-by
+  note: 附于 BCA 的合规声明
+- from: grid-code/PC.A.9
+  to: gn-modelling
+  relation: defined-in
+  note: GC0141 建模指南
+- from: grid-code/PC.A.5
+  to: drc
+  relation: defined-in
+  note: 引用的 DRC 附表
+- from: grid-code/PC.A.9
+  to: grid-code/ECP.A.3.5
+  relation: see-also
+  note: EMT/RMS 模型支持 FRT 研究
+- from: grid-code/ECC.6.3.19
+  to: gn-grid-forming
+  relation: defined-in
+  note: GFM 最佳实践指南
+- from: grid-code/ECC.6.3.19
+  to: grid-code/PC.A.5
+  relation: see-also
+  note: 用于 GFM 特性表征的规划数据
+- from: grid-code/ECC.6.3.19
+  to: gn-stability-pathfinder
+  relation: see-also
+  note: Pathfinder 合同合规方法
+- from: grid-code/BC2
+  to: oc9
+  relation: see-also
+  note: 黑启动操作规程
+- from: erec-g99/11
+  to: erec-g99-forms
+  relation: evidenced-by
+  note: Type A 安装用表 A.1
+- from: erec-g99/13.2
+  to: erec-g99-forms
+  relation: evidenced-by
+  note: Type B/C/D 用表 A.2
+- from: erec-g99/15.3
+  to: erec-g99-forms
+  relation: evidenced-by
+  note: 谐波用表 A.2-1/2/3
+- from: grid-code/ECC.6.3.15
+  to: ieee-1547
+  relation: mirrors
+  note: 美国 Cat II/III FRT 包络（允许瞬时停运）
+- from: grid-code/ECC.6.3.15
+  to: vde-ar-n-4120
+  relation: mirrors
+  note: 德国高压并网等效要求（LVRT 0 pu/150 ms，OVRT 1.30 pu/100 ms）
+- from: grid-code/ECC.6.3.15
+  to: aemo-ner
+  relation: mirrors
+  note: AEMO NER S5.2.5.5——MFRT 要求严于 G99
+- from: grid-code/ECC.6.3.7
+  to: ieee-1547
+  relation: mirrors
+  note: 美国 Cat A/B 频率响应

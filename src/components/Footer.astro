@@ -2,24 +2,26 @@
 import { internalHref } from '../utils/url';
 
 const currentYear = new Date().getFullYear();
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
 
 const footerLinks = {
   tracks: [
-    { href: internalHref('roadmaps/fundamentals'), label: 'Fundamentals' },
-    { href: internalHref('roadmaps/core'), label: 'Core Topics' },
-    { href: internalHref('roadmaps/advanced'), label: 'Advanced' },
+    { href: internalHref('roadmaps/fundamentals'), label: t('Fundamentals', '基础') },
+    { href: internalHref('roadmaps/core'), label: t('Core Topics', '核心主题') },
+    { href: internalHref('roadmaps/advanced'), label: t('Advanced', '高级') },
   ],
   resources: [
-    { href: internalHref('glossary'), label: 'Glossary' },
-    { href: internalHref('guides'), label: 'Guides' },
-    { href: internalHref('resources'), label: 'Links' },
-    { href: internalHref('projects'), label: 'Projects' },
+    { href: internalHref('glossary'), label: t('Glossary', '术语表') },
+    { href: internalHref('guides'), label: t('Guides', '指南') },
+    { href: internalHref('resources'), label: t('Links', '链接') },
+    { href: internalHref('projects'), label: t('Projects', '项目') },
   ],
   project: [
     { href: 'https://github.com/Muhammad-Hazimi-Yusri/eee-roadmap', label: 'GitHub', external: true },
-    { href: internalHref('about'), label: 'About' },
-    { href: internalHref('contribute'), label: 'Contribute' },
-    { href: internalHref('privacy'), label: 'Privacy' },
+    { href: internalHref('about'), label: t('About', '关于') },
+    { href: internalHref('contribute'), label: t('Contribute', '参与贡献') },
+    { href: internalHref('privacy'), label: t('Privacy', '隐私') },
   ],
 };
 ---
@@ -38,13 +40,13 @@ const footerLinks = {
           <span class="font-mono text-lg font-bold">EEE Roadmap</span>
         </a>
         <p class="text-sm text-muted">
-          Your guide to mastering Electrical &amp; Electronic Engineering.
+          {t('Your guide to mastering Electrical &amp; Electronic Engineering.','陪你从零掌握电子电气工程。')}
         </p>
       </div>
 
       <!-- Tracks -->
       <div>
-        <h4 class="footer-heading">Tracks</h4>
+        <h4 class="footer-heading">{t('Tracks','学习路线')}</h4>
         <ul class="footer-links">
           {footerLinks.tracks.map((link) => (
             <li>
@@ -56,7 +58,7 @@ const footerLinks = {
 
       <!-- Resources -->
       <div>
-        <h4 class="footer-heading">Resources</h4>
+        <h4 class="footer-heading">{t('Resources','资源')}</h4>
         <ul class="footer-links">
           {footerLinks.resources.map((link) => (
             <li>
@@ -68,7 +70,7 @@ const footerLinks = {
 
       <!-- Project -->
       <div>
-        <h4 class="footer-heading">Project</h4>
+        <h4 class="footer-heading">{t('Project','项目')}</h4>
         <ul class="footer-links">
           {footerLinks.project.map((link) => (
             <li>
@@ -89,8 +91,8 @@ const footerLinks = {
     <!-- Copyright -->
     <div class="footer-bottom">
       <p class="font-mono text-xs text-muted">
-        © {currentYear} EEE Roadmap. MIT License. 
-        Built by <a href="https://github.com/Muhammad-Hazimi-Yusri" target="_blank" rel="noopener noreferrer">Muhammad-Hazimi-Yusri</a> with <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude</a>
+        © {currentYear} EEE Roadmap. {t('MIT License.', 'MIT 许可证。')}
+        {t('Built by','作者')} <a href="https://github.com/Muhammad-Hazimi-Yusri" target="_blank" rel="noopener noreferrer">Muhammad-Hazimi-Yusri</a> {t('with','使用')} <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude</a>
         </p>
     </div>
   </div>

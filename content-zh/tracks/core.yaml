@@ -1,0 +1,457 @@
+meta:
+  title: 核心主题
+  description: 电子工程的核心内容。模拟、数字、信号、嵌入式。
+  icon: sun
+  featured: true
+  category: core
+  order: 2
+sections:
+- id: analog-electronics
+  title: 模拟电子技术
+  items:
+  - id: transistors
+    title: 晶体管（BJT 与 MOSFET）
+    description: 放大与开关的基本构建模块。BJT 是电流控制型，MOSFET 是电压控制型。理解两者才能为你的应用选择合适器件。
+    prerequisites:
+    - fundamentals/dc-circuits/DC Circuits
+    - fundamentals/diodes/Diodes basics
+    outcomes:
+    - 为线性工作设置 BJT 和 MOSFET 电路的偏置
+    - 分析小信号放大器特性
+    - 设计基本开关电路
+    - 高效阅读晶体管数据手册
+    concepts:
+    - ref: bjt-biasing
+    - ref: mosfet-operation
+    - ref: small-signal-models
+    - ref: saturation-vs-active-region
+    resources:
+    - label: All About Circuits - BJT
+      url: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/bipolar-junction-transistors/
+    - label: All About Circuits - MOSFET
+      url: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-7/insulated-gate-field-effect-transistors-mosfet/
+    - label: MIT OCW 6.002
+      url: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
+    interactive:
+    - type: semiconductor-sim
+      lesson: semiconductor/mosfet-operation
+      label: 探索 MOSFET 工作原理 →
+    - type: semiconductor-sim
+      lesson: semiconductor/carrier-transport
+      label: 可视化载流子输运 →
+  - id: op-amps
+    title: 运算放大器
+    description: 模拟设计中的瑞士军刀。两条简单规则（虚短、无输入电流）就能让你构建放大器、滤波器、比较器等。掌握 741 及其现代后继型号。
+    prerequisites:
+    - fundamentals/dc-circuits/DC Circuits
+    - fundamentals/ac-circuits/AC Circuits
+    outcomes:
+    - 设计反相和非反相放大器
+    - 构建有源滤波器和积分器
+    - 理解运放的局限性（带宽、压摆率）
+    - 为特定应用选择合适的运放
+    concepts:
+    - ref: virtual-short
+    - ref: gain-bandwidth-product
+    - ref: feedback
+    - ref: comparators
+    resources:
+    - label: Electronics Tutorials - 运放
+      url: https://www.electronics-tutorials.ws/opamp/opamp_1.html
+    - label: All About Circuits - 运放
+      url: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-8/introduction-operational-amplifiers/
+    - label: TI 运放基础
+      url: https://www.ti.com/lit/eb/sloa011b/sloa011b.pdf
+  - id: analog-filters
+    title: 模拟滤波器
+    description: 塑造信号的频率成分。低通去除噪声，高通阻断直流，带通选择特定频率。使用运放的有源滤波器可同时提供增益和滤波。
+    prerequisites:
+    - fundamentals/ac-circuits/AC Circuits
+    - core/op-amps/Op-amps basics
+    outcomes:
+    - 设计无源 RC 和 RLC 滤波器
+    - 使用运放构建有源滤波器
+    - 使用波特图分析滤波器频率响应
+    - 为应用选择合适的滤波器拓扑
+    concepts:
+    - ref: cutoff-frequency
+    - ref: roll-off
+    - ref: butterworth-vs-chebyshev
+    - ref: bode-plots
+    optional: true
+    resources:
+    - label: Electronics Tutorials - 滤波器
+      url: https://www.electronics-tutorials.ws/filter/filter_1.html
+    - label: All About Circuits - 滤波器
+      url: https://www.allaboutcircuits.com/textbook/alternating-current/chpt-8/what-is-a-filter/
+- id: digital-logic
+  title: 数字逻辑设计
+  items:
+  - id: boolean-logic-gates
+    title: 布尔代数与逻辑门
+    description: 数字系统的数学基础。AND、OR、NOT 门组合起来可实现任意逻辑功能。布尔代数让你在构建电路之前简化和优化电路。
+    prerequisites:
+    - fundamentals/algebra-trig/Basic algebra
+    outcomes:
+    - 使用代数法和卡诺图简化布尔表达式
+    - 在真值表和门电路之间转换
+    - 使用 NAND/NOR 作为通用门实现函数
+    - 理解门传播延迟
+    concepts:
+    - ref: truth-tables
+    - ref: k-maps
+    - ref: de-morgans-theorem
+    - ref: universal-gates
+    resources:
+    - label: Neso Academy 数字电子技术
+      url: https://www.nesoacademy.org/ee/05-digital-electronics
+    - label: All About Circuits - 布尔代数
+      url: https://www.allaboutcircuits.com/textbook/digital/chpt-7/introduction-boolean-algebra/
+    interactive:
+    - type: digital-sim
+      lesson: digital/logic-gates
+      label: 探索逻辑门 →
+    - type: digital-sim
+      lesson: digital/truth-tables
+      label: 生成真值表 →
+  - id: combinational-circuits
+    title: 组合逻辑电路
+    description: 输出仅取决于当前输入——无记忆。多路复用器对信号进行路由，解码器选择器件，加法器执行算术运算。这些模块组合起来可构建 ALU 及更多电路。
+    prerequisites:
+    - core/boolean-logic-gates/Boolean Algebra & Logic Gates
+    outcomes:
+    - 设计多路复用器和解复用器
+    - 构建编码器、解码器和优先编码器
+    - 实现二进制加法器和减法器
+    - 使用 ROM 和 PLA 实现函数
+    concepts:
+    - ref: mux-demux
+    - ref: encoders-decoders
+    - ref: adders
+    - ref: comparators
+      override:
+        notes_replace: |-
+          数值比较器确定两个二进制数之间的关系：A > B、A = B 或 A < B。
+
+          **1 位比较器：**
+
+          $$A > B: A\bar{B}$$
+          $$A = B: \overline{A \oplus B} = A \odot B$$
+          $$A < B: \bar{A}B$$
+
+          **n 位比较器：**
+          从 MSB 到 LSB 逐位比较。第一个不相等的位决定结果。
+
+          ![数值比较器](https://upload.wikimedia.org/wikipedia/commons/c/c8/Parallel_Magnitude_Comparator.svg)
+
+          **级联比较器：**
+          对于更宽位数的比较，可级联比较器 IC（如 74HC85）。
+          每一级都具有来自前一级的 A>B、A=B、A<B 输入。
+
+          ![4 位比较器扩展](https://upload.wikimedia.org/wikipedia/commons/7/79/4_bit_magnitude_comparator_extension.svg)
+
+          **相等比较器（更简单）：**
+          只需检查每个位位置上 A XOR B = 0，然后将所有结果相与。
+
+          $$A = B: \prod_{i=0}^{n-1}(A_i \odot B_i)$$
+
+          **应用：**
+          - 网络中的地址匹配
+          - CPU 中的分支条件
+          - 窗口比较器（范围检查）
+          - 排序网络
+    resources:
+    - label: Neso Academy - 组合逻辑
+      url: https://www.nesoacademy.org/ee/05-digital-electronics
+    - label: GeeksforGeeks 数字逻辑
+      url: https://www.geeksforgeeks.org/digital-electronics-logic-design-tutorials/
+  - id: sequential-circuits
+    title: 时序电路
+    description: 具有记忆的电路——输出取决于当前输入和过去的历史。触发器存储位，寄存器保存字节，计数器按状态序列运行。这是所有数字系统的基础。
+    prerequisites:
+    - core/combinational-circuits/Combinational Circuits
+    outcomes:
+    - 使用 SR、D、JK 和 T 触发器设计电路
+    - 构建计数器（同步和异步）
+    - 设计有限状态机
+    - 分析时序图以及建立/保持时间违例
+    concepts:
+    - ref: flip-flops
+    - ref: registers
+      override:
+        notes_replace: |-
+          寄存器是存储多位值的触发器组。
+          它们可以加载、保持或移位数据。
+
+          **并行加载寄存器：**
+          当 LOAD=1 时，在时钟边沿同时加载所有位。
+
+          **移位寄存器：**
+          每个时钟周期数据移动一个位置。
+
+          ![移位寄存器](https://upload.wikimedia.org/wikipedia/commons/6/60/3_bit_universal_shift_register.svg)
+
+          **移位寄存器类型：**
+          - **SISO：** 串行输入、串行输出——延迟线
+          - **SIPO：** 串行输入、并行输出——串并转换器
+          - **PISO：** 并行输入、串行输出——并串转换器
+          - **PIPO：** 并行输入、并行输出——标准寄存器
+
+          ![双向移位寄存器](https://upload.wikimedia.org/wikipedia/commons/6/69/3_bit_bi-directional_shift_register_circuit.svg)
+
+          **通用移位寄存器：**
+          可以左移、右移、并行加载或保持。
+          模式选择输入选择操作。
+
+          **应用：**
+          - 串行通信（UART）
+          - LED 显示（用少量引脚驱动许多 LED）
+          - 伪随机数生成器（LFSR）
+          - 数字延迟线
+
+          **环形计数器：**
+          输出反馈到输入的移位寄存器。
+          使单个 1（或 0）在各级中循环。
+    - ref: counters
+    - ref: state-machines
+    resources:
+    - label: Neso Academy - 时序逻辑
+      url: https://www.nesoacademy.org/ee/05-digital-electronics
+    - label: Ben Eater - 8 位计算机
+      url: https://eater.net/
+    interactive:
+    - type: digital-sim
+      lesson: digital/timing-diagrams
+      label: 查看时序图 →
+    - type: digital-sim
+      lesson: digital/verilog-intro
+      label: 尝试 Verilog 综合 →
+- id: signals-systems
+  title: 信号与系统
+  items:
+  - id: signal-basics
+    title: 信号基础
+    description: 信息的语言。连续与离散、周期与非周期、能量与功率信号。在分析系统如何处理信号之前，理解信号特性至关重要。
+    prerequisites:
+    - fundamentals/calculus/Calculus
+    - Complex numbers
+    outcomes:
+    - 按属性对信号分类
+    - 执行基本信号运算（缩放、移位）
+    - 理解奇偶分解
+    - 使用单位冲激和阶跃函数
+    concepts:
+    - ref: continuous-vs-discrete
+    - ref: periodic-signals
+    - ref: impulse-function
+    - ref: convolution
+    resources:
+    - label: MIT OCW 6.003
+      url: https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/
+    - label: Neso Academy - 信号
+      url: https://www.nesoacademy.org/ee/04-signals-and-systems
+  - id: fourier-analysis
+    title: 傅里叶分析
+    description: 任何信号都可以分解为正弦波。周期信号用傅里叶级数，非周期信号用傅里叶变换。这种频域视角揭示了滤波器的作用以及信号如何占用带宽。
+    prerequisites:
+    - core/signal-basics/Signal Fundamentals
+    - fundamentals/calculus/Calculus
+    outcomes:
+    - 计算傅里叶级数系数
+    - 对常见信号应用傅里叶变换
+    - 解释频谱
+    - 理解帕塞瓦尔定理（时域能量 = 频域能量）
+    concepts:
+    - ref: fourier-series
+    - ref: fourier-transform
+    - ref: spectrum
+    - ref: bandwidth
+    resources:
+    - label: 3Blue1Brown - 傅里叶
+      url: https://www.youtube.com/watch?v=spUNpyF58BY
+    - label: MIT OCW 6.003
+      url: https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/
+  - id: laplace-z-transform
+    title: 拉普拉斯变换与 Z 变换
+    description: 广义频域工具。拉普拉斯变换处理带初始条件的连续系统，Z 变换对离散系统做同样的事。两者都将微分/差分方程转化为代数运算。
+    prerequisites:
+    - core/fourier-analysis/Fourier Analysis
+    - Differential equations
+    outcomes:
+    - 应用拉普拉斯变换求解电路问题
+    - 由微分方程求传递函数
+    - 使用 Z 变换进行离散时间系统分析
+    - 利用极点位置分析系统稳定性
+    concepts:
+    - ref: transfer-function
+      override:
+        notes_replace: |
+          传递函数 $H(s)$ 或 $H(z)$ 是冲激响应的拉普拉斯/Z 变换。它完整地刻画了一个 LTI 系统。
+
+          **拉普拉斯变换：**
+
+          $$X(s) = \int_{0}^{\infty} x(t)e^{-st} \, dt$$
+
+          其中 $s = \sigma + j\omega$ 为复频率。
+
+          **传递函数定义：**
+
+          $$H(s) = \frac{Y(s)}{X(s)}$$
+
+          **由微分方程推导：**
+          对于 $\frac{d^2y}{dt^2} + 3\frac{dy}{dt} + 2y = x(t)$：
+
+          $$s^2Y(s) + 3sY(s) + 2Y(s) = X(s)$$
+
+          $$H(s) = \frac{Y(s)}{X(s)} = \frac{1}{s^2 + 3s + 2}$$
+
+          **标准形式：**
+
+          $$H(s) = K\frac{(s-z_1)(s-z_2)...(s-z_m)}{(s-p_1)(s-p_2)...(s-p_n)}$$
+
+          ![反馈系统](https://upload.wikimedia.org/wikipedia/commons/e/ed/Feedback_loop_with_descriptions.svg)
+    - ref: poles-and-zeros
+    - ref: roc
+    - ref: stability
+      override:
+        notes_replace: |
+          若每个有界输入都产生有界输出，则系统是 BIBO（有界输入、有界输出）稳定的。
+
+          **连续时间稳定性：**
+          所有极点都必须位于左半平面（LHP）：
+
+          $$\text{Re}(p_i) < 0 \text{ for all poles } p_i$$
+
+          **离散时间稳定性：**
+          所有极点都必须位于单位圆内：
+
+          $$|p_i| < 1 \text{ for all poles } p_i$$
+
+          **稳定性判据：**
+          - **劳斯-赫尔维茨：**连续时间系统的代数判据
+          - **朱里判据：**离散时间系统的代数判据
+          - **奈奎斯特判据：**图解法，可处理反馈
+
+          **临界稳定：**
+          位于边界（jω 轴或单位圆）上的极点会产生持续
+          振荡——理论上稳定，但实际有风险。
+
+          **常见稳定系统：**
+          - 低通滤波器（极点在 LHP 中）
+          - 大多数无正反馈的物理系统
+
+          如需深入了解，请参阅 [DSPGuide 拉普拉斯章节](https://www.dspguide.com/CH32.PDF)。
+    optional: true
+    resources:
+    - label: MIT OCW 6.003
+      url: https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/
+    - label: Brian Douglas - 控制
+      url: https://www.youtube.com/@BrianDouglas
+- id: microcontrollers
+  title: 微控制器
+  items:
+  - id: mcu-basics
+    title: 微控制器基础
+    description: 片上计算机——将 CPU、存储器和外设集成在一个封装中。Arduino 让嵌入式系统变得易于上手，但理解底层工作原理会让你成为更好的开发者。
+    prerequisites:
+    - core/boolean-logic-gates/Digital Logic basics
+    - Basic programming
+    outcomes:
+    - 理解微控制器架构（CPU、存储器、外设）
+    - 对 GPIO 引脚进行编程以实现数字 I/O
+    - 高效使用 Arduino IDE
+    - 阅读微控制器数据手册
+    concepts:
+    - ref: architecture
+    - ref: gpio
+    - ref: clock
+    - ref: memory-map
+    resources:
+    - label: SparkFun Arduino 教程
+      url: https://learn.sparkfun.com/tutorials/tags/arduino
+    - label: Adafruit Learn Arduino
+      url: https://learn.adafruit.com/series/learn-arduino
+  - id: mcu-peripherals
+    title: 外设与通信
+    description: 微控制器通过标准化协议与传感器和其他设备通信。I2C 用两根线连接多个设备，SPI 追求速度，UART 追求简单。ADC/DAC 连接模拟世界与数字世界。
+    prerequisites:
+    - core/mcu-basics/Microcontroller Fundamentals
+    outcomes:
+    - 配置并使用 UART、SPI 和 I2C
+    - 使用 ADC 读取模拟传感器
+    - 使用 PWM 生成模拟输出
+    - 高效使用定时器和中断
+    concepts:
+    - ref: uart
+    - ref: spi
+    - ref: i2c
+    - ref: adc-dac
+    - ref: pwm
+    - ref: interrupts
+    resources:
+    - label: SparkFun 串行通信
+      url: https://learn.sparkfun.com/tutorials/serial-communication/all
+    - label: SparkFun I2C 教程
+      url: https://learn.sparkfun.com/tutorials/i2c/all
+  - id: embedded-c
+    title: 嵌入式 C 编程
+    description: C 是嵌入式系统的通用语言。直接访问硬件、位操作、内存管理——当每个字节都很重要且时序至关重要时，这些技能不可或缺。
+    prerequisites:
+    - core/mcu-basics/Microcontroller Fundamentals
+    - C programming basics
+    outcomes:
+    - 编写高效的嵌入式 C 代码
+    - 使用位运算操作寄存器
+    - 理解 volatile 关键字与内存映射 I/O
+    - 高效调试嵌入式系统
+    optional: true
+    concepts:
+    - ref: bit-manipulation
+    - ref: registers
+    - ref: volatile
+    - ref: memory-mapped-i-o
+    resources:
+    - label: 嵌入式系统编程
+      url: https://www.state-machine.com/quickstart/
+    - label: SparkFun 教程
+      url: https://learn.sparkfun.com/tutorials
+- id: pcb-design
+  title: PCB 设计
+  items:
+  - id: pcb-fundamentals
+    title: PCB 设计基础
+    description: 从面包板走向真正的产品。PCB 可靠、可复现且专业。学习完整流程：原理图 → 布局 → 制造文件。KiCad 免费且具备工业级能力。
+    prerequisites:
+    - fundamentals/dc-circuits/DC Circuits
+    - Basic component knowledge
+    outcomes:
+    - 在 KiCad 或类似软件中创建原理图
+    - 布局简单的双层板
+    - 生成用于制造的 Gerber 文件
+    - 理解设计规则与间距
+    concepts:
+    - ref: schematic-capture
+    - ref: layout
+    - ref: gerbers
+    - ref: design-rules
+    resources:
+    - label: KiCad 入门
+      url: https://docs.kicad.org/
+    - label: SparkFun PCB 基础
+      url: https://learn.sparkfun.com/tutorials/pcb-basics/all
+    interactive:
+    - type: pcb-sim
+      lesson: pcb/stackup-basics
+      label: 探索叠层结构 →
+    - type: pcb-sim
+      lesson: pcb/via-types
+      label: 比较过孔类型 →
+    - type: pcb-sim
+      lesson: pcb/impedance-control
+      label: 计算阻抗 →
+    - type: pcb-sim
+      lesson: pcb/trace-routing
+      label: 尝试走线布线 →
+    - type: pcb-sim
+      lesson: pcb/drc-rules
+      label: 检查 DRC 规则 →

@@ -1,0 +1,75 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Base path = "/<repo>/" for project pages.
+      # Our build script derives it from the repo name automatically.
+      REPO_NAME: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Resolve base path
+        id: base
+        run: |
+          # Project page: https://<org>.github.io/<repo>/  ->  base=/<repo>/
+          # If the repo is named <org>.github.io, base must be /
+          if [ "$REPO_NAME" = "${GITHUB_REPOSITORY_OWNER}.github.io" ]; then
+            BASE="/"
+          else
+            BASE="/${REPO_NAME}/"
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "site=https://${GITHUB_REPOSITORY_OWNER}.github.io" >> "$GITHUB_OUTPUT"
+          echo "Using base=$BASE"
+
+      - name: Build bilingual site
+        run: |
+          chmod +x ./build-ghpages.sh
+          ./build-ghpages.sh "${{ steps.base.outputs.base }}" "${{ steps.base.outputs.site }}"
+
+      - name: Sanity check output
+        run: |
+          test -f dist-ghpages/index.html            || { echo "missing index.html"; exit 1; }
+          test -f dist-ghpages/zh/index.html         || { echo "missing zh/index.html"; exit 1; }
+          test -f dist-ghpages/.nojekyll             || { echo "missing .nojekyll"; exit 1; }
+          test -f dist-ghpages/zh/data/zh-ui.json    || { echo "missing zh-ui.json"; exit 1; }
+          echo "pages: $(find dist-ghpages -name 'index.html' | wc -l)"
+          echo "size:  $(du -sh dist-ghpages | cut -f1)"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-ghpages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

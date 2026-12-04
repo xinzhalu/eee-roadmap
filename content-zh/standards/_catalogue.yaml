@@ -1,0 +1,973 @@
+_meta:
+  description: |
+    英国 / 欧盟 / 国际电网规程、网络导则、ENA EREC 文件、规划规程及并网流程相关文档的规范目录。供 /tools/grid-code-viewer/ 的 Grid Code Viewer 工具使用。
+
+    约定：
+      id            唯一 slug，小写，连字符分隔
+      publisher     NESO | ENA | DCode | EU | UKGov | IEEE | IEC | VDE | AEMC | CIGRE
+      license       link-only | hostable-eu | paywalled
+                      - link-only  ：不托管 PDF，深度链接至发布方 URL
+                      - hostable-eu：依据 Decision 2011/833/EU 或 OGL v3 可合法托管
+                      - paywalled  ：仅元数据，用户自备副本
+      projectTypes  以下子集：G98, G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM,
+                                HVDC, OFTO, Demand
+      studyTypes    以下子集：LoadFlow, FaultLevel, Reactive, FRT, FreqResp, AVR,
+                                PSS, POD, Harmonics, Flicker, Unbalance, Protection,
+                                LoM, EMT, BlackStart, SSO, FFCI
+      jurisdiction  GB | EU | Scotland | Offshore | US | DE | AU
+      pdfUrl        发布方规范 URL（随发布方更新保持同步）
+      sizeMb        约文件大小 — 仅供参考
+      pages         约页数 — 仅供参考
+      formId        （仅条款）相关提交文档，例如 "G99 Form A.2-2"
+documents:
+- id: grid-code
+  title: 《电网规程》
+  publisher: NESO
+  version: Issue 6 Rev 39
+  date: '2026-05-07'
+  pdfUrl: https://www.neso.energy/document/381586/download
+  landingUrl: https://www.neso.energy/industry-information/codes/grid-code-gc/grid-code-documents
+  license: link-only
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  - OFTO
+  - Demand
+  studyTypes:
+  - LoadFlow
+  - FaultLevel
+  - Reactive
+  - FRT
+  - FreqResp
+  - AVR
+  - PSS
+  - POD
+  - Harmonics
+  - Flicker
+  - Unbalance
+  - Protection
+  - BlackStart
+  - SSO
+  - FFCI
+  jurisdiction: GB
+  sizeMb: 12
+  pages: 700
+  summary: 英国输电系统的总括性规程。包含 CC（连接）、ECC（欧洲连接）、BC（平衡）、OC（运行）、PC（规划）、CP（合规流程）等章节。
+- id: digitalised-grid-code
+  title: 数字化电网规程（在线 HTML）
+  publisher: NESO
+  version: Live
+  date: continuous
+  pdfUrl: ''
+  landingUrl: https://dcm.neso.energy
+  license: link-only
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  - OFTO
+  - Demand
+  studyTypes: []
+  jurisdiction: GB
+  sizeMb: 0
+  pages: 0
+  summary: NESO 自有的《电网规程》在线 HTML 版本。便于浏览，但不支持离线访问；修订节奏与权威 PDF 一致。
+- id: drc
+  title: 数据注册规程
+  publisher: NESO
+  version: Current
+  date: '2025-01-01'
+  pdfUrl: https://www.neso.energy/document/348461/download
+  landingUrl: https://www.neso.energy/industry-information/codes/grid-code-gc
+  license: link-only
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  - OFTO
+  studyTypes:
+  - LoadFlow
+  - FaultLevel
+  - Reactive
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 150
+  summary: 已注册运行数据的附表——在 PC.A.5 及其他位置引用。附表 13 涵盖短路数据；附表 1 涵盖稳态数据。
+- id: gn-syncgen
+  title: 合规指导说明——同步发电机（GB 用户）
+  publisher: NESO
+  version: Issue 14
+  date: '2024-07-03'
+  pdfUrl: https://www.neso.energy/document/202476/download
+  landingUrl: https://www.neso.energy/industry-information/connections/compliance-process
+  license: link-only
+  projectTypes:
+  - Synch
+  studyTypes:
+  - Reactive
+  - AVR
+  - PSS
+  - POD
+  - FreqResp
+  - FRT
+  - BlackStart
+  jurisdiction: GB
+  sizeMb: 4
+  pages: 120
+  summary: NESO 的同步发电机合规指南——将 GC 条款与证据表关联。
+- id: gn-ppm
+  title: 合规指南说明——发电场模块
+  publisher: NESO
+  version: Issue 5
+  date: '2024-06-01'
+  pdfUrl: https://www.neso.energy/document/202461/download
+  landingUrl: https://www.neso.energy/industry-information/connections/compliance-process
+  license: link-only
+  projectTypes:
+  - PPM
+  studyTypes:
+  - Reactive
+  - FRT
+  - FreqResp
+  - Harmonics
+  - EMT
+  - FFCI
+  jurisdiction: GB
+  sizeMb: 4
+  pages: 120
+  summary: NESO 针对非同步（风电/光伏）发电场模块的合规指南。
+- id: gn-storage
+  title: 合规指南说明——电力储能（EU User）
+  publisher: NESO
+  version: Issue 4
+  date: '2024-07-03'
+  pdfUrl: https://www.neso.energy/document/278161/download
+  landingUrl: https://www.neso.energy/industry-information/connections/compliance-process
+  license: link-only
+  projectTypes:
+  - BESS
+  studyTypes:
+  - Reactive
+  - FRT
+  - FreqResp
+  - FFCI
+  - EMT
+  jurisdiction: GB
+  sizeMb: 3
+  pages: 110
+  summary: 储能专项合规说明——EU User 规则下 BESS 并网合规的权威参考。
+- id: gn-grid-forming
+  title: 构网型最佳实践指南
+  publisher: NESO
+  version: Issue 3
+  date: '2025-09-16'
+  pdfUrl: https://www.neso.energy/document/289921/download
+  landingUrl: https://www.neso.energy/industry-information/codes/grid-code-gc
+  license: link-only
+  projectTypes:
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - FRT
+  - EMT
+  - SSO
+  - FFCI
+  - BlackStart
+  jurisdiction: GB
+  sizeMb: 3
+  pages: 100
+  summary: GBGF 最佳实践——为提供构网型服务的逆变器型资源满足 ECC.6.3.19 合规要求提供依据。
+- id: gn-colocation
+  title: 共址指南说明
+  publisher: NESO
+  version: Issue 3
+  date: '2025-06-12'
+  pdfUrl: https://www.neso.energy/document/215466/download
+  landingUrl: https://www.neso.energy/industry-information/connections/compliance-process
+  license: link-only
+  projectTypes:
+  - BESS
+  - PPM
+  studyTypes:
+  - LoadFlow
+  - Reactive
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 80
+  summary: 共址发电/储能站点指南——涵盖共用并网连接和计量。
+- id: gn-modelling
+  title: 指南说明——建模（GC0141）
+  publisher: NESO
+  version: Mar 2024
+  date: '2024-03-01'
+  pdfUrl: https://www.neso.energy/document/316631/download
+  landingUrl: https://www.neso.energy/industry-information/codes/grid-code-gc
+  license: link-only
+  projectTypes:
+  - G99-C
+  - G99-D
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - EMT
+  - SSO
+  jurisdiction: GB
+  sizeMb: 3
+  pages: 120
+  summary: GC0141 下的建模要求——RMS 和 EMT 模型提交、加密第三方模型工作流程。
+- id: gn-phase-jump
+  title: GBGF-I 的相角跳变性能
+  publisher: NESO
+  version: Issue 1
+  date: '2026-02-02'
+  pdfUrl: https://www.neso.energy/document/376661/download
+  landingUrl: https://www.neso.energy/industry-information/codes/grid-code-gc
+  license: link-only
+  projectTypes:
+  - BESS
+  - PPM
+  studyTypes:
+  - EMT
+  - SSO
+  jurisdiction: GB
+  sizeMb: 1
+  pages: 40
+  summary: 构网型逆变器型资源（GBGF-I）的相角跳变性能规范。
+- id: gn-oscillation
+  title: IBR 振荡评估
+  publisher: NESO
+  version: V2
+  date: '2025-09-09'
+  pdfUrl: https://www.neso.energy/document/368341/download
+  landingUrl: https://www.neso.energy/industry-information/codes/grid-code-gc
+  license: link-only
+  projectTypes:
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - EMT
+  - SSO
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 60
+  summary: 评估逆变器型资源低频振荡风险的方法。
+- id: gn-lfsm
+  title: LFSM 指南说明
+  publisher: NESO
+  version: Current
+  date: '2024-01-01'
+  pdfUrl: https://www.neso.energy/document/243501/download
+  landingUrl: https://www.neso.energy/industry-information/codes/grid-code-gc
+  license: link-only
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  studyTypes:
+  - FreqResp
+  jurisdiction: GB
+  sizeMb: 1
+  pages: 40
+  summary: 有限频率敏感模式——过频（LFSM-O）和欠频（LFSM-U）实现。
+- id: gn-stability-pathfinder
+  title: 合规指南——NOA Stability Pathfinder
+  publisher: NESO
+  version: Current
+  date: '2024-01-01'
+  pdfUrl: https://www.neso.energy/document/220936/download
+  landingUrl: https://www.neso.energy/industry-information/codes/grid-code-gc
+  license: link-only
+  projectTypes:
+  - BESS
+  - PPM
+  - Synch
+  studyTypes:
+  - SSO
+  - EMT
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 60
+  summary: Stability Pathfinder 签约资产的合规方法（惯量、短路水平、电压控制）。
+- id: oc9
+  title: OC9——系统恢复程序
+  publisher: NESO
+  version: Issue 6 Rev 23
+  date: '2024-04-01'
+  pdfUrl: https://www.neso.energy/document/33831/download
+  landingUrl: https://www.neso.energy/industry-information/codes/grid-code-gc
+  license: link-only
+  projectTypes:
+  - Synch
+  - BESS
+  - PPM
+  studyTypes:
+  - BlackStart
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 60
+  summary: 运行规程第 9 条——系统恢复/黑启动程序。
+- id: mod-app-guide
+  title: 提交修改申请指南
+  publisher: NESO
+  version: Current
+  date: '2024-01-01'
+  pdfUrl: https://www.neso.energy/document/366161/download
+  landingUrl: https://www.neso.energy/industry-information/codes
+  license: link-only
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  - OFTO
+  - Demand
+  studyTypes: []
+  jurisdiction: GB
+  sizeMb: 1
+  pages: 40
+  summary: 向 NESO 规程委员会提交修改申请的流程指南。
+- id: cusc
+  title: CUSC（连接与系统使用规程）
+  publisher: NESO
+  version: Feb 2026
+  date: '2026-02-11'
+  pdfUrl: https://www.neso.energy/document/330091/download
+  landingUrl: https://www.neso.energy/industry-information/codes/cusc
+  license: link-only
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  - OFTO
+  studyTypes: []
+  jurisdiction: GB
+  sizeMb: 12
+  pages: 900
+  summary: 连接与系统使用规程——接入 GB 输电系统的商业框架。
+- id: cusc-bca
+  title: CUSC 附件 1——双边连接协议（BCA）模板
+  publisher: NESO
+  version: v1.11
+  date: '2025-06-10'
+  pdfUrl: https://www.neso.energy/document/91576/download
+  landingUrl: https://www.neso.energy/industry-information/codes/cusc
+  license: link-only
+  projectTypes:
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes: []
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 80
+  summary: 双边连接协议模板——用于配电侧并网发电。
+- id: cusc-bega
+  title: CUSC 附件 2——BEGA 模板
+  publisher: NESO
+  version: v1.8
+  date: '2025-01-01'
+  pdfUrl: https://www.neso.energy/document/91581/download
+  landingUrl: https://www.neso.energy/industry-information/codes/cusc
+  license: link-only
+  projectTypes:
+  - G99-C
+  - G99-D
+  - Synch
+  - PPM
+  - HVDC
+  studyTypes: []
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 80
+  summary: 双边嵌入式发电协议模板——输电侧并网的商业框架。
+- id: cusc-cca
+  title: CUSC 附件 3——建设协议
+  publisher: NESO
+  version: v1.21
+  date: '2025-01-01'
+  pdfUrl: https://www.neso.energy/document/294186/download
+  landingUrl: https://www.neso.energy/industry-information/codes/cusc
+  license: link-only
+  projectTypes:
+  - G99-C
+  - G99-D
+  - Synch
+  - PPM
+  - HVDC
+  studyTypes: []
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 60
+  summary: 建设协议模板——涵盖建设阶段义务。
+- id: stc
+  title: STC（系统运营方—输电所有者准则）
+  publisher: NESO
+  version: Jan 2026
+  date: '2026-01-21'
+  pdfUrl: https://www.neso.energy/document/346671/download
+  landingUrl: https://www.neso.energy/industry-information/codes/system-operator-transmission-owner-code-stc
+  license: link-only
+  projectTypes:
+  - Synch
+  - PPM
+  - HVDC
+  - OFTO
+  studyTypes: []
+  jurisdiction: GB
+  sizeMb: 8
+  pages: 500
+  summary: 规定 NESO 与输电所有者（NGET、SHET、SPT、OFTOs）之间关系的准则。
+- id: stcp-18-1
+  title: STCP 18-1 接入与改造申请
+  publisher: NESO
+  version: Issue 017
+  date: '2026-02-12'
+  pdfUrl: https://www.neso.energy/document/303901/download
+  landingUrl: https://www.neso.energy/industry-information/codes/system-operator-transmission-owner-code-stc
+  license: link-only
+  projectTypes:
+  - G99-D
+  - Synch
+  - PPM
+  - HVDC
+  - OFTO
+  studyTypes: []
+  jurisdiction: GB
+  sizeMb: 1
+  pages: 40
+  summary: STC 程序 18-1——输电所有者资产的接入与改造申请流程。
+- id: erec-g98
+  title: EREC G98——微型发电机 ≤16 A/相
+  publisher: ENA
+  version: Issue 2
+  date: '2025-03-10'
+  pdfUrl: https://dcode.org.uk/assets/250307ena-erec-g98-issue-2-(2025).pdf
+  landingUrl: https://www.energynetworks.org/publications/all-erec-g98-documents
+  license: link-only
+  iframeable: true
+  projectTypes:
+  - G98
+  studyTypes:
+  - FRT
+  - FreqResp
+  - Harmonics
+  - Flicker
+  - Protection
+  - LoM
+  jurisdiction: GB
+  sizeMb: 3
+  pages: 140
+  summary: 微型发电机接入标准——≤16 A/相，RfG 下的 A 型。
+- id: erec-g99
+  title: EREC G99——16A–1 MW+ 发电接入 DNO 网络
+  publisher: ENA
+  version: Issue 2
+  date: '2025-03-10'
+  pdfUrl: https://dcode.org.uk/assets/250307ena-erec-g99-issue-2-(2025).pdf
+  landingUrl: https://www.energynetworks.org/publications/all-erec-g99-documents
+  license: link-only
+  iframeable: true
+  projectTypes:
+  - G99-A
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  studyTypes:
+  - LoadFlow
+  - FaultLevel
+  - Reactive
+  - FRT
+  - FreqResp
+  - Harmonics
+  - Flicker
+  - Unbalance
+  - Protection
+  - LoM
+  - FFCI
+  jurisdiction: GB
+  sizeMb: 8
+  pages: 380
+  summary: 配电网络发电接入的权威标准——涵盖 A/B/C/D 型，包含自 2026 年 3 月起生效的储能条款。
+- id: erec-g99-forms
+  title: EREC G99 表单中心（A1/A2/A3/B2/C2 …）
+  publisher: ENA
+  version: Various
+  date: '2025-01-01'
+  pdfUrl: ''
+  landingUrl: https://www.energynetworks.org/publications/all-g99-forms
+  license: link-only
+  projectTypes:
+  - G99-A
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  studyTypes: []
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 0
+  summary: 所有 G99 提交表单的中心——A1（A 型安装）、A2（B/C/D 型）、A3（调试）、B2、C2。
+- id: erec-g55
+  title: EREC G5/5——谐波
+  publisher: ENA
+  version: Issue 5
+  date: '2020-06-17'
+  pdfUrl: https://www.dcode.org.uk/assets/uploads/ENA_EREC_G5_Issue_5__2020_.pdf
+  landingUrl: https://www.energynetworks.org/publications/all-erec-g5-documents
+  license: link-only
+  iframeable: true
+  projectTypes:
+  - G98
+  - G99-A
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  - HVDC
+  - Demand
+  studyTypes:
+  - Harmonics
+  jurisdiction: GB
+  sizeMb: 4
+  pages: 180
+  summary: LV/MV/HV/EHV 谐波畸变的规划限值——阶段 1、2、3 评估方法。
+- id: erec-g100
+  title: EREC G100——外送限制
+  publisher: ENA
+  version: Issue 2 Amd 2
+  date: '2023-01-01'
+  pdfUrl: https://www.energynetworks.org/assets/images/ENA_EREC_G100_Issue_2_Amendment_2_(2023).pdf
+  landingUrl: https://www.energynetworks.org/publications/all-erec-g100-documents
+  license: link-only
+  projectTypes:
+  - G99-A
+  - G99-B
+  - BESS
+  studyTypes:
+  - Protection
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 80
+  summary: 嵌入式发电的外送限制方案要求——替代固定外送容量合同。
+- id: erec-p28
+  title: EREC P28——电压波动/闪变
+  publisher: ENA
+  version: Issue 2
+  date: '2019-01-01'
+  pdfUrl: https://www.dcode.org.uk/assets/files/Qualifying%20Standards/ENA_EREC_P28_Issue%202_(2019).pdf
+  landingUrl: https://www.energynetworks.org/publications/all-erec-p28-documents
+  license: link-only
+  iframeable: true
+  projectTypes:
+  - G99-A
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - PPM
+  - Demand
+  studyTypes:
+  - Flicker
+  jurisdiction: GB
+  sizeMb: 3
+  pages: 120
+  summary: 电压波动和闪变的规划限值——阶段 1、2、3 评估。
+- id: erec-p29
+  title: EREC P29——电压不平衡
+  publisher: ENA
+  version: Issue 1 (under revision)
+  date: '1990-01-01'
+  pdfUrl: ''
+  landingUrl: https://dcode.org.uk/current-areas-of-work/dcrp-er-p29-working-group.html
+  license: link-only
+  projectTypes:
+  - G99-A
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Demand
+  studyTypes:
+  - Unbalance
+  jurisdiction: GB
+  sizeMb: 1
+  pages: 30
+  summary: 电压不平衡（负序）的规划限值——修订中。
+- id: erec-g81
+  title: EREC G81——DNO 规划标准套件
+  publisher: ENA
+  version: Issue 3
+  date: '2016-01-01'
+  pdfUrl: https://www.dcode.org.uk/assets/uploads/ENA_EREC_G81-1_Issue_3__2016__Final_v3.pdf
+  landingUrl: https://www.energynetworks.org/publications/all-erec-g81-documents
+  license: link-only
+  iframeable: true
+  projectTypes:
+  - G99-A
+  - G99-B
+  studyTypes:
+  - LoadFlow
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 80
+  summary: DNO 规划标准套件——电压限值、网络容量、设计指南。
+- id: dcode
+  title: 英国配电准则
+  publisher: DCode
+  version: Issue 59
+  date: '2026-04-24'
+  pdfUrl: https://dcode.org.uk/assets/2026/dcode-v59.pdf
+  landingUrl: https://dcode.org.uk/
+  license: link-only
+  iframeable: true
+  projectTypes:
+  - G98
+  - G99-A
+  - G99-B
+  - G99-C
+  - BESS
+  - Demand
+  studyTypes:
+  - LoadFlow
+  - FaultLevel
+  - Reactive
+  - Protection
+  jurisdiction: GB
+  sizeMb: 5
+  pages: 280
+  summary: 英国配电准则——规范配电网络及其接入（≤132 kV）。
+- id: nc-rfg
+  title: 发电机组要求网络准则（NC RfG）
+  publisher: EU
+  version: Reg (EU) 2016/631
+  date: '2016-04-14'
+  pdfUrl: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0631
+  landingUrl: https://eur-lex.europa.eu/eli/reg/2016/631
+  license: hostable-eu
+  projectTypes:
+  - G99-A
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  studyTypes:
+  - LoadFlow
+  - Reactive
+  - FRT
+  - FreqResp
+  - AVR
+  - Harmonics
+  - Protection
+  - LoM
+  jurisdiction: EU
+  sizeMb: 2
+  pages: 70
+  summary: 确立发电机并网要求统一网络导则的欧盟法规。可在 Decision 2011/833/EU 下托管。
+- id: nc-dcc
+  title: 需求侧连接网络导则（NC DCC）
+  publisher: EU
+  version: Reg (EU) 2016/1388
+  date: '2016-08-17'
+  pdfUrl: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R1388
+  landingUrl: https://eur-lex.europa.eu/eli/reg/2016/1388
+  license: hostable-eu
+  projectTypes:
+  - Demand
+  studyTypes:
+  - LoadFlow
+  - Reactive
+  - FRT
+  - FreqResp
+  jurisdiction: EU
+  sizeMb: 1
+  pages: 40
+  summary: 欧盟需求侧连接网络导则——需求设施、闭合配电系统、输电并网需求。
+- id: nc-hvdc
+  title: 高压直流连接网络导则（NC HVDC）
+  publisher: EU
+  version: Reg (EU) 2016/1447
+  date: '2016-08-26'
+  pdfUrl: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R1447
+  landingUrl: https://eur-lex.europa.eu/eli/reg/2016/1447
+  license: hostable-eu
+  projectTypes:
+  - HVDC
+  - OFTO
+  studyTypes:
+  - Reactive
+  - FRT
+  - FreqResp
+  - EMT
+  - SSO
+  jurisdiction: EU
+  sizeMb: 1
+  pages: 45
+  summary: 欧盟高压直流连接及直流并网发电场模块网络导则。
+- id: nc-so-gl
+  title: 系统运行导则（SO GL）
+  publisher: EU
+  version: Reg (EU) 2017/1485
+  date: '2017-08-02'
+  pdfUrl: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32017R1485
+  landingUrl: https://eur-lex.europa.eu/eli/reg/2017/1485
+  license: hostable-eu
+  projectTypes:
+  - Synch
+  - PPM
+  - HVDC
+  - BESS
+  studyTypes:
+  - FreqResp
+  - BlackStart
+  jurisdiction: EU
+  sizeMb: 3
+  pages: 220
+  summary: 欧盟系统运行导则——运行安全、调度、频率支撑。
+- id: nc-er
+  title: 紧急状态与恢复网络导则（NC ER）
+  publisher: EU
+  version: Reg (EU) 2017/2196
+  date: '2017-11-24'
+  pdfUrl: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32017R2196
+  landingUrl: https://eur-lex.europa.eu/eli/reg/2017/2196
+  license: hostable-eu
+  projectTypes:
+  - Synch
+  - BESS
+  - PPM
+  studyTypes:
+  - BlackStart
+  jurisdiction: EU
+  sizeMb: 1
+  pages: 40
+  summary: 欧盟紧急状态与恢复网络导则。
+- id: uk-retained-rfg
+  title: 英国保留的发电机要求网络导则
+  publisher: UKGov
+  version: As amended
+  date: '2020-12-31'
+  pdfUrl: https://www.legislation.gov.uk/eur/2016/631/data.pdf
+  landingUrl: https://www.legislation.gov.uk/eur/2016/631
+  license: hostable-eu
+  projectTypes:
+  - G99-A
+  - G99-B
+  - G99-C
+  - G99-D
+  - BESS
+  - Synch
+  - PPM
+  studyTypes:
+  - LoadFlow
+  - Reactive
+  - FRT
+  - FreqResp
+  - AVR
+  jurisdiction: GB
+  sizeMb: 2
+  pages: 70
+  summary: NC RfG 的英国保留欧盟法版本——根据 OGL v3.0 发布。注：GB Grid Code 和 EREC G99 在国内实施这些要求。
+- id: ieee-1547
+  title: IEEE 1547-2018——DER 并网
+  publisher: IEEE
+  version: 2018 + 1547.1-2020
+  date: '2018-04-06'
+  pdfUrl: ''
+  landingUrl: https://standards.ieee.org/ieee/1547/5915/
+  license: paywalled
+  projectTypes:
+  - G99-A
+  - G99-B
+  - BESS
+  - PPM
+  studyTypes:
+  - FRT
+  - FreqResp
+  - Reactive
+  - Harmonics
+  - Protection
+  jurisdiction: US
+  sizeMb: 4
+  pages: 140
+  summary: 美国分布式能源资源接入电力系统的并网标准。
+- id: iec-61400-21-1
+  title: IEC 61400-21-1——风力发电机测量
+  publisher: IEC
+  version: Ed.1
+  date: '2019-05-01'
+  pdfUrl: ''
+  landingUrl: https://webstore.iec.ch/en/publication/29528
+  license: paywalled
+  projectTypes:
+  - PPM
+  studyTypes:
+  - Harmonics
+  - Flicker
+  - FRT
+  - FreqResp
+  jurisdiction: EU
+  sizeMb: 3
+  pages: 150
+  summary: 风力发电机电能质量测量方法——G99 型式试验报告的基础。
+- id: iec-61400-21-2
+  title: IEC 61400-21-2——风电场测量
+  publisher: IEC
+  version: Ed.1
+  date: '2023-01-01'
+  pdfUrl: ''
+  landingUrl: https://webstore.iec.ch/en/publication/63281
+  license: paywalled
+  projectTypes:
+  - PPM
+  studyTypes:
+  - Harmonics
+  - Flicker
+  - FRT
+  - FreqResp
+  jurisdiction: EU
+  sizeMb: 3
+  pages: 120
+  summary: 整个风电场 / PPC 行为测量方法。
+- id: vde-ar-n-4110
+  title: VDE-AR-N 4110——德国中压连接标准
+  publisher: VDE
+  version: 2023-09
+  date: '2023-09-01'
+  pdfUrl: ''
+  landingUrl: https://www.vde-verlag.de/standards/0100735/
+  license: paywalled
+  projectTypes:
+  - G99-B
+  - G99-C
+  - BESS
+  - PPM
+  studyTypes:
+  - FRT
+  - Reactive
+  - FreqResp
+  - Harmonics
+  - FFCI
+  jurisdiction: DE
+  sizeMb: 5
+  pages: 250
+  summary: 德国中压（等效 11/33 kV）连接技术应用规则——相当于 G99 Type B/C。
+- id: vde-ar-n-4120
+  title: VDE-AR-N 4120——德国高压连接标准
+  publisher: VDE
+  version: 2018-11
+  date: '2018-11-01'
+  pdfUrl: ''
+  landingUrl: https://www.vde-verlag.de/standards/0100493/
+  license: paywalled
+  projectTypes:
+  - G99-D
+  - BESS
+  - PPM
+  studyTypes:
+  - FRT
+  - Reactive
+  - FreqResp
+  - FFCI
+  jurisdiction: DE
+  sizeMb: 5
+  pages: 240
+  summary: 德国高压（132 kV）连接标准——相当于 G99 Type D。
+- id: vde-ar-n-4130
+  title: VDE-AR-N 4130——德国超高压连接标准
+  publisher: VDE
+  version: 2018-11
+  date: '2018-11-01'
+  pdfUrl: ''
+  landingUrl: https://www.vde-verlag.de/standards/0100494/
+  license: paywalled
+  projectTypes:
+  - G99-D
+  - Synch
+  - PPM
+  - HVDC
+  studyTypes:
+  - FRT
+  - Reactive
+  - FreqResp
+  jurisdiction: DE
+  sizeMb: 5
+  pages: 240
+  summary: 德国超高压（275/400 kV）连接标准——相当于 NESO ECC。
+- id: vde-ar-n-4105
+  title: VDE-AR-N 4105——德国低压连接标准
+  publisher: VDE
+  version: 2018-11
+  date: '2018-11-01'
+  pdfUrl: ''
+  landingUrl: https://www.vde-verlag.de/standards/0100492/
+  license: paywalled
+  projectTypes:
+  - G98
+  - G99-A
+  studyTypes:
+  - Reactive
+  - FRT
+  - FreqResp
+  - Harmonics
+  - Protection
+  jurisdiction: DE
+  sizeMb: 3
+  pages: 150
+  summary: 德国低压连接标准——相当于 G98 + 小型 G99 Type A。
+- id: aemo-ner
+  title: AEMO 国家电力规则（S5.2 发电机性能）
+  publisher: AEMC
+  version: v234
+  date: '2025-05-01'
+  pdfUrl: ''
+  landingUrl: https://energy-rules.aemc.gov.au/
+  license: link-only
+  projectTypes:
+  - Synch
+  - BESS
+  - PPM
+  - HVDC
+  studyTypes:
+  - FRT
+  - Reactive
+  - FreqResp
+  - EMT
+  - SSO
+  jurisdiction: AU
+  sizeMb: 30
+  pages: 3000
+  summary: 澳大利亚国家电力规则 — S5.2 发电机性能标准。多层级 AAS/MAS/NAS 接入标准。

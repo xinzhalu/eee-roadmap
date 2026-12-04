@@ -1,0 +1,330 @@
+meta:
+  title: 高级电力系统分析
+  description: 面向使用商业软件（IPSA、ETAP、PowerWorld、PSS/E）的工程师的八个关键电力系统分析领域。涵盖故障计算、弧闪、保护配合、稳定性、电动机启动、谐波、预想事故分析以及脚本自动化。
+  icon: shield-alert
+  featured: false
+  category: specialization
+  order: 25
+sections:
+- id: fault-calculations
+  title: 第 1 节：IEC 60909 故障计算
+  items:
+  - id: iec-60909-methodology
+    title: IEC 60909 方法
+    description: 用于计算三相交流系统短路电流的 IEC 60909-0:2016 标准。涵盖电压系数、阻抗修正，以及设备额定值和保护配合所需的各电流量。
+    prerequisites:
+    - power-system-fundamentals/per-unit-system/Per-Unit System
+    - power-system-fundamentals/why-fault-analysis/Why Fault Analysis Matters
+    outcomes:
+    - 应用 IEC 60909 电压系数进行最大/最小故障计算
+    - 计算初始对称短路电流
+    - 使用 kappa 系数确定峰值电流
+    - 区分 IEC 与 ANSI 故障计算方法
+    concepts:
+    - ref: voltage-factors-c-factors
+    - ref: initial-symmetrical-short-circuit-current
+    - ref: peak-current-ip
+    - ref: impedance-correction-factors
+    - ref: breaking-and-thermal-currents
+    resources:
+    - label: IEC 60909 概述 — pandapower 文档
+      url: https://pandapower.readthedocs.io/en/latest/shortcircuit/currents.html
+    - label: MIT OCW 6.061 - 电力系统
+      url: https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/
+    interactive:
+      type: power-sim
+      lesson: power-systems/fault-analysis
+      label: 仿真三相故障 →
+  - id: asymmetrical-faults
+    title: 不对称故障分析
+    description: 不平衡故障的序网连接。正序、负序和零序阻抗如何组合以确定单相接地、相间和两相接地故障的故障电流。
+    prerequisites:
+    - advanced-power-system-analysis/iec-60909-methodology/IEC 60909 Methodology
+    outcomes:
+    - 针对不同故障类型连接序网
+    - 计算不对称故障电流
+    - 解释变压器绕组连接方式在零序通路中的作用
+    concepts:
+    - ref: sequence-network-connections
+    - ref: zero-sequence-impedance
+    resources:
+    - label: All About Circuits — 对称分量
+      url: https://www.allaboutcircuits.com/textbook/alternating-current/
+    - label: pandapower — 短路计算
+      url: https://pandapower.readthedocs.io/en/stable/shortcircuit/currents.html
+- id: arc-flash
+  title: 第 2 节：IEEE 1584 弧闪评估
+  items:
+  - id: arc-flash-fundamentals
+    title: 弧闪危害基础
+    description: 用于计算电气作业期间入射能量暴露的 IEEE 1584-2018 方法。涵盖电极配置、电弧电流计算，以及电弧持续时间与入射能量之间的关键关系。
+    prerequisites:
+    - advanced-power-system-analysis/iec-60909-methodology/IEC 60909 Methodology
+    - power-system-fundamentals/why-fault-analysis/Why Fault Analysis Matters
+    outcomes:
+    - 解释五种电极配置及其对入射能量的影响
+    - 根据金属性故障电流计算电弧电流
+    - 描述电弧持续时间与入射能量之间的关系
+    - 应用 IEEE 1584-2018 适用范围限制
+    concepts:
+    - ref: electrode-configurations
+    - ref: arcing-current-calculation
+    - ref: incident-energy-and-arc-duration
+    - ref: applicability-limits
+    resources: []
+  - id: ppe-and-boundaries
+    title: PPE 类别与弧闪边界
+    description: 将入射能量计算转化为实用的安全要求。NFPA 70E PPE 类别、弧闪边界确定以及 NEC 关于弧能降低的要求。
+    prerequisites:
+    - advanced-power-system-analysis/arc-flash-fundamentals/Arc Flash Hazard Fundamentals
+    outcomes:
+    - 根据入射能量确定 PPE 类别
+    - 计算弧闪边界距离
+    - 解释 NEC 240.87 弧能降低要求
+    - 识别何时需要采用工程控制而非 PPE
+    concepts:
+    - ref: arc-flash-boundary-afb
+    - ref: nfpa-70e-ppe-categories
+    - ref: arc-energy-reduction-nec-240-87
+    resources:
+    - label: NFPA 70E 概述 — NFPA
+      url: https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e
+- id: protection-coordination
+  title: 第 3 节：保护配合
+  items:
+  - id: tcc-and-grading
+    title: 时间-电流曲线与级差裕度
+    description: 串联保护装置的 IEC 60255 和 IEEE C37.112 反时限继电器特性、配合时间间隔与级差整定方法。
+    prerequisites:
+    - power-system-fundamentals/protection-coordination/Protection Coordination
+    - power-system-fundamentals/time-current-curves/Time-Current Curves
+    outcomes:
+    - 为应用选择适当的 IEC 60255 反时限曲线类型
+    - 根据 TMS 和曲线参数计算继电器动作时间
+    - 确定数字式和机电式继电器的级差裕度
+    - 识别 TCC 图上的配合失效
+    concepts:
+    - ref: iec-60255-standard-inverse-curves
+    - ref: coordination-time-interval
+    - ref: selectivity-mechanisms
+    resources:
+    - label: IEC 60255-151：测量继电器和保护设备
+      url: https://webstore.iec.ch/en/publication/1170
+    - label: IEEE C37.112：标准反时限特性方程
+      url: https://standards.ieee.org/ieee/C37.112/10688/
+    - label: GE Multilin - 继电器配合基础
+      url: https://www.gegridsolutions.com/multilin/
+  - id: differential-and-distance
+    title: 差动保护与距离保护
+    description: 利用基尔霍夫电流定律对变压器、母线和发电机实现单元保护。基于阻抗的距离保护，具有输电线路多段保护范围整定。
+    prerequisites:
+    - power-system-fundamentals/protection-relays/Protection Relay Types
+    - power-system-fundamentals/protection-zones/Protection Zones and Backup
+    - advanced-power-system-analysis/tcc-and-grading/Time-Current Curves and Grading Margins
+    outcomes:
+    - 配置比率制动差动继电器定值
+    - 解释用于变压器励磁涌流鉴别的谐波制动
+    - 整定距离继电器各段保护范围与计时器
+    - 使用 1、2、3 段设计主保护和后备保护
+    concepts:
+    - ref: differential-protection-principles
+    - ref: transformer-differential-settings
+    - ref: distance-protection-zones
+    - ref: distance-relay-characteristics
+    resources:
+    - label: IEEE C37.113：输电线路保护继电器应用指南
+      url: https://standards.ieee.org/ieee/C37.113/10691/
+    - label: PAC 基础 - 距离保护教程
+      url: https://pacbasics.org/
+- id: transient-stability
+  title: 第 4 节：暂态稳定
+  items:
+  - id: swing-equation-and-eac
+    title: 摇摆方程与等面积定则
+    description: 同步电机在大扰动后的转子动态、摇摆方程推导、SMIB 系统的等面积定则以及临界切除时间确定。
+    prerequisites:
+    - power-system-fundamentals/generators/Synchronous Machine Basics
+    - power-system-fundamentals/generators/Generator Reactances
+    outcomes:
+    - 推导并应用同步电机的摇摆方程
+    - 使用等面积定则计算临界切除角
+    - 确定用于保护配合的临界切除时间
+    - 评估不同故障场景下的稳定裕度
+    concepts:
+    - ref: the-swing-equation
+    - ref: equal-area-criterion
+    - ref: critical-clearing-time
+  - id: excitation-and-pss
+    title: 励磁系统与电力系统稳定器
+    description: IEEE Std 421.5励磁系统模型、自动电压调节器响应，以及用于抑制机电振荡的电力系统稳定器设计。
+    prerequisites:
+    - power-system-fundamentals/generators/Excitation
+    - advanced-power-system-analysis/swing-equation-and-eac/The Swing Equation
+    outcomes:
+    - 识别IEEE 421.5励磁系统模型类型
+    - 解释AVR响应如何影响暂态稳定
+    - 描述PSS的工作原理与整定方法
+    - 区分首摆稳定与阻尼改善
+    concepts:
+    - ref: ieee-421-5-excitation-models
+    - ref: power-system-stabilizer
+    - ref: stability-study-methodology
+    resources:
+    - label: IEEE Std 421.5-2016：励磁系统模型
+      url: https://standards.ieee.org/ieee/421.5/5765/
+    - label: Kundur - 电力系统稳定与控制（参考教材）
+      url: https://www.mheducation.com/
+- id: motor-starting
+  title: 第5节：电动机启动研究
+  items:
+  - id: voltage-dip-analysis
+    title: 电压暂降与启动电流分析
+    description: 感应电动机的堵转电流特性、电压暂降预测方法，以及电动机在公用电源和发电机供电系统中启动的验收准则。
+    prerequisites:
+    - power-system-fundamentals/generators/Generator Reactances
+    - power-system-fundamentals/per-unit/Per-Unit System
+    outcomes:
+    - 根据电动机启动kVA和系统短路容量计算电压暂降
+    - 应用NEMA代码字母等级确定启动kVA
+    - 评估电压暂降对接触器、控制装置和照明的影响
+    - 为电动机直接启动选择发电机容量
+    concepts:
+    - ref: locked-rotor-current-characteristics
+    - ref: voltage-dip-calculation
+    - ref: sequential-starting-strategy
+  - id: reduced-voltage-starting
+    title: 降压启动方法
+    description: 星-三角、自耦变压器、软启动器和变频器启动方法，并对电流降低、转矩能力和应用适用性进行对比分析。
+    prerequisites:
+    - advanced-power-system-analysis/voltage-dip-analysis/Locked-Rotor Current Characteristics
+    outcomes:
+    - 比较各降压启动方法的启动电流和转矩
+    - 针对给定应用选择合适的启动方法
+    - 计算自耦变压器启动的线电流降低
+    - 设定软启动器和VFD启动参数
+    concepts:
+    - ref: star-delta-and-autotransformer-starting
+    - ref: soft-starters-and-vfds
+    resources:
+    - label: IEEE 3002.7-2018：电动机启动研究
+      url: https://standards.ieee.org/ieee/3002.7/6027/
+    - label: IEEE 1453-2022：电压闪变
+      url: https://standards.ieee.org/ieee/1453/10821/
+    - label: NEMA MG 1：电动机与发电机
+      url: https://www.nema.org/standards/view/motors-and-generators
+- id: harmonic-analysis
+  title: 第6节：谐波分析
+  items:
+  - id: harmonic-sources-and-effects
+    title: 谐波源与畸变指标
+    description: 电力电子变换器的特征谐波、THD计算、IEEE 519限值，以及谐波对变压器、电缆和旋转电机的影响。
+    prerequisites:
+    - power-system-fundamentals/ac-theory/AC Fundamentals
+    outcomes:
+    - 识别 6 脉波、12 脉波和 18 脉波换流器的特征谐波
+    - 根据各次谐波幅值计算 THD
+    - 应用 IEEE 519-2022 电压和电流畸变限值
+    - 评估谐波对变压器和电缆的发热影响
+    concepts:
+    - ref: harmonic-sources-and-spectra
+    - ref: thd-calculation-and-ieee-519-limits
+    - ref: harmonic-effects-on-equipment
+  - id: resonance-and-mitigation
+    title: 谐振分析与谐波抑制
+    description: 并联和串联谐振与功率因数校正电容器、频率扫描分析，以及包括无源滤波器和有源解决方案在内的抑制策略。
+    prerequisites:
+    - advanced-power-system-analysis/harmonic-sources-and-effects/Harmonic Sources and Spectra
+    outcomes:
+    - 计算给定系统和电容器组的并联谐振频率
+    - 解读频率扫描图以识别谐振风险
+    - 设计单调谐无源谐波滤波器
+    - 针对给定谐波问题选择合适的抑制策略
+    concepts:
+    - ref: resonance-with-capacitor-banks
+    - ref: harmonic-penetration-study-method
+    - ref: mitigation-strategies
+    resources:
+    - label: IEEE 519-2022：电力系统中的谐波控制
+      url: https://standards.ieee.org/ieee/519/10677/
+    - label: IEEE 3002.8-2018：谐波研究方法
+      url: https://standards.ieee.org/ieee/3002.8/6028/
+    - label: IEC 61000 系列：EMC 标准
+      url: https://webstore.iec.ch/en/publication/4133
+- id: contingency-analysis
+  title: 第7节：预想故障分析
+  items:
+  - id: n1-security-criteria
+    title: N-1 安全准则与筛选方法
+    description: N-1 可靠性原则、NERC TPL 和 ENTSO-E 规划标准、使用灵敏度因子的直流潮流筛选，以及用于预想故障选择的性能指标排序。
+    prerequisites:
+    - power-system-fundamentals/load-flow-analysis/Interpreting Load Flow Results
+    outcomes:
+    - 解释 N-1、N-1-1 和 N-2 安全准则
+    - 使用 LODF 和 PTDF 因子计算预想故障后潮流
+    - 使用性能指标筛选对预想故障进行排序
+    - 区分规划态和运行态预想故障评估
+    concepts:
+    - ref: n-1-criterion-and-reliability-standards
+    - ref: dc-power-flow-screening
+    - ref: dc-vs-ac-contingency-analysis
+  - id: limits-and-corrective-actions
+    title: 系统限值与校正措施
+    description: 线路和变压器的热额定值、电压可接受准则、用于电压稳定的 P-V 曲线分析，以及包括补救行动计划（RAS）和 SCOPF 在内的校正措施机制。
+    prerequisites:
+    - advanced-power-system-analysis/n1-security-criteria/N-1 Criterion and Reliability Standards
+    outcomes:
+    - 应用线路和变压器的正常和紧急热额定值
+    - 解读 P-V 曲线以评估电压稳定裕度
+    - 描述针对预想故障越限的校正措施
+    - 解释安全约束最优潮流（SCOPF）
+    concepts:
+    - ref: thermal-and-voltage-limits
+    - ref: voltage-stability-and-p-v-curves
+    - ref: corrective-actions-and-scopf
+    resources:
+    - label: NERC TPL-001-5.1：输电系统规划
+      url: https://www.nerc.com/pa/Stand/Reliability%20Standards/TPL-001-5.1.pdf
+    - label: IEEE 738：线路热额定值
+      url: https://standards.ieee.org/ieee/738/11524/
+    - label: IEEE C57.91：变压器负载导则
+      url: https://standards.ieee.org/ieee/C57.91/10964/
+- id: python-automation
+  title: 第8节：Python 脚本编写与自动化
+  items:
+  - id: commercial-software-apis
+    title: 商业软件 Python API
+    description: Python 与 PSS/E、PowerWorld、DIgSILENT PowerFactory 和 ETAP 集成，用于自动化电力系统研究，包括批量仿真和结果提取。
+    prerequisites:
+    - advanced-power-system-analysis/n1-security-criteria/DC Power Flow Screening
+    outcomes:
+    - 通过 PSS/E psspy 模块初始化并运行潮流计算
+    - 通过 SimAuto/ESA 接口访问 PowerWorld
+    - 描述 DIgSILENT PowerFactory Python API 工作流程
+    - 实现加载-修改-求解-提取自动化模式
+    concepts:
+    - ref: pss-e-python-integration
+    - ref: powerworld-and-other-apis
+    - ref: core-automation-pattern
+  - id: automation-workflows
+    title: 研究流程与报告生成
+    description: 常见的自动化工作流程包括批量事故分析、蒙特卡洛研究、灵敏度扫描，以及使用 pandas 和 matplotlib 自动生成报告。
+    prerequisites:
+    - advanced-power-system-analysis/commercial-software-apis/Core Automation Pattern
+    outcomes:
+    - 在 Python 中实现批量 N-1 事故筛选
+    - 设计对关键参数的灵敏度分析扫描
+    - 从仿真结果生成格式化的 Excel 报告
+    - 为自动化脚本应用错误处理与日志记录
+    concepts:
+    - ref: batch-contingency-analysis
+    - ref: sensitivity-and-monte-carlo-studies
+    - ref: report-generation-and-best-practices
+    resources:
+    - label: pandapower（开源）
+      url: https://www.pandapower.org/
+    - label: ESA - 面向 PowerWorld 的 Easy SimAuto
+      url: https://github.com/mzy2240/ESA
+    - label: NREL 的 PyPSSE
+      url: https://github.com/NREL/PyPSSE
+    - label: PSS/E Python 社区
+      url: https://psspy.org/

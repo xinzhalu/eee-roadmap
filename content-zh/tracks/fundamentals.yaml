@@ -1,0 +1,409 @@
+meta:
+  title: 基础
+  description: 打好基础。电路、数学、物理、元器件。
+  icon: bolt
+  featured: true
+  category: core
+  order: 1
+sections:
+- id: math-foundations
+  title: 数学基础
+  items:
+  - id: algebra-trig
+    title: 代数与三角学
+    description: 电路的数学语言。复数是交流分析的基础，三角学用于波形和相量。如果基础不牢，请复习——一切都建立在此之上。
+    prerequisites:
+    - High school math
+    outcomes:
+    - 对复数的直角坐标形式和极坐标形式进行运算
+    - 应用三角恒等式化简表达式
+    - 执行向量运算
+    concepts:
+    - ref: complex-numbers
+    - ref: trig-identities
+    - ref: unit-conversions
+    optional: true
+    resources:
+    - label: Khan Academy 代数
+      url: https://www.khanacademy.org/math/algebra
+    - label: Khan Academy 三角学
+      url: https://www.khanacademy.org/math/trigonometry
+  - id: calculus
+    title: 微积分
+    description: 电路如何随时间变化。导数描述电容/电感的行为，积分计算能量和电荷。微分方程对真实电路动态进行建模。
+    prerequisites:
+    - fundamentals/algebra-trig/Algebra & Trigonometry
+    outcomes:
+    - 对常见函数求导和积分
+    - 求解一阶微分方程
+    - 应用微积分分析变化量
+    concepts:
+    - ref: differentiation
+    - ref: integration
+    - ref: odes
+    resources:
+    - label: MIT OCW 18.01
+      url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+    - label: 3Blue1Brown《微积分的本质》
+      url: https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr
+    - label: Paul 的在线笔记
+      url: https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx
+  - id: linear-algebra
+    title: 线性代数
+    description: 实现系统化的电路分析。矩阵方法可求解复杂的多回路电路，特征值出现在稳定性分析中。对后续的信号、系统与控制理论至关重要。
+    prerequisites:
+    - fundamentals/algebra-trig/Algebra
+    - fundamentals/calculus/Calculus basics
+    outcomes:
+    - 执行矩阵运算并求逆
+    - 求解线性方程组
+    - 计算并解释特征值
+    concepts:
+    - ref: matrix-operations
+    - ref: determinants
+    - ref: eigenvalues
+    optional: true
+    resources:
+    - label: MIT OCW 18.06
+      url: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/
+    - label: 3Blue1Brown《线性代数的本质》
+      url: https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+- id: circuit-fundamentals
+  title: 电路基础
+  items:
+  - id: dc-circuits
+    title: 直流电路分析
+    description: 你的第一个真实电路。掌握电压、电流和电阻的关系。基尔霍夫定律让你能分析任何电路；戴维南/诺顿等效可将复杂网络简化为简单等效电路。
+    prerequisites:
+    - fundamentals/algebra-trig/Algebra
+    - Basic physics (voltage, current concepts)
+    outcomes:
+    - 应用欧姆定律计算 V、I、R
+    - 使用 KVL 和 KCL 分析多回路电路
+    - 求戴维南和诺顿等效电路
+    - 计算功耗
+    concepts:
+    - ref: ohms-law
+    - ref: kvl-and-kcl
+    - ref: thevenin-and-norton
+    resources:
+    - label: MIT OCW 6.002
+      url: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
+    - label: All About Circuits
+      url: https://www.allaboutcircuits.com/textbook/direct-current/
+    interactive:
+    - type: circuit-sim
+      lesson: circuits/fundamentals/ohms-law
+      label: 探索欧姆定律 →
+    - type: circuit-sim
+      lesson: circuits/fundamentals/kvl-kcl
+      label: 尝试基尔霍夫定律 →
+    - type: circuit-sim
+      lesson: circuits/fundamentals/voltage-divider
+      label: 尝试分压器 →
+  - id: ac-circuits
+    title: 交流电路分析
+    description: 现实中的电力是交流。相量将微分方程转化为代数，阻抗把欧姆定律扩展到电容和电感。是电力系统和信号处理的基础。
+    prerequisites:
+    - fundamentals/dc-circuits/DC Circuits
+    - fundamentals/calculus/Calculus
+    - Complex numbers
+    outcomes:
+    - 将时域信号转换为相量
+    - 计算 RLC 组合的阻抗
+    - 分析谐振电路
+    - 计算有功功率、无功功率和视在功率
+    concepts:
+    - ref: phasors
+    - ref: impedance
+    - ref: resonance
+    - ref: power-factor
+      override:
+        notes_replace: |
+          功率因数衡量负载将电流转换为有用功的有效程度。
+
+          **交流功率类型**
+
+          | 功率 | 符号 | 单位 | 公式 |
+          |-------|--------|------|---------|
+          | 有功（实际） | P | 瓦特（W） | $P = VI\cos\phi$ |
+          | 无功 | Q | VAR | $Q = VI\sin\phi$ |
+          | 视在 | S | VA | $S = VI$ |
+
+          **功率三角形**
+
+          ![功率三角形](https://commons.wikimedia.org/wiki/Special:FilePath/Power_Triangle_01.svg)
+
+          $$S^2 = P^2 + Q^2$$
+
+          $$\boxed{S = P + jQ}$$
+
+          **功率因数**
+
+          $$\boxed{PF = \cos\phi = \frac{P}{S}}$$
+
+          其中 $\phi$ 为电压与电流之间的夹角。
+
+          - $PF = 1$：纯阻性（理想）
+          - $PF < 1$ 滞后：感性负载（大多数电机）
+          - $PF < 1$ 超前：容性负载
+
+          **功率因数为何重要**
+
+          低 PF 意味着：
+          - 相同有功功率下电流更大
+          - 需要更粗的导线
+          - 损耗更大（$I^2R$）
+          - 工业用户会被电力公司罚款
+
+          **功率因数校正**
+
+          在感性负载两端并联电容器以抵消无功功率：
+
+          $$C = \frac{Q_{correction}}{\omega V^2}$$
+
+          目标：大多数工业应用中 $PF \geq 0.95$。
+    resources:
+    - label: MIT OCW 6.002
+      url: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
+    - label: All About Circuits 交流部分
+      url: https://www.allaboutcircuits.com/textbook/alternating-current/
+- id: electromagnetism
+  title: 电磁学
+  items:
+  - id: electric-fields
+    title: 电场与电势
+    description: 理解电荷如何产生电场、电场如何产生力。库仑定律、电势和电容都源于此，是理解电容器如何储存能量的基础。
+    prerequisites:
+    - fundamentals/calculus/Calculus basics
+    - Basic physics
+    outcomes:
+    - 由电荷分布计算电场
+    - 将电势与电场关联起来
+    - 对对称几何结构应用高斯定律
+    - 计算简单结构的电容
+    concepts:
+    - ref: coulombs-law
+    - ref: electric-potential
+    - ref: gausss-law
+    resources:
+    - label: 可汗学院 静电学
+      url: https://www.khanacademy.org/science/physics/electric-charge-electric-force-and-voltage
+    - label: HyperPhysics 电磁学
+      url: http://hyperphysics.phy-astr.gsu.edu/hbase/emcon.html
+  - id: magnetic-fields
+    title: 磁场与电磁感应
+    description: 磁力驱动电机，法拉第定律解释了变压器和发电机。电感不过是储存起来的磁能。
+    prerequisites:
+    - fundamentals/electric-fields/Electric Fields
+    - fundamentals/calculus/Calculus
+    outcomes:
+    - 计算运动电荷和电流所受的磁力
+    - 应用法拉第定律求感应电动势
+    - 用楞次定律确定感应电流方向
+    - 计算简单几何结构的电感
+    concepts:
+    - ref: magnetic-force
+    - ref: faradays-law
+    - ref: lenzs-law
+    - ref: inductance
+    resources:
+    - label: 可汗学院 磁学
+      url: https://www.khanacademy.org/science/physics/magnetic-forces-and-magnetic-fields
+    - label: HyperPhysics 电磁
+      url: http://hyperphysics.phy-astr.gsu.edu/hbase/emcon.html
+  - id: maxwell-equations
+    title: 麦克斯韦方程组
+    description: 完整图景——统一所有电磁现象的四条方程。对于射频、天线以及理解电路在高频下为何表现不同至关重要。
+    prerequisites:
+    - Vector calculus
+    - fundamentals/electric-fields/Electric Fields
+    - fundamentals/magnetic-fields/Magnetic Fields
+    outcomes:
+    - 以微分形式和积分形式表述麦克斯韦方程组
+    - 推导电磁波方程
+    - 解释变化的电场如何产生磁场，反之亦然
+    concepts:
+    - ref: differential-form
+    - ref: integral-form
+    - ref: wave-equation
+    optional: true
+    resources:
+    - label: MIT OCW 8.03
+      url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/
+    - label: 3Blue1Brown 麦克斯韦
+      url: https://www.youtube.com/watch?v=ly4S0oi3Yz8
+- id: passive-components
+  title: 无源元件
+  items:
+  - id: resistors
+    title: 电阻器
+    description: 最简单的元件，但细节很重要。学习读取色码、选择合适的额定功率并理解容差。了解何时使用精密型与通用型。
+    prerequisites:
+    - fundamentals/dc-circuits/DC Circuits
+    outcomes:
+    - 根据色码读取电阻值
+    - 计算功耗并选择合适的额定功率
+    - 根据容差要求选择电阻器
+    - 理解 SMD 封装尺寸
+    concepts:
+    - ref: color-codes
+    - ref: power-ratings
+    - ref: resistor-types
+    resources:
+    - label: SparkFun 电阻器
+      url: https://learn.sparkfun.com/tutorials/resistors
+    - label: Electronics Tutorials
+      url: https://www.electronics-tutorials.ws/resistor/res_1.html
+  - id: capacitors
+    title: 电容器
+    description: 在电场中储存能量。不同类型（陶瓷、电解、薄膜）具有不同特性——ESR 会影响滤波，额定电压可防止爆裂。去耦是一门艺术。
+    prerequisites:
+    - fundamentals/dc-circuits/DC Circuits
+    - fundamentals/electric-fields/Electric Fields basics
+    outcomes:
+    - 根据应用选择合适的电容器类型
+    - 理解 ESR 及其对性能的影响
+    - 设计基本的去耦和滤波电路
+    - 阅读电容器标记和数据手册
+    concepts:
+    - ref: capacitance
+    - ref: dielectrics
+    - ref: capacitor-types
+    resources:
+    - label: SparkFun 电容器
+      url: https://learn.sparkfun.com/tutorials/capacitors
+    - label: All About Circuits - 电容器
+      url: https://www.allaboutcircuits.com/textbook/direct-current/chpt-13/electric-fields-capacitance/
+  - id: inductors
+    title: 电感器与变压器
+    description: 在磁场中储存能量。饱和会限制电流处理能力，互感使变压器成为可能。匝数比决定电源中的电压变换。
+    prerequisites:
+    - fundamentals/magnetic-fields/Magnetic Fields basics
+    outcomes:
+    - 计算电感和储能
+    - 理解磁芯饱和及其限制
+    - 应用变压器匝数比进行电压转换
+    - 为滤波应用选择电感器
+    concepts:
+    - ref: inductance-basics
+    - ref: core-materials
+    - ref: inductor-types
+    resources:
+    - label: Electronics Tutorials - 电感器
+      url: https://www.electronics-tutorials.ws/inductor/inductor.html
+    - label: Electronics Tutorials - 变压器
+      url: https://www.electronics-tutorials.ws/transformer/transformer-basics.html
+  - id: diodes
+    title: 二极管
+    description: 进入半导体的第一步。单向电流导通使整流（AC→DC）成为可能。齐纳二极管用于稳压，LED 将电流转换为光。PN 结概念是所有半导体器件的基础。
+    prerequisites:
+    - fundamentals/dc-circuits/DC Circuits
+    - Basic semiconductor concepts
+    outcomes:
+    - 分析二极管正向/反向偏置的电路
+    - 设计基本整流电路
+    - 使用齐纳二极管进行稳压
+    - 计算 LED 限流电阻
+    concepts:
+    - ref: pn-junction
+    - ref: diode-characteristics
+    - ref: diode-types
+    optional: true
+    resources:
+    - label: SparkFun 二极管
+      url: https://learn.sparkfun.com/tutorials/diodes
+    - label: All About Circuits - 二极管
+      url: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/introduction-to-diodes-and-rectifiers/
+    interactive:
+    - type: semiconductor-sim
+      lesson: semiconductor/pn-junction
+      label: 可视化 PN 结 →
+    - type: semiconductor-sim
+      lesson: semiconductor/band-diagrams
+      label: 探索能带图 →
+- id: measurements-lab
+  title: 测量与实验
+  items:
+  - id: multimeter
+    title: 万用表
+    description: 你最常用的工具。可测量电压、电流、电阻——但方法很重要。学习正确的探头放置、何时使用交流与直流量程，以及如何安全地在电路中测量电流。
+    prerequisites:
+    - fundamentals/dc-circuits/DC Circuits
+    - fundamentals/ac-circuits/AC Circuits basics
+    outcomes:
+    - 准确测量直流和交流电压
+    - 测量电流而不烧断保险丝
+    - 测试电阻和通断
+    - 识别常见测量误差
+    concepts:
+    - ref: voltage-measurement
+    - ref: current-measurement
+    - ref: resistance-measurement
+    - ref: diode-and-continuity
+    resources:
+    - label: SparkFun 万用表
+      url: https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter
+    - label: EEVblog 万用表基础
+      url: https://www.youtube.com/watch?v=gh1n_ELmpFI
+  - id: oscilloscope
+    title: 示波器
+    description: 看清实际发生了什么。电压随时间的变化可揭示万用表无法看到的信号完整性、噪声和时序问题。掌握触发以捕获所需波形。
+    prerequisites:
+    - fundamentals/ac-circuits/AC Circuits
+    - Waveform concepts
+    outcomes:
+    - 正确设置时基和垂直刻度
+    - 使用触发捕获稳定波形
+    - 测量频率、幅度和上升时间
+    - 识别信号完整性问题
+    concepts:
+    - ref: time-domain-basics
+    - ref: probes
+    - ref: measurements
+    resources:
+    - label: EEVblog 示波器教程
+      url: https://www.youtube.com/watch?v=xaELqAo4kkQ
+    - label: SparkFun 示波器教程
+      url: https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope
+  - id: breadboarding
+    title: 面包板与原型制作
+    description: 无需焊接的快速原型制作。理解内部连接，保持导线短且有序。大多数调试只是找到松动的连接或错误的行。
+    prerequisites:
+    - Basic circuit knowledge
+    outcomes:
+    - 理解面包板内部连接
+    - 搭建有序、易调试的电路
+    - 识别并修复常见面包板问题
+    - 了解面包板的限制（电流、频率）
+    concepts:
+    - ref: breadboard-layout
+    - ref: wiring-techniques
+    - ref: common-problems
+    - ref: prototyping-workflow
+    resources:
+    - label: SparkFun 面包板
+      url: https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard
+    - label: Adafruit 面包板指南
+      url: https://learn.adafruit.com/breadboards-for-beginners
+  - id: soldering
+    title: 焊接
+    description: 正确完成永久连接。良好的焊点光亮且呈凹面。学习正确的烙铁温度、助焊剂使用，以及为纠正错误而进行的拆焊。SMD 让你能够使用现代元件。
+    prerequisites:
+    - fundamentals/breadboarding/Breadboarding experience
+    outcomes:
+    - 制作可靠的通孔焊点
+    - 识别并修复冷焊点
+    - 无损拆焊元件
+    - 尝试基本 SMD 焊接
+    concepts:
+    - ref: iron-tips
+    - ref: flux
+    - ref: desoldering
+    - ref: smd-basics
+    optional: true
+    resources:
+    - label: SparkFun 焊接
+      url: https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering
+    - label: EEVblog 焊接教程
+      url: https://www.youtube.com/watch?v=J5Sb21qbpEQ

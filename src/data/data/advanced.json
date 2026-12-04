@@ -1,0 +1,664 @@
+{
+  "meta": {
+    "title": "Advanced",
+    "description": "Specialize. Power, control, RF, communications.",
+    "icon": "zap",
+    "featured": true,
+    "category": "core",
+    "order": 3
+  },
+  "sections": [
+    {
+      "id": "power-electronics",
+      "title": "Power Electronics",
+      "items": [
+        {
+          "id": "dc-dc-converters",
+          "title": "DC-DC Converters",
+          "description": "Efficiently change voltage levels. Buck steps down, boost steps up, buck-boost does both. Switching converters are far more efficient than linear regulators — essential for battery-powered devices.",
+          "prerequisites": [
+            "fundamentals/inductors/Inductors & Transformers",
+            "fundamentals/diodes/Diodes",
+            "core/transistors/Transistors"
+          ],
+          "outcomes": [
+            "Analyze buck, boost, and buck-boost topologies",
+            "Calculate duty cycle for desired output voltage",
+            "Design inductor and capacitor values",
+            "Understand continuous vs discontinuous conduction"
+          ],
+          "concepts": [
+            {
+              "name": "Buck converter",
+              "notes": "The buck converter steps voltage DOWN. It's the most common DC-DC topology, found in everything from phone chargers to CPU voltage regulators.\n\n![Buck converter topology](https://upload.wikimedia.org/wikipedia/commons/0/09/Buck_converter.svg)\n\n## Operating Principle\n\nWhen the switch (MOSFET) is ON, current flows through the inductor to the load, storing energy in the inductor's magnetic field. When the switch is OFF, the inductor releases its energy through the freewheeling diode to maintain current flow.\n\n## Key Equations\n\nOutput voltage (ideal, CCM):\n\n$$V_{out} = D \\cdot V_{in}$$\n\nWhere $D$ is the duty cycle (0 to 1). Since $D < 1$, output is always less than input.\n\nInductor ripple current:\n\n$$\\Delta I_L = \\frac{V_{out}(1-D)}{L \\cdot f_{sw}}$$\n\nOutput voltage ripple:\n\n$$\\Delta V_{out} = \\frac{\\Delta I_L}{8 \\cdot f_{sw} \\cdot C}$$\n\n## Design Considerations\n\nChoose $L$ large enough to stay in CCM at minimum load. Choose $C$ to meet ripple requirements. Higher switching frequency $f_{sw}$ allows smaller L and C but increases switching losses.\n\nThe buck is synchronous when the diode is replaced with a second MOSFET for higher efficiency.\n"
+            },
+            {
+              "name": "Boost converter",
+              "notes": "The boost converter steps voltage UP. Essential for battery-powered devices that need higher voltages than a single cell provides (e.g., 3.7V Li-ion to 5V USB).\n\n![Boost converter topology](https://upload.wikimedia.org/wikipedia/commons/0/09/Boost_converter.svg)\n\n## Operating Principle\n\nWhen the switch is ON, current builds in the inductor while the output capacitor supplies the load. When the switch is OFF, the inductor voltage adds to the input voltage, forward-biasing the diode and charging the capacitor to a higher voltage.\n\n## Key Equations\n\nOutput voltage (ideal, CCM):\n\n$$V_{out} = \\frac{V_{in}}{1-D}$$\n\nAs $D \\to 1$, $V_{out} \\to \\infty$ (theoretically). Practical limit is about 4-5x boost due to losses.\n\nInductor current (average):\n\n$$I_L = \\frac{I_{out}}{1-D}$$\n\nNote: Inductor current is HIGHER than output current — this is key for component selection.\n\n## Design Considerations\n\nThe boost has right-half-plane zero, making it harder to stabilize than the buck. Input current is continuous (good for batteries), but output current is pulsed (need larger output cap).\n\nBoost converters cannot limit inrush current at startup — consider soft-start or pre-charge circuits.\n"
+            },
+            {
+              "name": "Duty cycle",
+              "notes": "Duty cycle is the ratio of ON-time to total switching period. It's the primary control variable in PWM converters.\n\n$$D = \\frac{t_{on}}{T} = t_{on} \\cdot f_{sw}$$\n\nWhere $T = t_{on} + t_{off}$ is the switching period and $f_{sw} = 1/T$ is the switching frequency.\n\n## Duty Cycle by Topology\n\n| Topology | Voltage Relationship | D Range |\n|----------|---------------------|---------|\n| Buck | $V_{out} = D \\cdot V_{in}$ | 0 to 1 |\n| Boost | $V_{out} = V_{in}/(1-D)$ | 0 to 1 |\n| Buck-Boost | $V_{out} = -D \\cdot V_{in}/(1-D)$ | 0 to 1 |\n\n## Practical Limits\n\nExtreme duty cycles (very low or very high) cause problems:\n- Very low D: Minimum on-time limits of gate drivers\n- Very high D: No time for inductor reset, transformer core saturation\n\nTypical practical range is 10% to 90%. For wider conversion ratios, consider transformer-isolated topologies or cascaded converters.\n\n## Control Methods\n\nVoltage-mode control: PWM comparator compares error amplifier output to sawtooth ramp.\n\nCurrent-mode control: Inner current loop sets duty cycle based on inductor current, outer voltage loop sets current reference. Provides inherent overcurrent protection and better transient response.\n"
+            },
+            {
+              "name": "CCM/DCM",
+              "notes": "CCM (Continuous Conduction Mode) and DCM (Discontinuous Conduction Mode) describe whether inductor current reaches zero during the switching cycle.\n\n## CCM - Continuous Conduction Mode\n\nInductor current never reaches zero. Current ripples around a DC average.\n\nCharacteristics:\n- Simple voltage conversion ratios ($V_{out} = D \\cdot V_{in}$ for buck)\n- Lower peak currents, lower RMS currents\n- Second-order system dynamics\n- Preferred for high-power applications\n\n## DCM - Discontinuous Conduction Mode\n\nInductor current reaches zero and stays zero for part of each cycle.\n\nCharacteristics:\n- Voltage ratio depends on load: $V_{out} = f(D, V_{in}, L, R_{load}, f_{sw})$\n- Higher peak currents for same average power\n- First-order dynamics (easier to stabilize)\n- Common in light-load conditions\n\n## Boundary Condition\n\nThe CCM/DCM boundary occurs when minimum inductor current just touches zero:\n\n$$L_{crit} = \\frac{(1-D) \\cdot R_{load}}{2 \\cdot f_{sw}}$$\n\nFor $L > L_{crit}$, converter operates in CCM.\n\n## Design Implications\n\nMany converters operate in CCM at full load and transition to DCM at light load. Modern controllers often use different compensation for each mode or force CCM with synchronous rectification.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "MIT OCW 6.334",
+              "url": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/"
+            },
+            {
+              "label": "All About Circuits - SMPS",
+              "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-11/switched-mode-power-supplies/"
+            }
+          ]
+        },
+        {
+          "id": "inverters",
+          "title": "Inverters & Rectifiers",
+          "description": "Bridge between AC and DC worlds. Rectifiers convert AC to DC (power supplies), inverters convert DC to AC (motor drives, solar systems). PWM techniques control output waveform quality.",
+          "prerequisites": [
+            "advanced/dc-dc-converters/DC-DC Converters",
+            "fundamentals/ac-circuits/AC Circuits"
+          ],
+          "outcomes": [
+            "Design single and three-phase rectifiers",
+            "Analyze inverter switching patterns",
+            "Understand PWM for waveform synthesis",
+            "Calculate power factor and THD"
+          ],
+          "concepts": [
+            {
+              "name": "Bridge rectifier",
+              "notes": "Bridge rectifiers convert AC to DC using four diodes arranged so current always flows the same direction through the load, regardless of AC polarity.\n\n![Full-wave bridge rectifier](https://upload.wikimedia.org/wikipedia/commons/c/c9/Full-wave-bridge-rectifier.svg)\n\n## Half-Wave vs Full-Wave\n\nHalf-wave (single diode): Only conducts on positive half-cycles. Output frequency equals input frequency. Poor efficiency, high ripple.\n\nFull-wave bridge: Conducts on both half-cycles. Output frequency is 2× input frequency. Better efficiency, lower ripple.\n\n## Key Equations\n\nFor full-wave bridge with resistive load:\n\nAverage DC output voltage:\n\n$$V_{dc} = \\frac{2 V_m}{\\pi} \\approx 0.637 V_m$$\n\nRMS output voltage:\n\n$$V_{rms} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707 V_m$$\n\nRipple factor:\n\n$$r = \\sqrt{\\left(\\frac{V_{rms}}{V_{dc}}\\right)^2 - 1} \\approx 0.48$$\n\n## Adding a Filter Capacitor\n\nWith capacitor filter, output voltage approaches $V_m$ (peak). Ripple voltage:\n\n$$\\Delta V \\approx \\frac{I_{load}}{2 f C}$$\n\nLarger C = lower ripple, but higher inrush current and worse power factor.\n\n## Diode Selection\n\nPIV (Peak Inverse Voltage) rating must exceed $V_m$ for half-wave, $2V_m$ for center-tap, or $V_m$ for bridge. Current rating must handle peak and average currents including capacitor charging spikes.\n"
+            },
+            {
+              "name": "H-bridge",
+              "notes": "The H-bridge is a four-switch topology that can apply positive, negative, or zero voltage across a load. Named for its H-shaped schematic appearance.\n\n![H-bridge circuit](https://upload.wikimedia.org/wikipedia/commons/d/d4/H_bridge.svg)\n\n## Operating States\n\n| State | Q1 | Q2 | Q3 | Q4 | Load Voltage |\n|-------|----|----|----|----|--------------|\n| Forward | ON | OFF | OFF | ON | +Vdc |\n| Reverse | OFF | ON | ON | OFF | -Vdc |\n| Brake (high) | ON | OFF | ON | OFF | 0 (shorted) |\n| Brake (low) | OFF | ON | OFF | ON | 0 (shorted) |\n| Coast | OFF | OFF | OFF | OFF | 0 (open) |\n\n## Shoot-Through Protection\n\nNEVER turn on both switches in the same leg (Q1+Q2 or Q3+Q4) simultaneously — this creates a short circuit called \"shoot-through.\"\n\nDead-time (both switches off briefly during transitions) prevents shoot-through but introduces distortion. Typical dead-time: 100ns - 1µs.\n\n## Applications\n\n- DC motor speed and direction control\n- Single-phase inverters (DC to AC)\n- Class D audio amplifiers\n- Stepper motor drivers (two H-bridges)\n\n## Gate Drive Considerations\n\nHigh-side switches (Q1, Q3) have floating source/emitter. Requires bootstrap or isolated gate drive. Low-side switches can use ground-referenced drivers.\n"
+            },
+            {
+              "name": "PWM",
+              "notes": "Pulse Width Modulation creates an average voltage by rapidly switching between two levels. The duty cycle determines the average.\n\n![PWM principle](https://upload.wikimedia.org/wikipedia/commons/8/8e/Pwm.svg)\n\n## Sinusoidal PWM (SPWM)\n\nFor inverters producing AC, the duty cycle varies sinusoidally:\n\n$$D(t) = 0.5 + 0.5 \\cdot m \\cdot \\sin(\\omega t)$$\n\nWhere $m$ is the modulation index (0 to 1).\n\nThe fundamental output voltage:\n\n$$V_{1,rms} = \\frac{m \\cdot V_{dc}}{\\sqrt{2}}$$\n\n## Switching Frequency Selection\n\nHigher $f_{sw}$ advantages:\n- Harmonics pushed to higher frequencies (easier to filter)\n- Smaller filter inductors and capacitors\n\nHigher $f_{sw}$ disadvantages:\n- Higher switching losses\n- More EMI\n- Gate driver limitations\n\nTypical ranges: 10-100 kHz for motor drives, 100+ kHz for audio.\n\n## Three-Phase PWM\n\nThree H-bridge legs with 120° phase-shifted modulation signals. Space Vector Modulation (SVM) is more efficient than simple SPWM for three-phase systems.\n\n## Dead-Time Effects\n\nDead-time causes output voltage distortion, especially at low currents where the distortion is a larger percentage of the fundamental. Compensation techniques exist in most modern motor drive ICs.\n"
+            },
+            {
+              "name": "THD",
+              "notes": "Total Harmonic Distortion quantifies how much a waveform deviates from a pure sine wave. Critical for power quality and audio applications.\n\n## Definition\n\n$$THD = \\frac{\\sqrt{\\sum_{n=2}^{\\infty} V_n^2}}{V_1} \\times 100\\%$$\n\nWhere $V_1$ is the fundamental (first harmonic) amplitude and $V_n$ are higher harmonic amplitudes.\n\nAlternatively, THD can be defined relative to total RMS (THD-R):\n\n$$THD_R = \\frac{\\sqrt{\\sum_{n=2}^{\\infty} V_n^2}}{V_{rms}}$$\n\n## THD Limits\n\n| Application | Typical THD Limit |\n|-------------|-------------------|\n| Grid voltage | < 5% |\n| Grid current (IEEE 519) | < 5% |\n| Hi-Fi audio | < 0.1% |\n| Motor drives | < 5% current |\n\n## Sources of Harmonics\n\n- Rectifiers (draw current pulses, not sine)\n- Variable frequency drives\n- Switch-mode power supplies\n- Fluorescent/LED lighting\n\n## Effects of Harmonics\n\n- Transformer overheating (skin effect, eddy currents)\n- Neutral conductor overload in three-phase systems\n- Capacitor overheating and failure\n- Motor torque pulsations and heating\n- Metering errors\n\n## Mitigation\n\nActive filters inject anti-phase harmonics. Passive LC filters tuned to specific harmonics. Multi-pulse rectifiers (12, 18, 24-pulse) cancel certain harmonics.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "MIT OCW 6.334",
+              "url": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/"
+            }
+          ]
+        },
+        {
+          "id": "power-devices",
+          "title": "Power Semiconductor Devices",
+          "description": "MOSFETs and IGBTs handle the heavy lifting. Understand switching losses, thermal management, and safe operating areas. Device selection determines efficiency, size, and cost of your power stage.",
+          "prerequisites": [
+            "core/transistors/Transistors",
+            "advanced/dc-dc-converters/DC-DC Converters"
+          ],
+          "outcomes": [
+            "Select appropriate power devices for application",
+            "Calculate switching and conduction losses",
+            "Design heatsinking for thermal management",
+            "Understand gate drive requirements"
+          ],
+          "concepts": [
+            {
+              "name": "Power MOSFET",
+              "notes": "Power MOSFETs are voltage-controlled switches optimized for high-current, fast-switching applications. Dominant in low-to-medium voltage (< 600V) power electronics.\n\n![MOSFET structure](https://upload.wikimedia.org/wikipedia/commons/a/a5/MOSFET_Structure.svg)\n\n## Key Parameters\n\n$R_{DS(on)}$: On-state resistance. Lower is better. Increases with temperature (positive tempco aids parallel operation). Typical: 1mΩ to 100mΩ.\n\n$V_{DS(max)}$: Maximum drain-source voltage. Common ratings: 30V, 60V, 100V, 200V, 600V.\n\n$Q_g$: Total gate charge. Determines switching speed and gate driver requirements.\n\n$C_{iss}$, $C_{oss}$, $C_{rss}$: Input, output, reverse transfer capacitances. Affect switching dynamics.\n\n## Figure of Merit\n\nFor a given voltage rating, the FOM captures the tradeoff between conduction and switching losses:\n\n$$FOM = R_{DS(on)} \\times Q_g$$\n\nLower FOM = better device. Modern devices achieve < 50 mΩ·nC.\n\n## Body Diode\n\nInherent in MOSFET structure. Conducts when $V_{DS}$ reverses. Slow reverse recovery can cause losses — use external Schottky or synchronous rectification carefully.\n\n## When to Use MOSFETs\n\n- Low voltage (< 200V): MOSFETs dominate\n- High frequency (> 100 kHz): MOSFETs preferred\n- Low power: MOSFETs simpler to drive\n- Above 600V or high power: Consider IGBTs\n"
+            },
+            {
+              "name": "IGBT",
+              "notes": "The Insulated Gate Bipolar Transistor combines MOSFET gate drive simplicity with BJT-like low conduction losses at high voltage. Dominant in high-power applications.\n\n![IGBT cross section](https://upload.wikimedia.org/wikipedia/commons/1/1c/IGBT_cross_section.svg)\n\n## Structure\n\nIGBT is essentially a MOSFET driving a PNP BJT. The MOSFET provides voltage-controlled gate, the BJT provides conductivity modulation for low $V_{CE(sat)}$.\n\n## Key Parameters\n\n$V_{CE(sat)}$: Collector-emitter saturation voltage (1.5V to 3V typical). Unlike MOSFET $R_{DS(on)}$, this is relatively constant with current.\n\n$V_{CE(max)}$: Voltage rating. Common: 600V, 1200V, 1700V, 3300V, 6500V.\n\n$t_{off}$: Turn-off time. IGBTs have \"tail current\" during turn-off due to stored charge. Longer than MOSFETs.\n\n## Conduction Loss Comparison\n\nMOSFET: $P_{cond} = I^2 \\cdot R_{DS(on)}$ — quadratic with current\n\nIGBT: $P_{cond} \\approx V_{CE(sat)} \\cdot I$ — linear with current\n\nAt high currents, IGBT wins. Crossover point depends on specific devices.\n\n## When to Use IGBTs\n\n- High voltage (> 600V)\n- High power (> 1 kW)\n- Lower switching frequency (< 50 kHz typical)\n- Motor drives, inverters, UPS, welding\n\n## No Body Diode\n\nUnlike MOSFETs, IGBTs have no intrinsic body diode. External anti-parallel diodes required for inductive loads.\n"
+            },
+            {
+              "name": "Switching losses",
+              "notes": "Switching losses occur during transitions when both voltage and current are simultaneously non-zero. Often dominates total losses at high frequencies.\n\n## Turn-On Loss\n\nDuring turn-on, voltage across the device falls while current rises. Energy lost:\n\n$$E_{on} = \\frac{1}{2} V_{DS} \\cdot I_D \\cdot t_{rise}$$\n\n## Turn-Off Loss\n\nDuring turn-off, current falls while voltage rises:\n\n$$E_{off} = \\frac{1}{2} V_{DS} \\cdot I_D \\cdot t_{fall}$$\n\n## Total Switching Power Loss\n\n$$P_{sw} = (E_{on} + E_{off}) \\cdot f_{sw} = \\frac{1}{2} V_{DS} \\cdot I_D \\cdot (t_{rise} + t_{fall}) \\cdot f_{sw}$$\n\n## Factors Affecting Switching Loss\n\n- Gate drive strength: Stronger drive = faster switching = lower loss\n- Parasitic inductance: Causes voltage overshoot, slows transitions\n- Reverse recovery: Diode reverse recovery adds to MOSFET turn-on loss\n- Temperature: Higher temp = slower switching (more loss)\n\n## Loss Reduction Techniques\n\n- Soft switching (ZVS, ZCS): Switch at zero voltage or zero current\n- Snubbers: Slow dV/dt or dI/dt to reduce stress (but add loss elsewhere)\n- Better devices: SiC and GaN have faster switching, lower capacitances\n- Lower frequency: Reduces switching events (but larger passives)\n\n## Datasheet Parameters\n\nLook for $E_{on}$, $E_{off}$, $E_{rr}$ (reverse recovery) in datasheets. These are test-condition specific — scale appropriately for your application.\n"
+            },
+            {
+              "name": "Thermal design",
+              "notes": "Thermal management ensures junction temperature stays within safe limits. Poor thermal design leads to reduced reliability, derating, or catastrophic failure.\n\n## Thermal Model\n\nElectrical analogy: Heat flow = current, temperature difference = voltage, thermal resistance = resistance.\n\n$$T_j = T_a + P_{total} \\cdot (R_{th,jc} + R_{th,cs} + R_{th,sa})$$\n\nWhere:\n- $T_j$ = junction temperature\n- $T_a$ = ambient temperature\n- $R_{th,jc}$ = junction-to-case (device property)\n- $R_{th,cs}$ = case-to-sink (interface material)\n- $R_{th,sa}$ = sink-to-ambient (heatsink property)\n\n## Maximum Junction Temperature\n\nSilicon devices: typically 150°C to 175°C max\nSiC devices: up to 200°C\nDerating: Design for 20-30°C margin below max\n\n## Thermal Interface Materials\n\n| Material | Thermal Conductivity | Application |\n|----------|---------------------|-------------|\n| Thermal paste | 0.5-5 W/m·K | General use |\n| Thermal pad | 1-6 W/m·K | Easy assembly |\n| Phase change | 3-5 W/m·K | Better conformity |\n| Solder/direct bond | 20-400 W/m·K | Lowest resistance |\n\n## Heatsink Selection\n\nRequired thermal resistance:\n\n$$R_{th,sa} < \\frac{T_{j,max} - T_a}{P_{total}} - R_{th,jc} - R_{th,cs}$$\n\nConsider forced air cooling if natural convection insufficient. Liquid cooling for very high power density.\n\n## Transient Thermal Impedance\n\nFor pulsed loads, thermal capacitance matters. Datasheets provide transient thermal impedance curves ($Z_{th}$ vs pulse width) for calculating peak junction temperature during transients.\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "MIT OCW 6.334",
+              "url": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/"
+            },
+            {
+              "label": "Infineon Power Devices",
+              "url": "https://www.infineon.com/cms/en/product/power/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-systems",
+      "title": "Control Systems",
+      "items": [
+        {
+          "id": "feedback-control",
+          "title": "Feedback Control Fundamentals",
+          "description": "Make systems do what you want. Feedback compares actual output to desired setpoint and adjusts input accordingly. Negative feedback stabilizes, positive feedback can oscillate. The foundation of automation.",
+          "prerequisites": [
+            "core/laplace-z-transform/Laplace Transform",
+            "core/signal-basics/Signals & Systems"
+          ],
+          "outcomes": [
+            "Analyze open and closed-loop systems",
+            "Derive transfer functions from block diagrams",
+            "Understand steady-state error",
+            "Determine system stability using pole locations"
+          ],
+          "concepts": [
+            {
+              "name": "Open/closed loop",
+              "notes": "Control systems are either open-loop (no feedback) or closed-loop (with feedback). This distinction fundamentally affects system behavior.\n\n![Feedback loop block diagram](https://upload.wikimedia.org/wikipedia/commons/2/24/Feedback_loop_with_descriptions.svg)\n\n## Open-Loop Control\n\nOutput has no influence on input. The controller blindly applies a pre-determined input.\n\nExamples:\n- Toaster timer (doesn't measure toast color)\n- Washing machine cycle (doesn't measure cleanliness)\n- Stepper motor positioning (assumes no missed steps)\n\nCharacteristics:\n- Simple and cheap\n- No stability issues\n- Cannot correct for disturbances\n- Requires accurate plant model\n\n## Closed-Loop Control\n\nOutput is measured and compared to reference. Error drives the controller.\n\n$$e(t) = r(t) - y(t)$$\n\nWhere $r(t)$ is reference (setpoint), $y(t)$ is output, $e(t)$ is error.\n\nExamples:\n- Thermostat (measures temperature)\n- Cruise control (measures speed)\n- Servo motor (measures position)\n\nCharacteristics:\n- Rejects disturbances\n- Reduces sensitivity to plant variations\n- Can be unstable if poorly designed\n- Requires sensors\n\n## Why Negative Feedback?\n\nNegative feedback subtracts output from reference. If output is too high, error becomes negative, reducing the control effort. This creates self-correcting behavior.\n\nPositive feedback adds output to reference — any perturbation grows exponentially. Used in oscillators and latches, not regulation.\n"
+            },
+            {
+              "name": "Transfer function",
+              "notes": "The transfer function is the Laplace-domain ratio of output to input, assuming zero initial conditions. It completely characterizes LTI (Linear Time-Invariant) system behavior.\n\n$$G(s) = \\frac{Y(s)}{U(s)}$$\n\n## Deriving Transfer Functions\n\nFrom differential equations: Take Laplace transform, assume zero ICs, solve for Y(s)/U(s).\n\nExample — RC lowpass filter:\n\n$$\\tau \\frac{dy}{dt} + y = u \\quad \\xrightarrow{\\mathcal{L}} \\quad \\tau s Y(s) + Y(s) = U(s)$$\n\n$$G(s) = \\frac{Y(s)}{U(s)} = \\frac{1}{\\tau s + 1}$$\n\n## Poles and Zeros\n\nTransfer function in factored form:\n\n$$G(s) = K \\frac{(s-z_1)(s-z_2)\\cdots}{(s-p_1)(s-p_2)\\cdots}$$\n\nZeros ($z_i$): Values where $G(s) = 0$\nPoles ($p_i$): Values where $G(s) \\to \\infty$\n\nPoles determine stability and natural response. Zeros affect transient shape and frequency response.\n\n## Closed-Loop Transfer Function\n\nFor unity feedback system with forward path $G(s)$:\n\n$$T(s) = \\frac{G(s)}{1 + G(s)}$$\n\nWith feedback path $H(s)$:\n\n$$T(s) = \\frac{G(s)}{1 + G(s)H(s)}$$\n\nThe denominator $1 + G(s)H(s) = 0$ is the **characteristic equation** — its roots are the closed-loop poles.\n\n## Block Diagram Algebra\n\nSeries: $G_1(s) \\cdot G_2(s)$\nParallel: $G_1(s) + G_2(s)$\nFeedback: $\\frac{G(s)}{1 \\pm G(s)H(s)}$\n"
+            },
+            {
+              "name": "Steady-state error",
+              "notes": "Steady-state error is the difference between desired and actual output as $t \\to \\infty$. A well-designed system minimizes this for expected input types.\n\n## Final Value Theorem\n\n$$e_{ss} = \\lim_{t \\to \\infty} e(t) = \\lim_{s \\to 0} s \\cdot E(s)$$\n\nFor unity feedback with reference $R(s)$:\n\n$$E(s) = \\frac{R(s)}{1 + G(s)}$$\n\n## System Type\n\nSystem type = number of integrators (poles at $s=0$) in open-loop transfer function $G(s)$.\n\n| Type | Step Error | Ramp Error | Parabola Error |\n|------|------------|------------|----------------|\n| 0 | $\\frac{1}{1+K_p}$ | $\\infty$ | $\\infty$ |\n| 1 | 0 | $\\frac{1}{K_v}$ | $\\infty$ |\n| 2 | 0 | 0 | $\\frac{1}{K_a}$ |\n\n## Error Constants\n\nPosition constant: $K_p = \\lim_{s \\to 0} G(s)$\n\nVelocity constant: $K_v = \\lim_{s \\to 0} s \\cdot G(s)$\n\nAcceleration constant: $K_a = \\lim_{s \\to 0} s^2 \\cdot G(s)$\n\n## Design Implications\n\nTo track ramps with zero steady-state error, you need at least one integrator (Type 1 system). PID controllers add an integrator via the I term.\n\nHigher type = better tracking but harder to stabilize. Type 2+ systems are rarely used in practice.\n\n## Disturbance Rejection\n\nSteady-state error due to disturbances also depends on where the disturbance enters. Integrators before the disturbance point help reject it.\n"
+            },
+            {
+              "name": "Stability",
+              "notes": "A system is stable if bounded inputs produce bounded outputs (BIBO stability). For LTI systems, stability is determined entirely by pole locations.\n\n## Pole Location Criterion\n\nA continuous-time LTI system is stable if and only if ALL poles have negative real parts (lie in the left half of the s-plane).\n\n| Pole Location | System Response |\n|---------------|-----------------|\n| Left half-plane (LHP) | Decaying exponential — STABLE |\n| Right half-plane (RHP) | Growing exponential — UNSTABLE |\n| On imaginary axis | Sustained oscillation — MARGINALLY STABLE |\n\n## Why Poles Determine Stability\n\nEach pole $p_i$ contributes a term $e^{p_i t}$ to the natural response.\n\nIf $p_i = \\sigma + j\\omega$, then $e^{p_i t} = e^{\\sigma t}(\\cos\\omega t + j\\sin\\omega t)$\n\n- $\\sigma < 0$: Decays\n- $\\sigma > 0$: Grows\n- $\\sigma = 0$: Neither decays nor grows\n\n## Closed-Loop Stability\n\nOpen-loop poles aren't the same as closed-loop poles! Feedback moves poles.\n\nClosed-loop poles are roots of: $1 + G(s)H(s) = 0$\n\nA stable open-loop system can become unstable with feedback (and vice versa).\n\n## Stability Analysis Methods\n\n- Direct calculation: Find roots of characteristic equation (impractical for high order)\n- Routh-Hurwitz: Algebraic test without finding roots\n- Root locus: Graphical method showing how poles move with gain\n- Bode/Nyquist: Frequency domain methods using gain and phase margins\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "Brian Douglas - Control Systems",
+              "url": "https://www.youtube.com/@BrianDouglas"
+            },
+            {
+              "label": "MIT OCW Feedback Control",
+              "url": "https://ocw.mit.edu/courses/16-06-principles-of-automatic-control-fall-2012/"
+            }
+          ]
+        },
+        {
+          "id": "pid-control",
+          "title": "PID Controllers",
+          "description": "The workhorse of industrial control. Proportional reduces error, Integral eliminates steady-state error, Derivative predicts and dampens. Tune these three gains and solve most control problems.",
+          "prerequisites": [
+            "advanced/feedback-control/Feedback Control Fundamentals"
+          ],
+          "outcomes": [
+            "Design PID controllers for simple systems",
+            "Tune PID gains using various methods",
+            "Understand the effect of each gain term",
+            "Implement PID in software and hardware"
+          ],
+          "concepts": [
+            {
+              "name": "P, I, D terms",
+              "notes": "PID control combines three terms, each responding to a different aspect of the error signal.\n\n![PID controller block diagram](https://upload.wikimedia.org/wikipedia/commons/4/43/PID_en.svg)\n\n## Time Domain\n\n$$u(t) = K_p e(t) + K_i \\int_0^t e(\\tau) d\\tau + K_d \\frac{de(t)}{dt}$$\n\n## Laplace Domain\n\n$$C(s) = K_p + \\frac{K_i}{s} + K_d s$$\n\nOr in standard form:\n\n$$C(s) = K_p \\left(1 + \\frac{1}{T_i s} + T_d s\\right)$$\n\nWhere $T_i = K_p/K_i$ (integral time) and $T_d = K_d/K_p$ (derivative time).\n\n## Proportional (P)\n\nOutput proportional to current error.\n\n- Larger $K_p$ = faster response\n- Too large = overshoot, oscillation, instability\n- Cannot eliminate steady-state error alone (except Type 1+ plants)\n\n## Integral (I)\n\nOutput proportional to accumulated error over time.\n\n- Eliminates steady-state error\n- Slower response than P alone\n- Too large = overshoot, slow oscillation\n- Risk of integrator windup\n\n## Derivative (D)\n\nOutput proportional to rate of change of error.\n\n- Predicts future error, provides damping\n- Reduces overshoot and settling time\n- Sensitive to noise (differentiation amplifies HF noise)\n- Often filtered: $K_d s \\to \\frac{K_d s}{1 + \\tau_f s}$\n\n## Common Variants\n\n- PI: Most common industrial controller (no noise issues)\n- PD: Used when steady-state error acceptable\n- P-only: Simplest, for non-critical applications\n"
+            },
+            {
+              "name": "Tuning methods",
+              "notes": "PID tuning finds gain values that give good performance for a specific plant. Many methods exist, from manual to automatic.\n\n## Ziegler-Nichols (Open-Loop)\n\nApply step input to open-loop plant. Measure:\n- $L$ = delay time (intersection of tangent with time axis)\n- $T$ = time constant (tangent slope)\n- $K$ = DC gain\n\n| Controller | $K_p$ | $T_i$ | $T_d$ |\n|------------|-------|-------|-------|\n| P | $T/(KL)$ | — | — |\n| PI | $0.9T/(KL)$ | $L/0.3$ | — |\n| PID | $1.2T/(KL)$ | $2L$ | $0.5L$ |\n\n## Ziegler-Nichols (Closed-Loop)\n\nUse P-only control. Increase $K_p$ until sustained oscillation. Record:\n- $K_u$ = ultimate gain (gain at oscillation)\n- $T_u$ = ultimate period (oscillation period)\n\n| Controller | $K_p$ | $T_i$ | $T_d$ |\n|------------|-------|-------|-------|\n| P | $0.5K_u$ | — | — |\n| PI | $0.45K_u$ | $T_u/1.2$ | — |\n| PID | $0.6K_u$ | $T_u/2$ | $T_u/8$ |\n\n## Cohen-Coon\n\nMore aggressive tuning, better for self-regulating processes with significant dead time.\n\n## Software/Auto-Tuning\n\nModern controllers use relay feedback or model identification to auto-tune. MATLAB's `pidtune` optimizes for specified bandwidth and phase margin.\n\n## Manual Tuning Rules\n\n1. Start with $K_i = 0$, $K_d = 0$\n2. Increase $K_p$ until acceptable response with some overshoot\n3. Add $K_i$ to eliminate steady-state error (causes more overshoot)\n4. Add $K_d$ to reduce overshoot and improve settling\n"
+            },
+            {
+              "name": "Anti-windup",
+              "notes": "Integrator windup occurs when the controller output saturates but the integrator keeps accumulating error. When the error reverses, the \"wound up\" integrator causes massive overshoot.\n\n## The Problem\n\nConsider a temperature controller with output limited to 0-100% heater power:\n\n1. Large setpoint change requested\n2. Controller commands 200% power (impossible)\n3. Actual output saturates at 100%\n4. Integrator keeps accumulating error\n5. When temperature approaches setpoint, integrator has huge accumulated value\n6. Takes long time to \"unwind\" — massive overshoot\n\n## Solution 1: Conditional Integration\n\nStop integrating when output is saturated:\n```\nif (output < max AND output > min):\n    integral += error * dt\n```\n\nSimple but can cause bumpy response during saturation.\n\n## Solution 2: Back-Calculation\n\nWhen saturated, feed back the difference between commanded and actual output to \"unwind\" the integrator:\n\n$$\\frac{d}{dt}(\\text{integral}) = K_i \\cdot e + K_b \\cdot (u_{actual} - u_{commanded})$$\n\nWhere $K_b \\approx 1/T_i$ is the back-calculation gain.\n\n## Solution 3: Clamping\n\nLimit the integrator state directly:\n\n$$\\text{integral} = \\text{clamp}(\\text{integral}, I_{min}, I_{max})$$\n\nChoose limits so that integral term alone cannot saturate output.\n\n## Practical Note\n\nAll industrial PID controllers include anti-windup. If implementing your own, ALWAYS include it — windup causes spectacular failures in real systems.\n"
+            },
+            {
+              "name": "Derivative kick",
+              "notes": "Derivative kick is a large spike in controller output when the setpoint changes suddenly. The derivative term sees an instantaneous change in error as a huge rate of change.\n\n## The Problem\n\nStandard derivative term: $K_d \\frac{de}{dt} = K_d \\frac{d(r-y)}{dt}$\n\nIf setpoint $r$ steps instantly, $\\frac{dr}{dt} \\to \\infty$ for an instant, causing a massive output spike.\n\n## Solution: Derivative on Measurement Only\n\nDifferentiate output (measurement) instead of error:\n\n$$u_d = -K_d \\frac{dy}{dt}$$\n\nNote the negative sign! Setpoint changes don't affect derivative term. Only actual process changes do.\n\n## Implementation Comparison\n\nDerivative on error: $D(s) = K_d s \\cdot E(s) = K_d s \\cdot (R(s) - Y(s))$\n\nDerivative on measurement: $D(s) = -K_d s \\cdot Y(s)$\n\n## Setpoint Weighting\n\nMore general solution — weight the setpoint in each term:\n\n$$u = K_p(br - y) + K_i\\int(r-y)dt + K_d\\frac{d(cr-y)}{dt}$$\n\nWhere $b$ and $c$ are setpoint weights (0 to 1).\n\n- $b = 1$, $c = 0$: P on error, D on measurement (common)\n- $b = c = 0$: PI on error, D on measurement\n- $b = c = 1$: Standard PID (with kick)\n\n## Practical Default\n\nMost industrial controllers default to derivative on measurement. If you see setpoint step causing output spike, check this setting.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "Brian Douglas - PID",
+              "url": "https://www.youtube.com/@BrianDouglas"
+            },
+            {
+              "label": "Neso Academy - Control",
+              "url": "https://www.nesoacademy.org/ee/06-control-systems"
+            }
+          ]
+        },
+        {
+          "id": "stability-analysis",
+          "title": "Stability Analysis",
+          "description": "Before building, prove your system won't oscillate or run away. Bode plots show frequency response, Nyquist plots reveal stability margins, Root locus shows how poles move with gain changes.",
+          "prerequisites": [
+            "advanced/pid-control/PID Controllers",
+            "Complex Analysis"
+          ],
+          "outcomes": [
+            "Construct and interpret Bode plots",
+            "Determine gain and phase margins",
+            "Apply Nyquist stability criterion",
+            "Use root locus for controller design"
+          ],
+          "concepts": [
+            {
+              "name": "Bode plot",
+              "notes": "Bode plots show system frequency response as two graphs: magnitude (in dB) and phase (in degrees) versus frequency (log scale).\n\n![Bode plot example](https://upload.wikimedia.org/wikipedia/commons/6/60/Bode_plot_template.svg)\n\n## Construction\n\nEvaluate $G(j\\omega)$ for $\\omega$ from very low to very high:\n\nMagnitude: $|G(j\\omega)|_{dB} = 20 \\log_{10}|G(j\\omega)|$\n\nPhase: $\\angle G(j\\omega)$ in degrees\n\n## Standard First-Order Terms\n\nPole at origin ($1/s$):\n- Magnitude: $-20$ dB/decade line through 0 dB at $\\omega = 1$\n- Phase: constant $-90°$\n\nReal pole ($1/(1+s/\\omega_p)$):\n- Magnitude: 0 dB until $\\omega_p$, then $-20$ dB/decade\n- Phase: 0° at low freq, $-45°$ at $\\omega_p$, $-90°$ at high freq\n\nReal zero ($1+s/\\omega_z$):\n- Magnitude: 0 dB until $\\omega_z$, then $+20$ dB/decade\n- Phase: 0° at low freq, $+45°$ at $\\omega_z$, $+90°$ at high freq\n\n## Second-Order Terms\n\nComplex poles add resonant peak at natural frequency. Height depends on damping ratio $\\zeta$. Phase drops $180°$ across resonance.\n\n## Reading Bode Plots\n\n- Bandwidth: Frequency where magnitude drops 3 dB below DC value\n- Gain crossover ($\\omega_{gc}$): Where magnitude = 0 dB\n- Phase crossover ($\\omega_{pc}$): Where phase = $-180°$\n- Stability margins: Measured at these crossover frequencies\n"
+            },
+            {
+              "name": "Gain/phase margin",
+              "notes": "Gain and phase margins quantify how close a system is to instability. Larger margins = more robust to model uncertainty.\n\n## Definitions\n\n**Gain Margin (GM):** How much the gain can increase before instability.\n\n$$GM = \\frac{1}{|G(j\\omega_{pc})|} \\quad \\text{or in dB:} \\quad GM_{dB} = -20\\log_{10}|G(j\\omega_{pc})|$$\n\nWhere $\\omega_{pc}$ is the phase crossover frequency (where phase = $-180°$).\n\n**Phase Margin (PM):** How much phase lag can be added before instability.\n\n$$PM = 180° + \\angle G(j\\omega_{gc})$$\n\nWhere $\\omega_{gc}$ is the gain crossover frequency (where $|G| = 1$ or 0 dB).\n\n## Graphical Interpretation\n\nOn Bode plot:\n- GM = vertical distance from magnitude curve to 0 dB line, at $\\omega_{pc}$\n- PM = vertical distance from phase curve to $-180°$ line, at $\\omega_{gc}$\n\n## Recommended Values\n\n| Application | Gain Margin | Phase Margin |\n|-------------|-------------|--------------|\n| Minimum | > 6 dB | > 30° |\n| Typical design | 10-20 dB | 45-60° |\n| Very robust | > 20 dB | > 60° |\n\n## Relationship to Transient Response\n\nFor second-order-like systems, phase margin relates to damping:\n\n$$\\zeta \\approx \\frac{PM}{100}$$ (rough approximation)\n\n- PM = 45° → $\\zeta \\approx 0.45$ → ~25% overshoot\n- PM = 60° → $\\zeta \\approx 0.6$ → ~10% overshoot\n\n## Design Use\n\nAdding a controller changes gain and phase. Design controller to achieve desired margins at desired bandwidth.\n"
+            },
+            {
+              "name": "Nyquist",
+              "notes": "The Nyquist plot maps the open-loop frequency response on the complex plane. The Nyquist stability criterion determines closed-loop stability from this plot.\n\n![Nyquist plot](https://upload.wikimedia.org/wikipedia/commons/d/d1/Nyquist_plot.svg)\n\n## Constructing the Nyquist Plot\n\nPlot $G(j\\omega)H(j\\omega)$ for $\\omega$ from $-\\infty$ to $+\\infty$ on the complex plane.\n\n- Real axis: $\\text{Re}[G(j\\omega)]$\n- Imaginary axis: $\\text{Im}[G(j\\omega)]$\n\nSince $G(-j\\omega) = G^*(j\\omega)$, the negative frequency portion is a mirror image.\n\n## Nyquist Stability Criterion\n\n$$Z = N + P$$\n\nWhere:\n- $Z$ = number of closed-loop poles in RHP (unstable poles)\n- $N$ = number of clockwise encirclements of $-1$ point\n- $P$ = number of open-loop poles in RHP\n\nFor stability: $Z = 0$, so $N = -P$\n\nIf open-loop is stable ($P = 0$), the Nyquist plot must NOT encircle $-1$.\n\n## Reading Margins from Nyquist\n\n- Gain margin: Distance from origin to where plot crosses negative real axis, relative to distance from origin to $-1$\n- Phase margin: Angle from negative real axis to where plot crosses unit circle\n\n## When to Use Nyquist\n\n- Systems with RHP poles (open-loop unstable)\n- Time delay systems\n- Systems where Bode plot ambiguous\n- Rigorous stability proof needed\n\n## Practical Note\n\nFor most systems, Bode plots are easier to interpret. Nyquist is essential when the system has time delays or when open-loop is unstable.\n"
+            },
+            {
+              "name": "Root locus",
+              "notes": "Root locus shows how closed-loop poles move in the s-plane as a parameter (usually gain $K$) varies from 0 to $\\infty$.\n\n![Root locus diagram](https://upload.wikimedia.org/wikipedia/commons/f/f8/Root_Locus_diagram_.svg)\n\n## Basic Rules\n\nFor characteristic equation $1 + KG(s)H(s) = 0$:\n\n1. **Start points ($K=0$):** Open-loop poles\n2. **End points ($K \\to \\infty$):** Open-loop zeros (or infinity)\n3. **Number of branches:** Number of open-loop poles\n4. **Real axis:** Locus exists where odd number of poles+zeros to the right\n5. **Asymptotes:** $(n-m)$ branches go to infinity at angles $\\frac{180° + 360°k}{n-m}$\n6. **Centroid:** Asymptotes intersect real axis at $\\sigma_a = \\frac{\\sum p_i - \\sum z_i}{n-m}$\n\n## Stability from Root Locus\n\nSystem stable when all branches are in LHP. Find gain $K$ where branches cross imaginary axis — this is the stability limit.\n\n## Design Using Root Locus\n\nTo place closed-loop poles at desired location:\n1. Draw root locus for plant\n2. Add compensator poles/zeros to reshape locus\n3. Choose gain for desired pole location\n\n## Compensator Effects\n\n- Adding zero in LHP: Pulls locus left (more stable, faster)\n- Adding pole in LHP: Pushes locus right (less stable)\n- Lead compensator (zero left of pole): Improves stability margins\n- Lag compensator (pole left of zero): Improves steady-state error\n\n## Software Tools\n\nMATLAB: `rlocus(sys)` plots root locus; `rlocfind` finds gain for desired poles\n\nPython: `control.root_locus(sys)`\n\nRoot locus is excellent for understanding how controller parameters affect stability and transient response.\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "Brian Douglas - Stability",
+              "url": "https://www.youtube.com/@BrianDouglas"
+            },
+            {
+              "label": "Engineering Media - Control",
+              "url": "https://engineeringmedia.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave",
+      "title": "RF & Microwave",
+      "items": [
+        {
+          "id": "transmission-lines",
+          "title": "Transmission Lines",
+          "description": "At high frequencies, wires become distributed circuits. Characteristic impedance, reflections, and standing waves dominate. Match impedances or lose power to reflections. The 50Ω standard exists for good reasons.",
+          "prerequisites": [
+            "fundamentals/ac-circuits/AC Circuits",
+            "Electromagnetism"
+          ],
+          "outcomes": [
+            "Calculate characteristic impedance",
+            "Understand reflections and VSWR",
+            "Use transmission line equations",
+            "Design matching networks"
+          ],
+          "concepts": [
+            {
+              "name": "Characteristic impedance",
+              "notes": "The ratio of voltage to current for a traveling wave on a transmission line, determined by the line's physical properties.\n\n$$Z_0 = \\sqrt{\\frac{L}{C}}$$\n\nWhere $L$ is inductance per unit length (H/m) and $C$ is capacitance per unit length (F/m).\n\nFor lossless coaxial cable:\n\n$$Z_0 = \\frac{138}{\\sqrt{\\varepsilon_r}} \\log_{10}\\left(\\frac{D}{d}\\right) \\, \\Omega$$\n\nWhere $D$ is outer diameter, $d$ is inner conductor diameter, and $\\varepsilon_r$ is relative permittivity.\n\n**Common standard impedances:**\n- **50Ω** - RF systems, test equipment (compromise between power handling and loss)\n- **75Ω** - Video, cable TV (minimum loss for air-dielectric coax)\n- **300Ω** - Twin-lead antenna feedlines\n- **100Ω** - Differential signaling (USB, Ethernet)\n\n![Coaxial cable cross-section](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Coaxial_cable_cutaway.svg/400px-Coaxial_cable_cutaway.svg.png)\n"
+            },
+            {
+              "name": "Reflection coefficient",
+              "notes": "When a transmission line meets a load impedance different from $Z_0$, part of the wave reflects back.\n\n$$\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}$$\n\nThe reflection coefficient $\\Gamma$ (gamma) is a complex number:\n- $|\\Gamma| = 0$: Perfect match, no reflection\n- $|\\Gamma| = 1$: Total reflection (open, short, or pure reactance)\n\n**Special cases:**\n- Open circuit ($Z_L = \\infty$): $\\Gamma = +1$\n- Short circuit ($Z_L = 0$): $\\Gamma = -1$\n- Matched load ($Z_L = Z_0$): $\\Gamma = 0$\n\n**Power relationships:**\n- Reflected power: $P_r = |\\Gamma|^2 \\cdot P_i$\n- Transmitted power: $P_t = (1 - |\\Gamma|^2) \\cdot P_i$\n\nCalled **return loss** in dB: $RL = -20\\log_{10}|\\Gamma|$\n"
+            },
+            {
+              "name": "VSWR",
+              "notes": "**Voltage Standing Wave Ratio** - the ratio of maximum to minimum voltage amplitude along a transmission line.\n\n$$\\text{VSWR} = \\frac{V_{max}}{V_{min}} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|}$$\n\n**VSWR ranges from 1:1 (perfect) to ∞:1 (total mismatch):**\n\n| VSWR | Return Loss | Reflected Power | Match Quality |\n|------|-------------|-----------------|---------------|\n| 1.0:1 | ∞ dB | 0% | Perfect |\n| 1.5:1 | 14 dB | 4% | Excellent |\n| 2.0:1 | 9.5 dB | 11% | Good |\n| 3.0:1 | 6 dB | 25% | Acceptable |\n| 10:1 | 1.7 dB | 67% | Poor |\n\nStanding waves form because incident and reflected waves interfere. At voltage maxima, currents are minimum (and vice versa).\n\n**Why VSWR matters:**\n- High VSWR wastes power to reflections\n- Can damage transmitter amplifiers\n- Causes voltage stress on cables/connectors\n- Indicates antenna or matching problems\n\n![Standing wave pattern](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Standing_wave_2.gif/300px-Standing_wave_2.gif)\n"
+            },
+            {
+              "name": "Matching",
+              "notes": "**Impedance matching** eliminates reflections by transforming load impedance to equal source/line impedance.\n\n**Quarter-wave transformer** - simplest narrowband match:\n\n$$Z_{match} = \\sqrt{Z_0 \\cdot Z_L}$$\n\nA quarter-wavelength section of this impedance transforms $Z_L$ to $Z_0$.\n\n**L-network** - two reactive elements (L and C) for wideband match:\n- Series element: $X_s = \\pm\\sqrt{R_L(R_s - R_L)}$\n- Shunt element: $X_p = \\pm\\frac{R_s R_L}{X_s}$\n\n**Pi and T networks** - three elements for better bandwidth or specific Q.\n\n**Stub matching:**\n- Short or open transmission line sections\n- Single stub: distance + stub length\n- Double stub: two stubs at fixed spacing\n\n**Matching network design process:**\n1. Measure load impedance (VNA)\n2. Plot on Smith chart\n3. Choose topology (L, Pi, T, stub)\n4. Calculate/tune component values\n5. Verify VSWR across bandwidth\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "W2AEW RF Tutorials",
+              "url": "https://www.qsl.net/w2aew/"
+            },
+            {
+              "label": "Tutorials Point - Microwave",
+              "url": "https://www.tutorialspoint.com/microwave_engineering/index.htm"
+            }
+          ]
+        },
+        {
+          "id": "smith-chart",
+          "title": "Smith Chart",
+          "description": "A graphical tool that turns complex impedance calculations into geometry. Plot impedances, read reflections, design matching networks. Once cryptic, now your best friend for RF work.",
+          "prerequisites": [
+            "advanced/transmission-lines/Transmission Lines",
+            "Complex numbers"
+          ],
+          "outcomes": [
+            "Navigate the Smith chart",
+            "Convert between impedance and reflection coefficient",
+            "Design L and pi matching networks",
+            "Use VNA data with Smith chart"
+          ],
+          "concepts": [
+            {
+              "name": "Impedance mapping",
+              "notes": "The Smith chart maps all possible complex impedances onto a unit circle using the reflection coefficient.\n\n**Normalized impedance:** $z = Z/Z_0 = r + jx$\n\nThe transformation from normalized impedance to reflection coefficient:\n\n$$\\Gamma = \\frac{z - 1}{z + 1}$$\n\n**Reading the chart:**\n- **Center**: $z = 1$ (matched, $\\Gamma = 0$)\n- **Right edge**: $z = \\infty$ (open circuit, $\\Gamma = +1$)\n- **Left edge**: $z = 0$ (short circuit, $\\Gamma = -1$)\n- **Upper half**: Inductive (positive reactance)\n- **Lower half**: Capacitive (negative reactance)\n\n**Constant-R circles**: Pass through the open circuit point (right edge). The $r = 1$ circle passes through the center.\n\n**Constant-X arcs**: Partial circles tangent to the right edge. Upper half positive (inductive), lower half negative (capacitive).\n\n![Smith chart basics](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Smith_chart_gen.svg/400px-Smith_chart_gen.svg.png)\n"
+            },
+            {
+              "name": "Matching network design",
+              "notes": "The Smith chart makes matching network design graphical rather than algebraic.\n\n**Moving on the chart:**\n- **Series element**: Move along constant-R circle\n  - Series L: clockwise (add positive reactance)\n  - Series C: counter-clockwise (add negative reactance)\n- **Shunt element**: Move along constant-G circle (admittance chart)\n  - Shunt C: clockwise on admittance\n  - Shunt L: counter-clockwise on admittance\n\n**L-network design procedure:**\n1. Plot load impedance $Z_L$ (normalized)\n2. Identify if load is inside or outside unity conductance circle\n3. Add series or shunt element to reach unity circle\n4. Add complementary element to reach center\n\n**Transmission line sections:**\n- Moving along line = rotating around chart center\n- Toward generator: clockwise\n- Toward load: counter-clockwise\n- Full rotation = $\\lambda/2$ (half wavelength)\n\n**Q circles**: Constant Q contours help design for specific bandwidth. Higher Q = narrower bandwidth but sharper selectivity.\n"
+            },
+            {
+              "name": "VNA measurements",
+              "notes": "**Vector Network Analyzers** measure S-parameters and display results on Smith charts.\n\n**S-parameters (scattering parameters):**\n- $S_{11}$: Input reflection coefficient (return loss)\n- $S_{21}$: Forward transmission (insertion loss/gain)\n- $S_{12}$: Reverse transmission (isolation)\n- $S_{22}$: Output reflection coefficient\n\n**VNA calibration is critical:**\n- SOL: Short, Open, Load (1-port)\n- SOLT: Short, Open, Load, Thru (2-port)\n- TRL: Thru, Reflect, Line (more accurate)\n\n**Smith chart on VNA:**\n- Single frequency: one point\n- Frequency sweep: trace showing impedance vs frequency\n- Marker functions: read R, X, VSWR at any point\n\n**Practical measurements:**\n- Antenna impedance vs frequency\n- Filter response\n- Amplifier input/output match\n- Cable characterization\n\nA well-matched antenna shows $S_{11}$ trace passing near chart center at operating frequency.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "W2AEW - Smith Chart",
+              "url": "https://www.qsl.net/w2aew/"
+            }
+          ]
+        },
+        {
+          "id": "antennas",
+          "title": "Antenna Fundamentals",
+          "description": "The interface between circuits and free space. Dipoles are simple and effective, Yagis add directionality, patches fit in tight spaces. Impedance matching and radiation patterns determine performance.",
+          "prerequisites": [
+            "advanced/transmission-lines/Transmission Lines",
+            "fundamentals/maxwell-equations/Maxwell's Equations helpful"
+          ],
+          "outcomes": [
+            "Understand antenna radiation patterns",
+            "Calculate dipole and monopole characteristics",
+            "Match antennas to transmission lines",
+            "Interpret antenna specifications (gain, beamwidth)"
+          ],
+          "concepts": [
+            {
+              "name": "Radiation pattern",
+              "notes": "A graphical representation of the antenna's radiation intensity as a function of direction.\n\n**Key pattern features:**\n- **Main lobe**: Direction of maximum radiation\n- **Side lobes**: Secondary maxima (usually unwanted)\n- **Back lobe**: Radiation opposite to main lobe\n- **Null**: Direction of minimum radiation\n\n**Half-power beamwidth (HPBW)**: Angular width where power drops to half (-3 dB) of maximum.\n\n**Common patterns:**\n- **Isotropic**: Equal radiation in all directions (theoretical reference)\n- **Omnidirectional**: Equal in azimuth, varies in elevation (dipole, whip)\n- **Directional**: Focused beam (Yagi, dish, horn)\n\n**Front-to-back ratio (F/B)**: Main lobe to back lobe ratio in dB. Important for rejecting interference from behind.\n\n![Antenna radiation pattern](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Sidelobes_en.svg/350px-Sidelobes_en.svg.png)\n"
+            },
+            {
+              "name": "Gain",
+              "notes": "**Antenna gain** measures how well an antenna concentrates power in a particular direction compared to a reference.\n\n$$G = \\eta \\cdot D$$\n\nWhere $\\eta$ is efficiency and $D$ is directivity.\n\n**Reference antennas:**\n- **dBi**: Gain relative to isotropic radiator\n- **dBd**: Gain relative to half-wave dipole (0 dBd = 2.15 dBi)\n\n**Directivity**: The ratio of radiation intensity in a given direction to the average over all directions.\n\n$$D = \\frac{4\\pi}{\\Omega_A}$$\n\nWhere $\\Omega_A$ is the beam solid angle in steradians.\n\n**Typical gains:**\n| Antenna | Gain (dBi) |\n|---------|------------|\n| Isotropic | 0 |\n| Short dipole | 1.76 |\n| Half-wave dipole | 2.15 |\n| Quarter-wave ground plane | 2-3 |\n| 3-element Yagi | 7-8 |\n| 10-element Yagi | 12-14 |\n| 1m dish at 10 GHz | ~30 |\n\n**Effective aperture**: $A_e = \\frac{G \\lambda^2}{4\\pi}$\n"
+            },
+            {
+              "name": "Polarization",
+              "notes": "The orientation of the electric field vector as the wave propagates.\n\n**Linear polarization:**\n- **Vertical**: E-field perpendicular to ground (whip antennas, most mobile)\n- **Horizontal**: E-field parallel to ground (TV antennas, HF horizontal dipoles)\n\n**Circular polarization:**\n- **Right-hand (RHCP)**: E-field rotates clockwise (looking from behind)\n- **Left-hand (LHCP)**: E-field rotates counter-clockwise\n- Used in satellite communications to avoid Faraday rotation issues\n\n**Polarization mismatch loss:**\n- Same polarization: 0 dB loss\n- Cross-polarized linear: Theoretically infinite loss (practically 20-30 dB)\n- Linear to circular: 3 dB loss\n- Opposite circular: Theoretically infinite loss\n\n**Axial ratio**: Measure of circular polarization purity. Perfect circular = 0 dB (equal axes). Practical circular antennas aim for < 3 dB.\n"
+            },
+            {
+              "name": "Impedance matching",
+              "notes": "**Antenna input impedance** must match the feedline for maximum power transfer.\n\n**Half-wave dipole:**\n- Resonant impedance: ~73 + j0 Ω (free space)\n- Near ground: Varies with height (20-100 Ω)\n\n**Quarter-wave monopole over ground plane:**\n- Resonant impedance: ~36 + j0 Ω\n\n**Impedance varies with:**\n- Frequency (reactive below/above resonance)\n- Element length (longer = inductive, shorter = capacitive)\n- Proximity to ground, other objects\n- Feed point location\n\n**Common matching techniques:**\n- **Gamma match**: Adjustable for Yagis\n- **Balun**: Balanced to unbalanced (dipole to coax)\n- **Hairpin match**: Shorted stub across feed\n- **Quarter-wave transformer**: Simple narrowband match\n\n**Bandwidth**: Frequency range where VSWR < 2:1. Thicker elements = wider bandwidth (lower Q).\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "ARRL Antenna Book (concepts)",
+              "url": "https://www.arrl.org/arrl-antenna-book"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communications",
+      "title": "Communication Systems",
+      "items": [
+        {
+          "id": "modulation",
+          "title": "Analog & Digital Modulation",
+          "description": "Encode information onto carrier waves. AM and FM for analog audio, ASK/FSK/PSK for digital data, QAM for high spectral efficiency. Modulation choice trades bandwidth, power, and noise immunity.",
+          "prerequisites": [
+            "core/fourier-analysis/Fourier Analysis",
+            "core/signal-basics/Signals & Systems"
+          ],
+          "outcomes": [
+            "Analyze AM and FM signals",
+            "Understand digital modulation schemes",
+            "Calculate bandwidth requirements",
+            "Compare BER performance of different schemes"
+          ],
+          "concepts": [
+            {
+              "name": "AM/FM",
+              "notes": "**Analog modulation** - varying carrier properties in proportion to message signal.\n\n**Amplitude Modulation (AM):**\n\n$$s(t) = A_c[1 + m \\cdot x(t)]\\cos(2\\pi f_c t)$$\n\nWhere $m$ is modulation index (keep $m \\leq 1$ to avoid overmodulation).\n\n- **Bandwidth**: $BW = 2f_m$ (twice the message bandwidth)\n- **Efficiency**: Only 1/3 of power carries information (carrier + two sidebands)\n- **DSB-SC**: Suppressed carrier, more efficient but needs synchronous detection\n- **SSB**: Single sideband, half bandwidth, used in HF radio\n\n**Frequency Modulation (FM):**\n\n$$s(t) = A_c \\cos\\left(2\\pi f_c t + 2\\pi k_f \\int x(\\tau)d\\tau\\right)$$\n\n- **Deviation**: $\\Delta f = k_f \\cdot \\max|x(t)|$\n- **Modulation index**: $\\beta = \\Delta f / f_m$\n- **Bandwidth** (Carson's rule): $BW \\approx 2(\\Delta f + f_m) = 2f_m(\\beta + 1)$\n\n**FM advantages**: Noise immunity (capture effect), constant envelope (efficient amplifiers). **Disadvantage**: Wider bandwidth than AM.\n\n![AM and FM waveforms](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Amfm3-en-de.gif/250px-Amfm3-en-de.gif)\n"
+            },
+            {
+              "name": "ASK/FSK/PSK",
+              "notes": "**Digital modulation** - discrete symbols representing bits.\n\n**ASK (Amplitude Shift Keying):**\n- Binary: Two amplitude levels (OOK is special case with 0 and 1)\n- Simple but susceptible to noise and fading\n- $BW \\approx 2R_b$ for binary ASK\n\n**FSK (Frequency Shift Keying):**\n\n$$s(t) = A_c \\cos(2\\pi f_i t)$$\n\nWhere $f_i$ switches between frequencies for each symbol.\n\n- More robust to amplitude noise than ASK\n- $BW \\approx 2\\Delta f + 2R_b$ (wider than ASK)\n- Used in low-rate applications (pagers, RFID, LoRa)\n\n**PSK (Phase Shift Keying):**\n\n$$s(t) = A_c \\cos(2\\pi f_c t + \\phi_i)$$\n\n- **BPSK**: 2 phases (0°, 180°), 1 bit/symbol, best noise immunity\n- **QPSK**: 4 phases (0°, 90°, 180°, 270°), 2 bits/symbol\n- **8-PSK**: 8 phases, 3 bits/symbol\n\n**Bit Error Rate (BER)** for BPSK in AWGN:\n\n$$P_b = Q\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)$$\n\n![PSK constellation](https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/QPSK_Gray_Coded.svg/200px-QPSK_Gray_Coded.svg.png)\n"
+            },
+            {
+              "name": "QAM",
+              "notes": "**Quadrature Amplitude Modulation** - combines amplitude and phase modulation for high spectral efficiency.\n\n$$s(t) = I(t)\\cos(2\\pi f_c t) - Q(t)\\sin(2\\pi f_c t)$$\n\nWhere $I(t)$ and $Q(t)$ are in-phase and quadrature baseband signals.\n\n**Constellation diagrams:**\n- **16-QAM**: 4×4 grid, 4 bits/symbol\n- **64-QAM**: 8×8 grid, 6 bits/symbol\n- **256-QAM**: 16×16 grid, 8 bits/symbol\n\n**Trade-offs:**\n| Modulation | Bits/Symbol | Relative SNR Required |\n|------------|-------------|----------------------|\n| QPSK | 2 | 0 dB (reference) |\n| 16-QAM | 4 | +4 dB |\n| 64-QAM | 6 | +8 dB |\n| 256-QAM | 8 | +12 dB |\n\nHigher-order QAM: More bits/symbol but points closer together → more susceptible to noise.\n\n**Adaptive modulation**: Modern systems (WiFi, LTE) switch QAM order based on channel conditions. Good SNR → 256-QAM. Poor SNR → QPSK.\n\n![16-QAM constellation](https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/QAM16_Demonstration.gif/220px-QAM16_Demonstration.gif)\n"
+            },
+            {
+              "name": "Bandwidth efficiency",
+              "notes": "**Spectral efficiency** measures how many bits per second fit in each Hz of bandwidth.\n\n$$\\eta = \\frac{R_b}{BW} \\quad \\text{[bits/s/Hz]}$$\n\n**Nyquist limit** for ISI-free transmission:\n\n$$R_s \\leq 2BW$$\n\nMaximum symbol rate is twice the bandwidth. With M-ary modulation ($\\log_2 M$ bits/symbol):\n\n$$\\eta_{max} = 2\\log_2 M \\quad \\text{bits/s/Hz}$$\n\n**Practical spectral efficiencies:**\n| Scheme | Efficiency |\n|--------|------------|\n| BPSK | 1 bit/s/Hz |\n| QPSK | 2 bits/s/Hz |\n| 16-QAM | 4 bits/s/Hz |\n| 64-QAM | 6 bits/s/Hz |\n\n**Shannon capacity** - theoretical maximum:\n\n$$C = BW \\cdot \\log_2\\left(1 + \\frac{S}{N}\\right)$$\n\nNo modulation scheme can exceed this. Modern codes (LDPC, Turbo) approach within 1 dB.\n\n**OFDM**: Divides bandwidth into many narrow subcarriers, each carrying low-rate QAM. Approaches Nyquist limit with guard intervals for multipath.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "All About Circuits - Modulation",
+              "url": "https://www.allaboutcircuits.com/textbook/radio-frequency-analysis-design/"
+            },
+            {
+              "label": "Tutorials Point - Communications",
+              "url": "https://www.tutorialspoint.com/analog_communication/index.htm"
+            }
+          ]
+        },
+        {
+          "id": "channel-coding",
+          "title": "Channel Coding & Error Correction",
+          "description": "Combat noise with redundancy. Parity bits detect single errors, Hamming codes correct them, convolutional and turbo codes approach theoretical limits. Essential for reliable digital communication.",
+          "prerequisites": [
+            "core/boolean-logic-gates/Digital Logic basics",
+            "Probability concepts"
+          ],
+          "outcomes": [
+            "Implement simple error detection schemes",
+            "Understand Hamming code principles",
+            "Calculate code rate and overhead",
+            "Appreciate Shannon's channel capacity theorem"
+          ],
+          "concepts": [
+            {
+              "name": "Parity",
+              "notes": "**Parity bits** - simplest error detection by adding redundancy.\n\n**Even parity**: Add bit so total number of 1s is even.\n**Odd parity**: Add bit so total number of 1s is odd.\n\nExample (even parity):\n- Data: `1010110` → Parity: `1` → Transmitted: `10101101`\n- Receiver counts 1s: if odd, error detected\n\n**Limitations:**\n- Detects single-bit errors only\n- Cannot detect even number of bit errors\n- Cannot correct errors (only detect)\n- Cannot identify which bit is wrong\n\n**2D parity** (block check):\n- Arrange data in rows and columns\n- Add parity for each row AND each column\n- Can detect more errors, even locate single-bit errors\nExample (2D parity):\n```\nData:    Parity:\n1 0 1 1  | 1\n0 1 1 0  | 0\n1 1 0 1  | 1\n--------+--\n0 0 0 0    0\n```\n\nUsed in: UART, simple memory systems, ASCII (7 data + 1 parity).\n"
+            },
+            {
+              "name": "Hamming code",
+              "notes": "**Hamming codes** - can detect AND correct single-bit errors using strategically placed parity bits.\n\n**Hamming(7,4)**: 4 data bits + 3 parity bits = 7 total bits\n\nParity bit positions: Powers of 2 (positions 1, 2, 4)\nData bit positions: Everything else (3, 5, 6, 7)\n\n**Parity coverage:**\n- $p_1$ (pos 1): checks positions with bit 0 set in binary (1,3,5,7)\n- $p_2$ (pos 2): checks positions with bit 1 set (2,3,6,7)\n- $p_4$ (pos 4): checks positions with bit 2 set (4,5,6,7)\n\n**Decoding:**\n1. Recalculate each parity\n2. Form syndrome from parity check results\n3. Syndrome value = position of error (0 = no error)\n\n**Code rate**: $R = k/n = 4/7 \\approx 0.57$\n\n**Hamming distance**: Minimum bits different between valid codewords.\n- Hamming(7,4) has distance 3\n- Can detect 2-bit errors OR correct 1-bit error\n\n**SECDED** (Single Error Correct, Double Error Detect): Add overall parity bit → Hamming(8,4) detects 2-bit errors.\n"
+            },
+            {
+              "name": "CRC",
+              "notes": "**Cyclic Redundancy Check** - polynomial division for error detection.\n\nTreat data as coefficients of a polynomial, divide by generator polynomial, append remainder.\n\n**CRC calculation:**\n1. Append $n$ zeros to message (where $n$ = generator degree)\n2. Divide by generator using XOR (no carries)\n3. Remainder = CRC checksum\n4. Transmit: message + CRC\n\n**Example with CRC-3 (generator $x^3 + x + 1$ = `1011`):**\n```\nMessage: 11010011101100\nGenerator: 1011\n\nAfter XOR division, remainder = CRC\n```\n\n**Common CRC polynomials:**\n| Name | Polynomial | Bits | Used In |\n|------|-----------|------|---------|\n| CRC-8 | $x^8+x^2+x+1$ | 8 | I²C, 1-Wire |\n| CRC-16 | $x^{16}+x^{15}+x^2+1$ | 16 | Modbus, USB |\n| CRC-32 | (complex) | 32 | Ethernet, ZIP |\n\n**Properties:**\n- Detects all single-bit errors\n- Detects all burst errors ≤ n bits\n- Detects most longer burst errors\n- Does NOT correct errors\n\nHardware implementation: Simple shift register with XOR feedback.\n"
+            },
+            {
+              "name": "Shannon limit",
+              "notes": "**Shannon's Channel Capacity Theorem** (1948) - the fundamental limit of reliable communication.\n\n$$C = BW \\cdot \\log_2\\left(1 + \\frac{S}{N}\\right) \\quad \\text{[bits/second]}$$\n\nWhere:\n- $C$ = channel capacity\n- $BW$ = bandwidth in Hz\n- $S/N$ = signal-to-noise ratio (linear, not dB)\n\n**Key insights:**\n- Below capacity: Error-free transmission is theoretically possible\n- Above capacity: Errors are unavoidable regardless of coding\n- Approaching capacity requires increasingly complex codes\n\n**Shannon limit in $E_b/N_0$:**\n\n$$\\frac{E_b}{N_0} > \\frac{2^{R/BW} - 1}{R/BW}$$\n\nAt capacity: $E_b/N_0 = -1.59$ dB (theoretical minimum for any rate)\n\n**Modern codes approaching Shannon limit:**\n- Turbo codes (1993): Within 0.5 dB\n- LDPC codes: Within 0.1 dB\n- Polar codes: Provably achieve capacity\n\nShannon's theorem tells us WHAT is possible, not HOW. Finding practical codes that approach capacity took 50+ years.\n\n![Shannon capacity curve](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Channel_capacity_with_noise.svg/350px-Channel_capacity_with_noise.svg.png)\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "Ben Eater - Error Detection",
+              "url": "https://eater.net/"
+            },
+            {
+              "label": "3Blue1Brown - Hamming Codes",
+              "url": "https://www.youtube.com/watch?v=X8jsijhllIA"
+            }
+          ]
+        },
+        {
+          "id": "wireless-systems",
+          "title": "Wireless System Design",
+          "description": "Put it all together: transmitter, channel, receiver. Link budgets predict range, fading models capture real-world impairments, protocols manage access. From WiFi to cellular to satellite.",
+          "prerequisites": [
+            "advanced/modulation/Modulation",
+            "advanced/antennas/Antenna basics"
+          ],
+          "outcomes": [
+            "Calculate link budget for wireless systems",
+            "Understand propagation and fading effects",
+            "Analyze receiver sensitivity requirements",
+            "Compare different wireless standards"
+          ],
+          "concepts": [
+            {
+              "name": "Link budget",
+              "notes": "**Link budget** - accounting of all gains and losses from transmitter to receiver.\n\n$$P_{rx} = P_{tx} + G_{tx} - L_{tx} - L_{path} - L_{misc} + G_{rx} - L_{rx}$$\n\nAll values in dB/dBm. Must have $P_{rx} >$ receiver sensitivity with margin.\n\n**Typical link budget components:**\n\n| Parameter | Typical Values |\n|-----------|---------------|\n| $P_{tx}$ (transmit power) | 0-30 dBm |\n| $G_{tx}$ (antenna gain) | 2-40 dBi |\n| $L_{tx}$ (cable/connector loss) | 1-3 dB |\n| $L_{path}$ (path loss) | 60-150 dB |\n| $L_{misc}$ (fade margin, body loss) | 10-30 dB |\n| $G_{rx}$ (receive antenna) | 0-20 dBi |\n| $L_{rx}$ (receiver losses) | 1-3 dB |\n\n**Link margin**: How much $P_{rx}$ exceeds sensitivity.\n- 10-20 dB margin typical for reliable links\n- Accounts for fading, interference, aging\n\n**Example (WiFi):**\n- TX power: 20 dBm\n- TX antenna: 3 dBi\n- Path loss (30m indoor): -70 dB\n- RX antenna: 3 dBi\n- Received: 20 + 3 - 70 + 3 = **-44 dBm**\n- Sensitivity (-80 dBm): **36 dB margin** ✓\n"
+            },
+            {
+              "name": "Path loss",
+              "notes": "**Path loss** - signal attenuation between transmitter and receiver.\n\n**Free Space Path Loss (FSPL):**\n\n$$L_{fs} = 20\\log_{10}(d) + 20\\log_{10}(f) + 20\\log_{10}\\left(\\frac{4\\pi}{c}\\right)$$\n\nSimplified (d in km, f in MHz):\n\n$$L_{fs} = 32.4 + 20\\log_{10}(f_{MHz}) + 20\\log_{10}(d_{km})$$\n\n**Key insight**: Path loss increases 6 dB per doubling of distance (inverse square law) and 6 dB per doubling of frequency.\n\n**Real-world models add obstacles:**\n\n| Environment | Path Loss Exponent $n$ |\n|-------------|----------------------|\n| Free space | 2 |\n| Urban cellular | 3.5-4.5 |\n| Indoor (same floor) | 2-3 |\n| Indoor (through floors) | 4-6 |\n\n$$L = L_0 + 10n\\log_{10}\\left(\\frac{d}{d_0}\\right)$$\n\n**Common models:**\n- Hata model (urban/suburban cellular)\n- COST-231 (extends Hata to higher frequencies)\n- ITU indoor model\n"
+            },
+            {
+              "name": "Fading",
+              "notes": "**Fading** - signal strength variations due to multipath propagation and mobility.\n\n**Large-scale fading (shadowing):**\n- Caused by obstacles blocking/absorbing signal\n- Log-normal distribution (dB values are Gaussian)\n- Varies over distances of 10s-100s of wavelengths\n\n**Small-scale fading (multipath):**\n- Multiple signal paths with different delays/phases\n- Constructive/destructive interference\n- Varies over fractions of a wavelength\n\n**Rayleigh fading**: No line-of-sight, many scattered paths. Deep fades (20-30 dB) occur frequently.\n\n$$p(r) = \\frac{r}{\\sigma^2}e^{-r^2/2\\sigma^2}$$\n\n**Rician fading**: Strong line-of-sight plus scattered paths. Less severe fading than Rayleigh.\n\n**Combating fading:**\n- **Diversity**: Multiple antennas, frequencies, or time slots\n- **OFDM**: Spreads data across frequencies\n- **Equalization**: Compensates for channel distortion\n- **Interleaving**: Spreads burst errors across time\n- **Fade margin**: Extra link budget allowance\n\n![Multipath propagation](https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Multipath_propagation_diagram_en.svg/400px-Multipath_propagation_diagram_en.svg.png)\n"
+            },
+            {
+              "name": "RSSI",
+              "notes": "**Received Signal Strength Indicator** - measure of power in a received radio signal.\n\n**Units and ranges:**\n- dBm (absolute power): Typical WiFi -30 to -90 dBm\n- RSSI (arbitrary units): Vendor-specific scaling\n- Often 0-255 or 0-100 range mapped to dBm\n\n**Typical signal quality (WiFi):**\n| RSSI (dBm) | Quality | Typical Use |\n|------------|---------|-------------|\n| > -50 | Excellent | High throughput |\n| -50 to -60 | Good | Video streaming |\n| -60 to -70 | Fair | Web browsing |\n| -70 to -80 | Weak | Basic connectivity |\n| < -80 | Poor | Unreliable |\n\n**RSSI applications:**\n- **Roaming decisions**: Mobile devices switch APs\n- **Rate adaptation**: Higher RSSI → faster modulation\n- **Location**: Fingerprinting, trilateration\n- **Diagnostics**: Site surveys, troubleshooting\n\n**Limitations:**\n- Doesn't account for interference (use SNR instead)\n- Varies between vendors/chipsets\n- Affected by antenna orientation, body blocking\n\n**SNR (Signal-to-Noise Ratio)** is more meaningful:\n$$SNR = RSSI - Noise Floor$$\n\nNoise floor typically -90 to -100 dBm in WiFi bands.\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "Tutorials Point - Wireless",
+              "url": "https://www.tutorialspoint.com/wireless_communication/index.htm"
+            },
+            {
+              "label": "All About Circuits - RF Design",
+              "url": "https://www.allaboutcircuits.com/textbook/radio-frequency-analysis-design/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-systems",
+      "title": "Power Systems",
+      "items": [
+        {
+          "id": "power-generation",
+          "title": "Power Generation",
+          "description": "How electricity gets made. Synchronous generators convert mechanical energy to electrical, whether from steam turbines, hydro, wind, or gas. Understanding generation basics matters for grid integration.",
+          "prerequisites": [
+            "fundamentals/ac-circuits/AC Circuits",
+            "fundamentals/magnetic-fields/Electromagnetism"
+          ],
+          "outcomes": [
+            "Understand synchronous generator operation",
+            "Calculate power output and efficiency",
+            "Analyze generator equivalent circuits",
+            "Understand excitation and voltage regulation"
+          ],
+          "concepts": [
+            {
+              "name": "Synchronous generator",
+              "notes": "**Synchronous generators** (alternators) produce nearly all grid electricity. Rotor spins at synchronous speed, creating rotating magnetic field that induces AC in stator windings.\n\n**Synchronous speed:**\n\n$$n_s = \\frac{120 \\cdot f}{P}$$\n\nWhere $f$ is frequency (Hz) and $P$ is number of poles.\n\n| Poles | Speed at 50 Hz | Speed at 60 Hz |\n|-------|----------------|----------------|\n| 2 | 3000 RPM | 3600 RPM |\n| 4 | 1500 RPM | 1800 RPM |\n| 6 | 1000 RPM | 1200 RPM |\n\n**Equivalent circuit per phase:**\n\n$$E_a = V_t + I_a(R_a + jX_s)$$\n\nWhere:\n- $E_a$ = generated EMF (internal voltage)\n- $V_t$ = terminal voltage\n- $I_a$ = armature current\n- $X_s$ = synchronous reactance (dominates over $R_a$)\n\n**Power output:**\n\n$$P = \\frac{3 E_a V_t}{X_s} \\sin\\delta$$\n\nWhere $\\delta$ is power angle (load angle) between $E_a$ and $V_t$.\n\n![Synchronous generator diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Synchronous_machine_rotor.svg/300px-Synchronous_machine_rotor.svg.png)\n"
+            },
+            {
+              "name": "Prime movers",
+              "notes": "**Prime movers** convert primary energy to mechanical rotation that drives generators.\n\n**Steam turbines** (coal, nuclear, gas combined cycle):\n- High power (100 MW - 1.5 GW)\n- High speed (3000/3600 RPM) → 2-pole generators\n- Efficiency: 33-45% (higher with combined cycle)\n\n**Gas turbines** (peaking plants):\n- Fast startup (minutes vs hours for steam)\n- Lower efficiency alone (~35%)\n- Combined cycle: exhaust heat makes steam → 60%+ efficiency\n\n**Hydro turbines:**\n- Francis: Medium head (30-300m), most common\n- Kaplan: Low head (<30m), adjustable blades\n- Pelton: High head (>300m), impulse type\n- Slow speed → many poles (12-96)\n\n**Wind turbines:**\n- Variable speed → power electronics interface\n- Doubly-fed induction generator (DFIG) common\n- Direct-drive permanent magnet becoming popular\n- Typical: 2-8 MW per turbine\n\n**Efficiency comparison:**\n| Type | Typical Efficiency |\n|------|-------------------|\n| Hydro | 85-95% |\n| Combined cycle gas | 55-62% |\n| Steam (coal) | 33-40% |\n| Nuclear | 33-37% |\n| Wind | 35-45% (capacity factor) |\n"
+            },
+            {
+              "name": "Excitation",
+              "notes": "**Excitation systems** control the DC field current in the rotor, which determines generator output voltage and reactive power.\n\n**Functions:**\n- Maintain terminal voltage at setpoint\n- Control reactive power output (VAR support)\n- Enhance transient stability\n- Provide fault current for protection\n\n**Excitation equation:**\n\n$$E_a = k \\cdot \\phi \\cdot \\omega = k \\cdot I_f \\cdot \\omega$$\n\nInternal EMF proportional to field current $I_f$ (in linear region).\n\n**Exciter types:**\n- **DC exciter**: Older, DC generator on same shaft\n- **AC exciter**: AC generator + rotating rectifier (brushless)\n- **Static exciter**: Thyristor rectifier from station supply\n\n**Automatic Voltage Regulator (AVR):**\n- Senses terminal voltage\n- Compares to reference\n- Adjusts field current via exciter\n\n**V-curves**: Plot of armature current vs field current at constant power.\n- Under-excited: Absorbs VARs (leading PF)\n- Over-excited: Supplies VARs (lagging PF)\n\nGenerators normally run slightly over-excited to support grid voltage.\n"
+            },
+            {
+              "name": "Grid synchronization",
+              "notes": "**Synchronization** - connecting a generator to the grid requires matching voltage, frequency, phase, and sequence.\n\n**Four conditions for paralleling:**\n1. **Voltage magnitude**: Generator ≈ grid (within 5%)\n2. **Frequency**: Generator ≈ grid (within 0.1 Hz)\n3. **Phase angle**: In phase (0° difference)\n4. **Phase sequence**: Same rotation (ABC = ABC)\n\n**Synchronization methods:**\n\n**Manual (synchroscope):**\n- Pointer rotates: fast = frequency difference\n- Position = phase angle\n- Close breaker when pointer at 12 o'clock, moving slowly clockwise\n\n**Automatic synchronizer:**\n- Measures all parameters\n- Adjusts governor (frequency) and AVR (voltage)\n- Closes breaker at optimal moment\n\n**What happens if out of sync:**\n- Voltage mismatch: Circulating current (VAR flow)\n- Frequency mismatch: Hunting, potential instability\n- Phase mismatch: Severe current transient, mechanical shock\n- Wrong sequence: Catastrophic - effectively shorting phases\n\n**Synch check relay (25)**: Prevents breaker closure unless conditions met. Critical protection for generator and grid.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "All About Circuits - AC Motors",
+              "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-13/introduction-ac-motors/"
+            }
+          ]
+        },
+        {
+          "id": "power-transmission",
+          "title": "Power Transmission & Distribution",
+          "description": "Moving power from generators to loads. High voltage reduces losses over distance, transformers step up and down. Understanding the grid helps you design systems that connect to it.",
+          "prerequisites": [
+            "advanced/power-generation/Power Generation",
+            "fundamentals/inductors/Transformers"
+          ],
+          "outcomes": [
+            "Calculate transmission line losses",
+            "Understand why high voltage reduces losses",
+            "Analyze transformer connections (delta/wye)",
+            "Read single-line diagrams"
+          ],
+          "concepts": [
+            {
+              "name": "Transmission losses",
+              "notes": "**Power losses** in transmission lines are primarily $I^2R$ heating in conductors.\n\n$$P_{loss} = I^2 R = \\frac{P^2 R}{V^2 \\cos^2\\phi}$$\n\nFor fixed power $P$, losses are inversely proportional to voltage squared. **Double the voltage → quarter the losses.**\n\n**Example calculation:**\n- 100 MW, 100 km, aluminum conductor\n- At 115 kV: ~5% losses\n- At 230 kV: ~1.25% losses\n- At 500 kV: ~0.25% losses\n\n**Other loss mechanisms:**\n- **Corona**: Ionization at high voltage (wet weather, sharp edges)\n- **Skin effect**: AC crowds to conductor surface, increasing effective R\n- **Dielectric**: Insulator leakage (minimal in dry conditions)\n\n**Typical transmission efficiencies:**\n| Voltage Level | Typical Loss |\n|--------------|--------------|\n| Distribution (11-33 kV) | 4-8% |\n| Sub-transmission (66-132 kV) | 2-4% |\n| Transmission (220-500 kV) | 1-2% |\n| EHV/UHV (765 kV+) | <1% |\n\nGrid losses total 5-10% from generation to consumer.\n"
+            },
+            {
+              "name": "Voltage levels",
+              "notes": "**Voltage standardization** - different levels serve different purposes.\n\n**Why high voltage for transmission:**\n\n$$P = \\sqrt{3} \\cdot V_L \\cdot I_L \\cdot \\cos\\phi$$\n\nFor same power: Higher V → Lower I → Smaller conductors, less loss.\n\n**Typical voltage hierarchy (varies by country):**\n\n| Level | Voltage | Purpose |\n|-------|---------|---------|\n| EHV/UHV | 345-1100 kV | Bulk transmission (100s km) |\n| HV | 115-230 kV | Transmission network |\n| Sub-transmission | 33-69 kV | Regional distribution |\n| Primary distribution | 11-33 kV | Urban/rural feeders |\n| Secondary | 120/240 V or 230/400 V | End consumers |\n\n**Insulation drives costs:**\n- Higher voltage → larger towers, longer insulators\n- Clearances to ground, between phases increase\n- Transformer costs increase with voltage\n- Economic optimum depends on power and distance\n\n**DC transmission (HVDC):**\n- No reactive power, no skin effect\n- Fewer conductors (2 vs 3)\n- Expensive converter stations\n- Economic for >500 km overhead or >50 km underwater\n"
+            },
+            {
+              "name": "Delta/Wye",
+              "notes": "**Three-phase transformer connections** affect voltage ratios, phase shifts, and grounding.\n\n**Wye (Star) connection:**\n- Neutral point available for grounding\n- Line voltage = $\\sqrt{3}$ × phase voltage\n- $V_L = \\sqrt{3} V_{ph}$\n\n**Delta connection:**\n- No neutral point\n- Line voltage = phase voltage\n- Line current = $\\sqrt{3}$ × phase current\n- Third harmonic currents circulate (don't distort output)\n\n**Common transformer configurations:**\n\n| Primary | Secondary | Phase Shift | Typical Use |\n|---------|-----------|-------------|-------------|\n| Δ | Y | 30° lag | Step-up at generators |\n| Y | Δ | 30° lead | Step-down distribution |\n| Y | Y | 0° | Autotransformers |\n| Δ | Δ | 0° | Industrial loads |\n\n**Vector groups** (IEC notation): Dy11 means Delta primary, wye secondary, 30° lag (11 o'clock position).\n\n**Grounding considerations:**\n- Wye: Can ground neutral (limits fault current, allows ground fault detection)\n- Delta: Ungrounded or corner-grounded\n- Zig-zag: Creates neutral for grounding ungrounded delta\n\n![Delta-Wye transformer](https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Transformer_wye-delta.svg/300px-Transformer_wye-delta.svg.png)\n"
+            },
+            {
+              "name": "Single-line diagrams",
+              "notes": "**Single-line diagrams (SLDs)** represent three-phase systems with one line per circuit, using standard symbols.\n\n**Common symbols:**\n\n| Symbol | Meaning |\n|--------|---------|\n| ─○─ | Circuit breaker |\n| ─/─ | Disconnect switch |\n| ─┬─ | Bus bar |\n| ⏚ | Ground |\n| ⟨coil⟩ | Transformer (two windings) |\n| ∿ | Generator |\n| ➝ | Load/feeder |\n\n**Information shown:**\n- Equipment ratings (MVA, kV)\n- Impedances (for fault calculations)\n- CT/PT ratios (for protection)\n- Relay functions (ANSI device numbers)\n\n**ANSI device numbers (common):**\n- 50: Instantaneous overcurrent\n- 51: Time overcurrent\n- 52: AC circuit breaker\n- 87: Differential protection\n- 21: Distance relay\n\n**Per-unit system**: Normalizes values for easier calculation.\n\n$$Z_{pu} = \\frac{Z_{actual}}{Z_{base}}$$\n\n$$Z_{base} = \\frac{V_{base}^2}{S_{base}}$$\n\nMakes transformers \"disappear\" when using same base - impedances simply add regardless of voltage level.\n"
+            }
+          ],
+          "resources": [
+            {
+              "label": "All About Circuits - Power Factor",
+              "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-11/power-factor/"
+            }
+          ]
+        },
+        {
+          "id": "power-quality",
+          "title": "Power Quality & Protection",
+          "description": "Real power has harmonics, sags, and surges. Power quality issues damage equipment and reduce efficiency. Protection systems detect faults and isolate them before damage spreads.",
+          "prerequisites": [
+            "advanced/power-transmission/Power Transmission basics"
+          ],
+          "outcomes": [
+            "Identify common power quality issues",
+            "Understand harmonic sources and effects",
+            "Design basic protection schemes",
+            "Select appropriate protective devices"
+          ],
+          "concepts": [
+            {
+              "name": "Harmonics",
+              "notes": "**Harmonics** are integer multiples of the fundamental frequency (50/60 Hz) caused by nonlinear loads.\n\n$$v(t) = V_1\\sin(\\omega t) + V_3\\sin(3\\omega t) + V_5\\sin(5\\omega t) + ...$$\n\n**Common harmonic sources:**\n- Switch-mode power supplies (computers, LED drivers)\n- Variable frequency drives (VFDs)\n- Rectifiers (6-pulse: 5th, 7th, 11th, 13th dominant)\n- Arc furnaces, welders\n- Saturated transformers\n\n**Effects of harmonics:**\n- Increased losses (skin effect, eddy currents)\n- Transformer/motor overheating\n- Capacitor failures (resonance)\n- Nuisance tripping of breakers\n- Interference with sensitive equipment\n\n**Total Harmonic Distortion:**\n\n$$THD = \\frac{\\sqrt{V_2^2 + V_3^2 + V_4^2 + ...}}{V_1} \\times 100\\%$$\n\nIEEE 519 limits: <5% THD at PCC for most systems.\n\n**Mitigation:**\n- Passive filters (tuned L-C for specific harmonics)\n- Active filters (inject anti-harmonics)\n- 12/18/24-pulse rectifiers\n- K-rated transformers (handle harmonic heating)\n"
+            },
+            {
+              "name": "Sags/swells",
+              "notes": "**Voltage sags (dips)** and **swells** are short-duration deviations from nominal voltage.\n\n**Sag**: Voltage drops to 10-90% of nominal for 0.5 cycles to 1 minute.\n**Swell**: Voltage rises to 110-180% of nominal for same duration.\n\n**Common causes:**\n- **Sags**: Motor starting, faults on adjacent feeders, utility switching\n- **Swells**: Single-line-to-ground fault (unfaulted phases rise), load rejection\n\n**ITIC (CBEMA) curve**: Defines voltage tolerance envelope for IT equipment.\n- Equipment should ride through sags above the curve\n- Typical: 70% voltage for 0.5s, 80% for 10s\n\n**Sag magnitude calculation:**\n\n$$V_{sag} = V_{nom} \\cdot \\frac{Z_{load}}{Z_{source} + Z_{load}}$$\n\nDuring upstream fault, source impedance effectively increases.\n\n**Mitigation:**\n- UPS (battery backup for complete outages and sags)\n- DVR (Dynamic Voltage Restorer): Injects voltage to compensate\n- Flywheel storage\n- Proper motor starter selection (soft start, VFD)\n\n**Measurement**: Power quality analyzers capture RMS vs time, classify events by magnitude and duration.\n"
+            },
+            {
+              "name": "Protective relays",
+              "notes": "**Protective relays** detect abnormal conditions and trip circuit breakers to isolate faults.\n\n**Overcurrent protection (50/51):**\n- Instantaneous (50): Trips immediately above pickup\n- Time-delay (51): Inverse-time characteristic\n\n$$t = \\frac{k}{(I/I_{pickup})^n - 1}$$\n\n**Coordination**: Downstream devices trip first (faster curves or lower pickup).\n\n**Differential protection (87):**\n- Compares current entering vs leaving protected zone\n- Current in ≠ current out → internal fault\n\n$$I_{operate} = |I_1 + I_2| > I_{threshold}$$\n\nUsed for: Transformers, generators, buses, large motors.\n\n**Distance protection (21):**\n- Measures impedance (V/I) to fault\n- Zones: Z1 (instantaneous, 80% of line), Z2 (time-delayed, 120%), Z3 (backup)\n- Primary protection for transmission lines\n\n**Common relay functions (ANSI):**\n| Device | Function |\n|--------|----------|\n| 25 | Sync check |\n| 27 | Undervoltage |\n| 32 | Reverse power |\n| 50 | Instantaneous OC |\n| 51 | Time OC |\n| 59 | Overvoltage |\n| 67 | Directional OC |\n| 81 | Frequency |\n| 87 | Differential |\n"
+            },
+            {
+              "name": "Grounding",
+              "notes": "**Grounding (earthing)** provides safety and defines system behavior during faults.\n\n**Two distinct concepts:**\n- **Equipment grounding**: Metal enclosures bonded to earth (safety)\n- **System grounding**: Neutral connection to earth (fault behavior)\n\n**System grounding types:**\n\n**Solidly grounded:**\n- Neutral directly connected to earth\n- High ground fault current (easy to detect)\n- Standard for LV systems (<600V)\n\n**Resistance grounded:**\n- Resistor limits ground fault current\n- Low resistance: 100-400A (protection still works)\n- High resistance: 1-10A (limits damage, harder to detect)\n\n**Ungrounded:**\n- No intentional neutral-earth connection\n- First ground fault doesn't trip (capacitive current only)\n- Second fault = line-to-line fault\n- Requires ground fault detection\n\n**Ground fault current:**\n\n$$I_{gf} = \\frac{V_{LN}}{Z_{source} + Z_{ground}}$$\n\n**Touch and step potential:**\n- Touch: Voltage between hand (on faulted equipment) and feet\n- Step: Voltage between feet during ground fault\n- Grounding grid design limits these during faults\n\n**Ground resistance testing**: Fall-of-potential method measures electrode resistance. Target: <5Ω for most systems, <1Ω for substations.\n"
+            }
+          ],
+          "optional": true,
+          "resources": [
+            {
+              "label": "Power Quality Primer",
+              "url": "https://www.powerqualityworld.com/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

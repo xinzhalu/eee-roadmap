@@ -13,13 +13,16 @@ interface Props {
 }
 
 const { steps, lessonId } = Astro.props;
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 ---
 
 <div class="stepper" id="circuit-stepper" data-lesson-id={lessonId}>
   <!-- Step counter -->
   <div class="stepper__header">
     <span class="stepper__tag">// tutorial</span>
-    <span class="stepper__counter" id="stepper-counter">Step 1 / {steps.length}</span>
+    <span class="stepper__counter" id="stepper-counter">{t('Step','第')} 1 / {steps.length}{isZh ? ' 步' : ''}</span>
   </div>
 
   <!-- Steps (rendered server-side; JS shows only the current one) -->
@@ -34,7 +37,7 @@ const { steps, lessonId } = Astro.props;
         <p class="stepper__instruction">{step.instruction}</p>
         {step.hint && (
           <details class="stepper__hint">
-            <summary>Show hint</summary>
+            <summary>{t('Show hint','显示提示')}</summary>
             <p>{step.hint}</p>
           </details>
         )}
@@ -48,9 +51,9 @@ const { steps, lessonId } = Astro.props;
       id="stepper-prev"
       class="stepper__btn stepper__btn--secondary"
       disabled
-      aria-label="Previous step"
+      aria-label={isZh ? "上一步" : "Previous step"}
     >
-      ← Prev
+      ← {t('Prev','上一步')}
     </button>
 
     <div class="stepper__dots" id="stepper-dots" aria-hidden="true">
@@ -58,7 +61,7 @@ const { steps, lessonId } = Astro.props;
         <button
           class={`stepper__dot${i === 0 ? ' stepper__dot--active' : ''}`}
           data-step={i}
-          aria-label={`Go to step ${i + 1}`}
+          aria-label={isZh ? `跳到第 ${i + 1} 步` : `Go to step ${i + 1}`}
         />
       ))}
     </div>
@@ -66,9 +69,9 @@ const { steps, lessonId } = Astro.props;
     <button
       id="stepper-next"
       class="stepper__btn stepper__btn--primary"
-      aria-label="Next step"
+      aria-label={isZh ? "下一步" : "Next step"}
     >
-      Next →
+      {t('Next','下一步')} →
     </button>
   </div>
 
@@ -129,7 +132,7 @@ const { steps, lessonId } = Astro.props;
       });
 
       // Counter
-      if (counter) counter.textContent = `Step ${current + 1} / ${total}`;
+      if (counter) counter.textContent = (document.documentElement.lang.startsWith('zh') ? '第 ' : 'Step ') + (current + 1) + ' / ' + total + (document.documentElement.lang.startsWith('zh') ? ' 步' : '');
 
       // Buttons
       if (prevBtn) prevBtn.disabled = current === 0;
