@@ -44,7 +44,9 @@ public/pdfjs/
 public/pdfs/
 public/pdf-manifest.json
 src/data/pdf-manifest.json
-public/data/
+# public/data/ holds generated payloads, except the hand-authored ZH dictionary
+public/data/*
+!public/data/zh-ui.json
 
 # Grid Code Viewer — EU Network Code PDFs (fetched at build time from EUR-Lex)
 public/eu-codes/
