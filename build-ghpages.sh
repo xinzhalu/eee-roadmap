@@ -38,7 +38,7 @@ rm -rf "$DIST_ROOT" dist-en dist-zh-gp
 # ---------------- EN ----------------
 echo "== build data (EN) =="
 npm run build:data > /tmp/gp-data-en.log 2>&1 || { tail -20 /tmp/gp-data-en.log; exit 1; }
-cp -r src/data /tmp/gp-data-en-snap
+rm -rf /tmp/gp-data-en-snap && cp -r src/data /tmp/gp-data-en-snap
 
 echo "== astro build EN =="
 ARGS=(build --base "$BASE")
@@ -52,7 +52,7 @@ echo "== build data (ZH) =="
 mv content content-en-swap
 cp -r content-zh content
 npm run build:data > /tmp/gp-data-zh.log 2>&1 || { mv content-en-swap content; tail -20 /tmp/gp-data-zh.log; exit 1; }
-cp -r src/data /tmp/gp-data-zh-snap
+rm -rf /tmp/gp-data-zh-snap && cp -r src/data /tmp/gp-data-zh-snap
 
 echo "== astro build ZH =="
 ARGS=(build --base "$ZH_BASE")
