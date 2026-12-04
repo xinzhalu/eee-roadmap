@@ -5,6 +5,7 @@
 // State (current step) is managed entirely client-side via vanilla JS.
 
 import type { TutorialStep } from '../../../lib/circuit/types';
+import zhMeta from '../../../i18n/zh-meta.json';
 
 interface Props {
   steps: TutorialStep[];
@@ -15,6 +16,7 @@ interface Props {
 const { steps, lessonId } = Astro.props;
 const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
 const t = (en: string, zh: string) => (isZh ? zh : en);
+const zhm = (s: string) => (isZh ? ((zhMeta as Record<string, string>)[s] || s) : s);
 
 ---
 
@@ -34,11 +36,11 @@ const t = (en: string, zh: string) => (isZh ? zh : en);
         data-index={i}
         aria-hidden={i !== 0 ? 'true' : undefined}
       >
-        <p class="stepper__instruction">{step.instruction}</p>
+        <p class="stepper__instruction">{zhm(step.instruction)}</p>
         {step.hint && (
           <details class="stepper__hint">
             <summary>{t('Show hint','显示提示')}</summary>
-            <p>{step.hint}</p>
+            <p>{zhm(step.hint)}</p>
           </details>
         )}
       </li>

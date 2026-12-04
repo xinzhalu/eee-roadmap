@@ -17,6 +17,9 @@ const clientData = {
   tracks: graphData.tracks,
   colors: colorMap,
 };
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 ---
 
 <!-- Track filters -->
@@ -60,7 +63,7 @@ const clientData = {
   
   <!-- Mobile tap hint -->
   <button class="graph-mobile-hint" id="graph-expand-btn" aria-label="Expand graph fullscreen">
-    <span>Tap to explore</span>
+    <span>{t('Tap to explore','点按开始探索')}</span>
   </button>
   
   <!-- Desktop fullscreen button -->
@@ -72,11 +75,11 @@ const clientData = {
 <!-- Fullscreen modal -->
 <div class="graph-modal" id="graph-modal" hidden>
   <div class="graph-modal-header">
-    <span class="graph-modal-title">Topic Connections</span>
+    <span class="graph-modal-title">{t('Topic Connections','主题关联图')}</span>
     <button class="graph-modal-close" id="graph-modal-close" aria-label="Close">✕</button>
   </div>
   <div class="graph-modal-container" id="roadmap-graph-modal"></div>
-  <div class="graph-modal-hint">Pinch to zoom • Drag to pan • Tap topic to navigate</div>
+  <div class="graph-modal-hint">{t('Pinch to zoom • Drag to pan • Tap topic to navigate','双指缩放 · 拖动平移 · 点按主题跳转')}</div>
 </div>
 
 <script define:vars={{ clientData }}>

@@ -73,7 +73,9 @@ def collect():
             def walk(o):
                 if isinstance(o, dict):
                     for k, v in o.items():
-                        if k in ('title', 'description', 'label', 'name', 'summary', 'blurb') \
+                        if k in ('title', 'description', 'label', 'name', 'summary', 'blurb',
+                                 'instruction', 'hint', 'explanation', 'text', 'note',
+                                 'question', 'answer', 'body') \
                            and isinstance(v, str) and len(v) > 3 and not CJK.search(v):
                             out.add(v)
                         else:

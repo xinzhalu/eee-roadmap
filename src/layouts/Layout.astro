@@ -74,7 +74,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
     {isZh && <script is:inline src={`${baseUrl.replace(/\/zh\/$/, '/')}zh-ui.js`} defer></script>}
   </head>
   <body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">{isZh ? '跳到主要内容' : 'Skip to content'}</a>
     <slot />
     <CustomCursor />
     <canvas class="swipe-trail-canvas" id="swipe-trail-canvas"></canvas>

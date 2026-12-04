@@ -11,6 +11,9 @@ const demoNotes: Record<string, Record<string, string>> = {
 
 You clicked. Welcome to the **Concept Window**.
 
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 ---
 
 ### Notes support:
@@ -134,27 +137,29 @@ for (const [topicId, concepts] of Object.entries(demoNotes)) {
   }
 }
 
+const __ZH = import.meta.env.BASE_URL.endsWith('/zh/');
+
 const demoData = {
-  title: 'Try It Out',
-  description: 'Simple mode (clicks) works best on desktop. Tools mode (swipe gestures) shines on tablet/stylus. Both work everywhere.',
+  title: (__ZH ? '试一试' : 'Try It Out'),
+  description: (__ZH ? '简单模式（点击）在桌面端体验最好；工具模式（滑动手势）在平板/手写笔上更出色。两种模式在任何设备都可用。' : 'Simple mode (clicks) works best on desktop. Tools mode (swipe gestures) shines on tablet/stylus. Both work everywhere.'),
   // Interaction demo (kept)
   interactionTopics: [
     {
       id: 'demo-basics',
-      title: 'Simple Mode',
+      title: (__ZH ? '简单模式' : 'Simple Mode'),
       concepts: [
-        { name: 'Click me' },
-        { name: 'Double-click me' },
-        { name: 'Shift+click me' },
+        { name: (__ZH ? '单击我' : 'Click me') },
+        { name: (__ZH ? '双击我' : 'Double-click me') },
+        { name: (__ZH ? 'Shift + 单击我' : 'Shift+click me') },
       ],
     },
     {
       id: 'demo-tools',
-      title: 'Tools Mode',
+      title: (__ZH ? '工具模式' : 'Tools Mode'),
       concepts: [
-        { name: 'Swipe with pen' },
-        { name: 'Highlight me' },
-        { name: 'Erase me' },
+        { name: (__ZH ? '用手写笔滑动' : 'Swipe with pen') },
+        { name: (__ZH ? '高亮我' : 'Highlight me') },
+        { name: (__ZH ? '擦除我' : 'Erase me') },
       ],
     },
   ],
@@ -162,31 +167,31 @@ const demoData = {
   tracks: [
     {
       id: 'demo-track-a',
-      name: 'Track A (track 1)',
+      name: (__ZH ? '路线 A（演示 1）' : 'Track A (track 1)'),
       sections: [
         {
           id: 'demo-section-1',
-          title: 'Foundations (section 1)',
+          title: (__ZH ? '基础（分节 1）' : 'Foundations (section 1)'),
           topics: [
             {
               id: 'demo-topic-1',
-              title: 'Introduction (topic 1)',
+              title: (__ZH ? '入门（主题 1）' : 'Introduction (topic 1)'),
               prereqs: [],
               concepts: [
-                { name: 'Basics (concept 1)' },
-                { name: 'Setup (concept 2)' },
+                { name: (__ZH ? '基础（概念 1）' : 'Basics (concept 1)') },
+                { name: (__ZH ? '环境搭建（概念 2）' : 'Setup (concept 2)') },
               ],
             },
             {
               id: 'demo-topic-2',
-              title: 'Core Concepts (topic 2)',
+              title: (__ZH ? '核心概念（主题 2）' : 'Core Concepts (topic 2)'),
               prereqs: [
-                { type: 'link', label: 'Introduction (Linked, same track)', target: 'demo-topic-1', track: 'demo-track-a' },
-                { type: 'static', label: 'Basic Math (Ext)' },
+                { type: 'link', label: (__ZH ? '入门（同路线内链）' : 'Introduction (Linked, same track)'), target: 'demo-topic-1', track: 'demo-track-a' },
+                { type: 'static', label: (__ZH ? '基础数学（外部）' : 'Basic Math (Ext)') },
               ],
               concepts: [
-                { name: 'Theory (concept 3)' },
-                { name: 'Practice (concept 4)' },
+                { name: (__ZH ? '理论（概念 3）' : 'Theory (concept 3)') },
+                { name: (__ZH ? '练习（概念 4）' : 'Practice (concept 4)') },
               ],
             },
           ],
@@ -195,21 +200,21 @@ const demoData = {
     },
     {
       id: 'demo-track-b',
-      name: 'Track B (track 2)',
+      name: (__ZH ? '路线 B（演示 2）' : 'Track B (track 2)'),
       sections: [
         {
           id: 'demo-section-2',
-          title: 'Applied (section 2)',
+          title: (__ZH ? '应用（分节 2）' : 'Applied (section 2)'),
           topics: [
             {
               id: 'demo-topic-3',
-              title: 'Building (topic 3)',
+              title: (__ZH ? '动手实现（主题 3）' : 'Building (topic 3)'),
               prereqs: [
-                { type: 'link', label: 'Core Concepts (Linked, diff track)', target: 'demo-topic-2', track: 'demo-track-a' },
+                { type: 'link', label: (__ZH ? '核心概念（跨路线内链）' : 'Core Concepts (Linked, diff track)'), target: 'demo-topic-2', track: 'demo-track-a' },
               ],
               concepts: [
-                { name: 'Design (concept 5)' },
-                { name: 'Implementation (concept 6)' },
+                { name: (__ZH ? '设计（概念 5）' : 'Design (concept 5)') },
+                { name: (__ZH ? '实现（概念 6）' : 'Implementation (concept 6)') },
               ],
             },
           ],
@@ -233,22 +238,31 @@ const demoData = {
 
     <!-- PART 1: Prerequisites & Navigation -->
     <div class="demo-prereqs-section">
-      <h3 class="demo-subtitle">Prerequisites & Navigation</h3>
+      <h3 class="demo-subtitle">{(__ZH ? '前置要求与跳转方式' : 'Prerequisites & Navigation')}</h3>
       <p class="text-muted mb-4">
-        Topics can have prerequisites — either <strong>links to other topics</strong> (copper tags) or <strong>external knowledge</strong> (dashed tags you can click to mark done).
+        {__ZH ? (
+          <>
+            主题可以有前置要求——可以是<strong>指向其他主题的链接</strong>（铜色标签），
+            也可以是<strong>外部知识</strong>（虚线标签，点击可标记为已完成）。
+          </>
+        ) : (
+          <>
+            Topics can have prerequisites — either <strong>links to other topics</strong> (copper tags) or <strong>external knowledge</strong> (dashed tags you can click to mark done).
+          </>
+        )}
       </p>
       
       <div class="demo-prereq-settings mb-4">
-        <label class="demo-label" for="demo-prereq-behavior">Link behavior:</label>
+        <label class="demo-label" for="demo-prereq-behavior">{__ZH ? '跳转方式：' : 'Link behavior:'}</label>
         <select id="demo-prereq-behavior">
-          <option value="smart">New tab if different track</option>
-          <option value="same-tab">Always same tab</option>
-          <option value="new-tab">Always new tab</option>
+          <option value="smart">{(__ZH ? '跨路线时新标签页' : 'New tab if different track')}</option>
+          <option value="same-tab">{(__ZH ? '始终同标签页' : 'Always same tab')}</option>
+          <option value="new-tab">{(__ZH ? '始终新标签页' : 'Always new tab')}</option>
         </select>
       </div>
 
       <p class="text-muted text-sm mb-4">
-        Try clicking the prereq tags below. Linked prereqs navigate to topics. Static prereqs (external) toggle completion (also works with Pen/Eraser in Tools mode).
+        {__ZH ? '试着点一下下面的前置标签。内链前置会跳转到对应主题，静态前置（外部）会切换完成状态（工具模式下也支持笔/橡皮）。' : 'Try clicking the prereq tags below. Linked prereqs navigate to topics. Static prereqs (external) toggle completion (also works with Pen/Eraser in Tools mode).'}
       </p>
     </div>
 
@@ -270,7 +284,7 @@ const demoData = {
                     <div class="demo-node-content" hidden>
                       {topic.prereqs && topic.prereqs.length > 0 && (
                         <div class="demo-prereqs">
-                          <span class="demo-prereqs-label">Prerequisites:</span>
+                          <span class="demo-prereqs-label">{(__ZH ? '前置要求：' : 'Prerequisites:')}</span>
                           {topic.prereqs.map((prereq) => (
                             prereq.type === 'link' ? (
                               <a 
@@ -312,14 +326,22 @@ const demoData = {
     </div>
 
     <p class="text-muted text-sm mt-4 mb-6">
-      ↑ This mini-roadmap shows the hierarchy: <strong>Track → Section → Topic → Concepts</strong>. Click topics to expand.
+      {__ZH ? (
+        <>
+          ↑ 这个迷你路线图展示了层级：<strong>路线 → 分节 → 主题 → 概念</strong>。点击主题可展开。
+        </>
+      ) : (
+        <>
+          ↑ This mini-roadmap shows the hierarchy: <strong>Track → Section → Topic → Concepts</strong>. Click topics to expand.
+        </>
+      )}
     </p>
 
     <!-- PART 3: Mode & Interaction Demo -->
     <div class="demo-mode-section">
-      <h3 class="demo-subtitle">Interaction Modes</h3>
+      <h3 class="demo-subtitle">{(__ZH ? '交互模式' : 'Interaction Modes')}</h3>
       <p class="text-muted mb-4">
-        Now try marking concepts as complete or important (below or above). Switch modes below.
+        {__ZH ? '现在试着把概念标记为已完成或重点（上下方均可）。在下方切换模式。' : 'Now try marking concepts as complete or important (below or above). Switch modes below.'}
       </p>
       <p class="text-muted mb-6 max-w-2xl">{demoData.description}</p>
 
@@ -336,7 +358,7 @@ const demoData = {
         <!-- Simple mode hints -->
         <div class="demo-hints" id="demo-simple-hints">
           <span class="demo-hint"><strong>Click</strong> open notes</span>
-          <span class="demo-hint"><strong>Dbl-click</strong> complete</span>
+          <span class="demo-hint"><strong>{(__ZH ? '双击' : 'Dbl-click')}</strong> {(__ZH ? '标记完成' : 'complete')}</span>
           <span class="demo-hint"><strong>Shift+click</strong> important</span>
         </div>
 
@@ -365,7 +387,7 @@ const demoData = {
               <path d="M9 11l-6 6v3h9l3-3"/>
               <path d="M22 12l-4.6 4.6a2 2 0 01-2.8 0l-5.2-5.2a2 2 0 010-2.8L14 4"/>
             </svg>
-            <span>Highlight</span>
+            <span>{(__ZH ? '高亮' : 'Highlight')}</span>
           </button>
           <button class="demo-tool" data-demo-tool="eraser" aria-pressed="false" title="Reset state">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -395,13 +417,21 @@ const demoData = {
         ))}
       </div>
 
-      <button class="demo-reset-btn" id="demo-reset-btn">Reset Demo</button>
+      <button class="demo-reset-btn" id="demo-reset-btn">{(__ZH ? '重置演示' : 'Reset Demo')}</button>
     </div>
 
     <!-- PART 4: Transition to real roadmaps -->
     <div class="demo-outro">
       <p class="text-muted">
-        In the real roadmaps, you'll find a <strong>floating settings panel</strong> at the bottom-right corner with these same options. Ready to start learning?
+        {__ZH ? (
+          <>
+            在真实的学习路线里，右下角会有一个<strong>浮动设置面板</strong>，包含同样的选项。准备开始学了吗？
+          </>
+        ) : (
+          <>
+            In the real roadmaps, you'll find a <strong>floating settings panel</strong> at the bottom-right corner with these same options. Ready to start learning?
+          </>
+        )}
       </p>
       <a href="#roadmaps" class="btn btn--primary mt-4">View Tracks ↓</a>
     </div>

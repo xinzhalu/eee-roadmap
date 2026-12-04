@@ -2,52 +2,55 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
 ---
 
-<Layout title="Privacy Policy">
+<Layout title={t('Privacy Policy','隐私政策')}>
   <Header />
   <main id="main-content" class="container py-12">
-    <h1 class="text-2xl font-bold mb-6">Privacy Policy</h1>
-    <p class="text-muted mb-8">Last updated: January 2025</p>
+    <h1 class="text-2xl font-bold mb-6">{t('Privacy Policy','隐私政策')}</h1>
+    <p class="text-muted mb-8">{t('Last updated: January 2025','最后更新：2025 年 1 月')}</p>
 
     <div class="prose">
       <section class="policy-section">
-        <h2>What We Collect</h2>
-        <p>When you sign in with Google, we receive:</p>
+        <h2>{t('What We Collect','我们收集什么')}</h2>
+        <p>{t('When you sign in with Google, we receive:','当你使用 Google 登录时，我们会收到：')}</p>
         <ul>
-          <li>Your email address</li>
-          <li>Your display name</li>
+          <li>{t('Your email address','你的邮箱地址')}</li>
+          <li>{t('Your display name','你的显示名称')}</li>
         </ul>
-        <p>We also store your learning progress (completed/highlighted concepts) linked to your account.</p>
+        <p>{t('We also store your learning progress (completed/highlighted concepts) linked to your account.','我们还会保存与你账号关联的学习进度（已完成/已标记的概念）。')}</p>
       </section>
 
       <section class="policy-section">
-        <h2>Why We Collect It</h2>
-        <p>To sync your progress across devices. That's it.</p>
+        <h2>{t('Why We Collect It','为什么要收集')}</h2>
+        <p>{t("To sync your progress across devices. That's it.","用于在多台设备间同步你的进度。仅此而已。")}</p>
       </section>
 
       <section class="policy-section">
-        <h2>Local Storage</h2>
-        <p>If you don't sign in, your progress is stored locally in your browser. This data never leaves your device.</p>
+        <h2>{t('Local Storage','本地存储')}</h2>
+        <p>{t("If you don't sign in, your progress is stored locally in your browser. This data never leaves your device.",'如果你不登录，进度只保存在浏览器本地。这些数据不会离开你的设备。')}</p>
       </section>
 
       <section class="policy-section">
-        <h2>Where Data Is Stored</h2>
-        <p>Account data and progress are stored in Supabase (cloud database). We do not sell or share your data with third parties.</p>
+        <h2>{t('Where Data Is Stored','数据存放在哪里')}</h2>
+        <p>{t('Account data and progress are stored in Supabase (cloud database). We do not sell or share your data with third parties.','账号数据与进度存放在 Supabase（云数据库）。我们不会出售或与第三方分享你的数据。')}</p>
       </section>
 
       <section class="policy-section">
-        <h2>Your Rights</h2>
-        <p>You can:</p>
+        <h2>{t('Your Rights','你的权利')}</h2>
+        <p>{t('You can:','你可以：')}</p>
         <ul>
-          <li>Sign out and use the app anonymously (local storage only)</li>
-          <li>Request deletion of your account and all associated data</li>
+          <li>{t('Sign out and use the app anonymously (local storage only)','退出登录，匿名使用（仅本地存储）')}</li>
+          <li>{t('Request deletion of your account and all associated data','申请删除你的账号及全部关联数据')}</li>
         </ul>
       </section>
 
       <section class="policy-section">
-        <h2>Contact</h2>
-        <p>Questions? Email <a href="mailto:muhammadhazimiyusri@gmail.com">muhammadhazimiyusri@gmail.com</a></p>
+        <h2>{t('Contact','联系方式')}</h2>
+        <p>{t('Questions? Email','有问题？请发邮件至')} <a href="mailto:muhammadhazimiyusri@gmail.com">muhammadhazimiyusri@gmail.com</a></p>
       </section>
     </div>
   </main>

@@ -18,6 +18,8 @@ function getIcon(iconName: string) {
   
   return (LucideIcons as any)[pascalName] || LucideIcons.HelpCircle;
 }
+const __ZH = import.meta.env.BASE_URL.endsWith('/zh/');
+
 ---
 
 <section class="section" id="roadmaps">
@@ -51,7 +53,7 @@ function getIcon(iconName: string) {
 
     <div class="mt-8 text-center">
       <a href={internalHref('roadmaps')} class="font-mono text-sm text-muted hover:text-copper">
-        Browse all tracks →
+        {__ZH ? '浏览全部路线' : 'Browse all tracks'} →
       </a>
     </div>
   </div>

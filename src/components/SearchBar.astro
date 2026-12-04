@@ -1,10 +1,15 @@
+---
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+---
+
 ﻿<div class="search-wrapper">
   <button class="search-trigger" id="search-trigger" aria-label="Open search">
     <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <circle cx="11" cy="11" r="8"/>
       <path d="m21 21-4.35-4.35"/>
     </svg>
-    <span class="search-hint">Search tracks, topics, concepts...</span>
+    <span class="search-hint">{t('Search tracks, topics, concepts...','搜索路线、主题、概念……')}</span>
     <kbd class="search-shortcut">Ctrl K</kbd>
   </button>
 
@@ -20,7 +25,7 @@
           type="text" 
           class="search-input" 
           id="search-input" 
-          placeholder="Search tracks, topics, concepts..."
+          placeholder={t('Search tracks, topics, concepts...','搜索路线、主题、概念……')}
           autocomplete="off"
         />
         <kbd class="search-esc">Esc</kbd>

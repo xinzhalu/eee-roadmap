@@ -1,24 +1,27 @@
 ---
 import { internalHref } from '../utils/url';
+
+const __ZH = import.meta.env.BASE_URL.endsWith('/zh/');
+const z = (en: string, zh: string) => (__ZH ? zh : en);
 ---
 
 <section class="section">
   <div class="container">
     <div class="mb-6">
       <p class="section-num">03</p>
-      <h2 class="text-xl sm:text-2xl">Get Started</h2>
+      <h2 class="text-xl sm:text-2xl">{z('Get Started','开始使用')}</h2>
     </div>
     
     <p class="max-w-md text-muted mb-6">
-      Pick a track and start. No signup required. Progress saves locally in your browser.
+      {z('Pick a track and start. No signup required. Progress saves locally in your browser.','选一条路线开始吧。无需注册。进度保存在浏览器本地。')}
     </p>
     
     <div class="flex flex-wrap gap-4">
       <a href={internalHref('roadmaps/fundamentals')} class="btn btn--primary">
-        Begin with Fundamentals
+        {z('Begin with Fundamentals','从「基础」开始')}
       </a>
       <a href={import.meta.env.BASE_URL + '#roadmaps'} class="btn">
-        Browse All Tracks
+        {z('Browse All Tracks','浏览全部路线')}
       </a>
     </div>
   </div>

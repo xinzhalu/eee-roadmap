@@ -1,10 +1,12 @@
 ---
 // src/components/RoadmapSettings.astro
+const __ZH = import.meta.env.BASE_URL.endsWith('/zh/');
+
 ---
 
 <div class="roadmap-settings" id="roadmap-settings">
   <button class="settings-toggle" id="settings-toggle" aria-expanded="false">
-    <span class="toggle-text">Preferences</span>
+    <span class="toggle-text">{__ZH ? '设置' : 'Preferences'}</span>
     <svg class="toggle-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M6 9l6 6 6-6"/>
     </svg>
@@ -14,7 +16,7 @@
   <div class="setting-row">
     <label class="setting-label" for="interaction-mode">Mode:</label>
     <select id="interaction-mode">
-      <option value="simple">Simple</option>
+      <option value="simple">{__ZH ? '简单' : 'Simple'}</option>
       <option value="tools">Tools</option>
     </select>
   </div>
@@ -51,7 +53,7 @@
         <path d="M9 11l-6 6v3h9l3-3"/>
         <path d="M22 12l-4.6 4.6a2 2 0 01-2.8 0l-5.2-5.2a2 2 0 010-2.8L14 4"/>
       </svg>
-      <span class="tool-label">Highlight</span>
+      <span class="tool-label">{__ZH ? '高亮' : 'Highlight'}</span>
     </button>
     <button class="tool" data-tool="eraser" aria-pressed="false" title="Reset state">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -66,24 +68,24 @@
   <div class="setting-row">
     <label class="setting-label" for="prereq-link-behavior">Prereq links:</label>
     <select id="prereq-link-behavior">
-      <option value="smart">New tab if different track</option>
-      <option value="same-tab">Always same tab</option>
-      <option value="new-tab">Always new tab</option>
+      <option value="smart">{__ZH ? '跨路线时新标签页' : 'New tab if different track'}</option>
+      <option value="same-tab">{__ZH ? '始终同标签页' : 'Always same tab'}</option>
+      <option value="new-tab">{__ZH ? '始终新标签页' : 'Always new tab'}</option>
     </select>
   </div>
 
   <!-- Expand/Collapse All -->
   <div class="setting-row">
     <span class="setting-label">Topics:</span>
-    <button class="setting-btn" id="expand-all">Expand All</button>
-    <button class="setting-btn" id="collapse-all">Collapse All</button>
+    <button class="setting-btn" id="expand-all">{__ZH ? '全部展开' : 'Expand All'}</button>
+    <button class="setting-btn" id="collapse-all">{__ZH ? '全部收起' : 'Collapse All'}</button>
   </div>
 
   <!-- Window pin controls -->
   <div class="setting-row" id="window-pin-row">
     <span class="setting-label">Windows:</span>
-    <button class="setting-btn" id="pin-all-windows">Pin All</button>
-    <button class="setting-btn" id="unpin-all-windows">Unpin All</button>
+    <button class="setting-btn" id="pin-all-windows">{__ZH ? '全部固定' : 'Pin All'}</button>
+    <button class="setting-btn" id="unpin-all-windows">{__ZH ? '全部取消固定' : 'Unpin All'}</button>
   </div>
 
   <!-- Window opacity -->
@@ -97,14 +99,14 @@
   <!-- Focus View -->
   <div class="setting-row">
     <span class="setting-label">Focus:</span>
-    <button class="setting-btn" id="focus-incomplete" data-focus="incomplete">Incomplete</button>
-    <button class="setting-btn" id="focus-highlighted" data-focus="highlighted">Highlighted</button>
+    <button class="setting-btn" id="focus-incomplete" data-focus="incomplete">{__ZH ? '未完成' : 'Incomplete'}</button>
+    <button class="setting-btn" id="focus-highlighted" data-focus="highlighted">{__ZH ? '重点标记' : 'Highlighted'}</button>
   </div>
 
   <!-- Keep closed option -->
   <label class="setting-checkbox" title="Panel opens by default and remembers your choice for 24 hours. Tick this to keep it permanently closed until you untick it.">
     <input type="checkbox" id="keep-panel-closed" />
-    <span>Keep this panel closed</span>
+    <span>{__ZH ? '保持此面板关闭' : 'Keep this panel closed'}</span>
   </label>
 </div>
 

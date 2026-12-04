@@ -63,7 +63,7 @@ const t = (en: string, zh: string) => (isZh ? zh : en);
           type="text" 
           id="glossary-filter" 
           class="glossary-search-input" 
-          placeholder="Filter terms..."
+          placeholder={isZh ? '筛选术语…' : 'Filter terms...'}
           autocomplete="off"
         />
         <span id="glossary-count" class="glossary-count">{termCount} terms</span>
@@ -171,7 +171,7 @@ const t = (en: string, zh: string) => (isZh ? zh : en);
 
       <!-- No results message -->
       <div id="glossary-no-results" class="glossary-no-results" hidden>
-        No terms match your search.
+        {isZh ? '没有匹配的术语。' : 'No terms match your search.'}
       </div>
     </div>
   </main>

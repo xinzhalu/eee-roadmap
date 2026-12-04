@@ -1,20 +1,27 @@
 ---
+const __ZH = import.meta.env.BASE_URL.endsWith('/zh/');
+const z = (en: string, zh: string) => (__ZH ? zh : en);
+
 const features = [
   {
-    title: 'Structured Path',
-    description: 'Topics organized in logical order with prerequisites. Know what to learn next.',
+    title: z('Structured Path', '结构化路径'),
+    description: z('Topics organized in logical order with prerequisites. Know what to learn next.',
+                  '主题按逻辑顺序排列，并标注前置要求。清楚下一步该学什么。'),
   },
   {
-    title: 'Rich Notes',
-    description: 'Markdown with LaTeX equations, embedded images, and PDFs. Drag, resize, minimize.',
+    title: z('Rich Notes', '丰富笔记'),
+    description: z('Markdown with LaTeX equations, embedded images, and PDFs. Drag, resize, minimize.',
+                  '支持 Markdown、LaTeX 公式、内嵌图片与 PDF。可拖动、缩放、最小化。'),
   },
   {
-    title: 'Track Progress',
-    description: 'Mark concepts complete or important. Swipe with stylus or click. Synced locally.',
+    title: z('Track Progress', '进度跟踪'),
+    description: z('Mark concepts complete or important. Swipe with stylus or click. Synced locally.',
+                  '标记概念为已完成或重点。可用手写笔滑动或点击。本地同步。'),
   },
   {
-    title: 'Open Source',
-    description: 'MIT licensed. Fork it, customize it, self-host it. Built in public.',
+    title: z('Open Source', '开源'),
+    description: z('MIT licensed. Fork it, customize it, self-host it. Built in public.',
+                  'MIT 许可证。可 fork、定制、自建部署。全程公开开发。'),
   },
 ];
 ---
@@ -23,7 +30,7 @@ const features = [
   <div class="container">
     <div class="mb-6">
       <p class="section-num">02</p>
-      <h2 class="text-xl sm:text-2xl">What This Is</h2>
+      <h2 class="text-xl sm:text-2xl">{z('What This Is','这是什么')}</h2>
     </div>
 
     <div class="features-grid">

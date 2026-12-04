@@ -3,13 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Placeholder from '../components/Placeholder.astro';
+const __ZH = import.meta.env.BASE_URL.endsWith('/zh/');
+const z = (en: string, zh: string) => (__ZH ? zh : en);
+
 ---
 
-<Layout title="Guides">
+<Layout title={z('Guides','指南')}>
   <Header />
   <main id="main-content">
     <Placeholder 
-      title="Guides" 
+      title={z('Guides','指南')} 
       description="Step-by-step tutorials and learning guides for EEE topics."
     />
   </main>

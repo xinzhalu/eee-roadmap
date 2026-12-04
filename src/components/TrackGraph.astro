@@ -46,6 +46,9 @@ const clientData = {
 };
 
 const trackColor = colorMap[trackSlug] || '#b87333';
+const isZh = import.meta.env.BASE_URL.endsWith('/zh/');
+const t = (en: string, zh: string) => (isZh ? zh : en);
+
 ---
 
 <section class="track-graph-section">
@@ -90,11 +93,11 @@ const trackColor = colorMap[trackSlug] || '#b87333';
 <!-- Fullscreen modal -->
 <div class="track-graph-modal" id="track-graph-modal" hidden>
   <div class="track-graph-modal-header">
-    <span class="track-graph-modal-title">{currentTrack?.title} — Topic Connections</span>
+    <span class="track-graph-modal-title">{currentTrack?.title} — {t('Topic Connections','主题关联图')}</span>
     <button class="track-graph-modal-close" id="track-graph-modal-close" aria-label="Close">✕</button>
   </div>
   <div class="track-graph-modal-container" id="track-graph-modal-container"></div>
-  <div class="track-graph-modal-hint">Pinch to zoom • Drag to pan • Tap topic to scroll</div>
+  <div class="track-graph-modal-hint">{t('Pinch to zoom • Drag to pan • Tap topic to scroll','双指缩放 · 拖动平移 · 点按主题滚动')}</div>
 </div>
 
 <script define:vars={{ clientData }}>
